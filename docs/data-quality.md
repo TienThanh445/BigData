@@ -26,7 +26,7 @@ Mỗi mục dưới đây ghi rõ lệnh và file kết quả để chạy lại
 | File gzip hỏng | 0: downloader giải nén toàn bộ từng file để đếm dòng trước khi tải lên |
 | Tải thiếu | 0: kích thước từng file khớp với HTTP HEAD của nguồn |
 
-Trạng thái trong manifest: 480 giờ `ok`, 24 giờ ngày 12/03 `skipped`, vì ngày này đã tải ở lần thử trước, và bản ghi manifest của lần đầu được giữ nguyên. Chạy lại Job tải: 504 `skipped` trong 44 giây, không ghi đè object nào (`docs/progress.md`, 01/12/2026).
+Trạng thái trong manifest: 480 giờ `ok`, 24 giờ ngày 12/03 `skipped`, vì ngày này đã tải ở lần thử trước, và bản ghi manifest của lần đầu được giữ nguyên. Chạy lại Job tải lần thứ hai (01/12/2026) cho 504 `skipped` trong 44 giây, không ghi đè object nào. Kiểm tra lại: `kubectl -n orchestration delete job download-2025-03 && kubectl apply -f ingestion/k8s/download-2025-03.yaml`, rồi xem `kubectl -n orchestration logs job/download-2025-03 | tail`.
 
 ## 2. Parse JSON
 

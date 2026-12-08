@@ -82,7 +82,7 @@ Kích thước file giờ 15 UTC ngày 12 mỗi tháng (HTTP HEAD, `docs/data/pr
 
 Đo thử 1 giờ gần đây `2026-11-18-15` (`docs/data/sample_2026-11-18-15.txt`): chỉ **4.500 event**, **không còn PushEvent, CreateEvent, DeleteEvent**, `author_association` 0 %.
 
-Hệ quả: dữ liệu sau mốc 07/10/2025 vừa thiếu field (đúng như CLAUDE.md ghi), vừa ít event hơn nhiều và lệch thành phần event type. Muốn đạt 100M event với đủ field thì phải lấy dữ liệu **trước 10/2025**.
+Hệ quả: dữ liệu sau mốc 07/10/2025 vừa thiếu field (GitHub bỏ `payload.commits`, `size`, `distinct_size` của PushEvent và `author_association` từ 07/10/2025), vừa ít event hơn nhiều và lệch thành phần event type. Muốn đạt 100M event với đủ field thì phải lấy dữ liệu **trước 10/2025**.
 
 ## 3. Khoảng thời gian dữ liệu (đã chốt 30/11/2026)
 

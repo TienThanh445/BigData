@@ -21,3 +21,12 @@ __pycache__/
 .vscode/
 .idea/
 .claude/settings.local.json
+
+# Internal working notes (kept locally, not part of the deliverable)
+CLAUDE.md
+KICKOFF.md
+docs/00-de-bai.pdf
+docs/01-huong-dan-tong-quan.md
+docs/02-tung-buoc-thuc-hien.md
+docs/03-ke-hoach-thuc-hien.md
+docs/progress.md
