@@ -1,0 +1,56 @@
+# MinIO standalone (single node, single drive) in namespace `storage`.
+# Official minio/minio images were removed from Docker Hub/Quay (checked 2026-11-30);
+# bitnamilegacy/minio is the frozen Bitnami build of MinIO RELEASE.2025-07-23.
+# Apply: kubectl apply -f infra/minio/minio.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: minio-data, namespace: storage}
+spec:
+  storageClassName: local-path-retain
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 150Gi}}   # local-path does not enforce size; ~2-2.5x raw
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: minio, namespace: storage, labels: {app: minio}}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: minio}}
+  template:
+    metadata: {labels: {app: minio}}
+    spec:
+      securityContext: {fsGroup: 1001}
+      containers:
+        - name: minio
+          image: docker.io/bitnamilegacy/minio:2025.7.23-debian-12-r5
+          envFrom: [{secretRef: {name: minio-creds}}]
+          env:
+            - {name: MINIO_API_PORT_NUMBER, value: "9000"}
+            - {name: MINIO_CONSOLE_PORT_NUMBER, value: "9001"}
+          ports:
+            - {name: api, containerPort: 9000}
+            - {name: console, containerPort: 9001}
+          volumeMounts: [{name: data, mountPath: /bitnami/minio/data}]
+          resources:
+            requests: {cpu: 250m, memory: 1Gi}
+            limits: {memory: 2Gi}
+          readinessProbe:
+            httpGet: {path: /minio/health/ready, port: 9000}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /minio/health/live, port: 9000}
+            initialDelaySeconds: 30
+            periodSeconds: 20
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: minio-data}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: minio, namespace: storage}
+spec:
+  selector: {app: minio}
+  ports:
+    - {name: api, port: 9000, targetPort: 9000}
+    - {name: console, port: 9001, targetPort: 9001}

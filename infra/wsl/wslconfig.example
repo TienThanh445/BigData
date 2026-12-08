@@ -1,0 +1,9 @@
+# Copy to %USERPROFILE%\.wslconfig, then run: wsl --shutdown
+# Limits apply to the single WSL2 VM shared by all distros (Ubuntu + docker-desktop).
+# Sized for a 28 GB / 16-thread laptop: leaves ~8 GB RAM and 4 threads for Windows.
+[wsl2]
+memory=20GB
+processors=12
+swap=8GB
+# Keep the swap file off drive C (only ~44 GB free there).
+swapFile=D:\\wsl\\swap.vhdx

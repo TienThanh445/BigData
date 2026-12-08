@@ -1,0 +1,4 @@
+ issues_opened | prs_opened | prs_per_issue | repos_ge10_both | median_repo_prs_per_issue | issues_closed | median_close_hours | p90_close_hours | pct_closed_created_in_period | comments | pct_comments_on_prs 
+---------------+------------+---------------+-----------------+---------------------------+---------------+--------------------+-----------------+------------------------------+----------+---------------------
+       1163267 |    3870888 |          3.33 |            7731 |                      1.21 |        751688 |               68.9 |          5395.1 |                         62.6 |  4437285 |                62.7 
+(1 row)

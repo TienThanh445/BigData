@@ -1,0 +1,98 @@
+   layout   | files | partitions |  gb   | avg_mb | min_kb  | max_mb | median_mb 
+------------+-------+------------+-------+--------+---------+--------+-----------
+ e3_l1_days |     7 |          7 | 0.698 |  99.74 | 83193.2 |  107.6 |    106.33 
+(1 row)
+       layout       | files | partitions |  gb   | avg_mb | min_kb  | max_mb | median_mb 
+--------------------+-------+------------+-------+--------+---------+--------+-----------
+ e3_l2_month_bucket |    16 |         16 | 0.737 |  46.04 | 44310.8 |   48.3 |     46.07 
+(1 row)
+     layout      | files | partitions |  gb   | avg_mb | min_kb | max_mb | median_mb 
+-----------------+-------+------------+-------+--------+--------+--------+-----------
+ e3_l3_days_type |   105 |        105 | 0.836 |   7.96 |   82.4 |   67.6 |      2.53 
+(1 row)
+run=1 one_day e3_l1_days done
+run=1 one_day e3_l2_month_bucket done
+run=1 one_day e3_l3_days_type done
+run=1 one_repo e3_l1_days done
+run=1 one_repo e3_l2_month_bucket done
+run=1 one_repo e3_l3_days_type done
+run=1 one_type e3_l1_days done
+run=1 one_type e3_l2_month_bucket done
+run=1 one_type e3_l3_days_type done
+run=1 full_agg e3_l1_days done
+run=1 full_agg e3_l2_month_bucket done
+run=1 full_agg e3_l3_days_type done
+run=2 one_day e3_l1_days done
+run=2 one_day e3_l2_month_bucket done
+run=2 one_day e3_l3_days_type done
+run=2 one_repo e3_l1_days done
+run=2 one_repo e3_l2_month_bucket done
+run=2 one_repo e3_l3_days_type done
+run=2 one_type e3_l1_days done
+run=2 one_type e3_l2_month_bucket done
+run=2 one_type e3_l3_days_type done
+run=2 full_agg e3_l1_days done
+run=2 full_agg e3_l2_month_bucket done
+run=2 full_agg e3_l3_days_type done
+run=3 one_day e3_l1_days done
+run=3 one_day e3_l2_month_bucket done
+run=3 one_day e3_l3_days_type done
+run=3 one_repo e3_l1_days done
+run=3 one_repo e3_l2_month_bucket done
+run=3 one_repo e3_l3_days_type done
+run=3 one_type e3_l1_days done
+run=3 one_type e3_l2_month_bucket done
+run=3 one_type e3_l3_days_type done
+run=3 full_agg e3_l1_days done
+run=3 full_agg e3_l2_month_bucket done
+run=3 full_agg e3_l3_days_type done
+query,layout,input_rows,input_size,filtered,physical_input,splits
+one_day,e3_l1_days,5874714,50.42MB,,7.49MB,1
+one_day,e3_l2_month_bucket,39099563,540.16MB,84.97%,218.36MB,16
+one_day,e3_l3_days_type,5874714,50.42MB,,19.84MB,15
+one_repo,e3_l1_days,39099563,337.02MB,99.99%,29.46MB,7
+one_repo,e3_l2_month_bucket,2210045,20.22MB,99.83%,3.63MB,1
+one_repo,e3_l3_days_type,38991259,334.66MB,99.99%,116.20MB,105
+one_type,e3_l1_days,39099563,1.14GB,99.00%,29.46MB,7
+one_type,e3_l2_month_bucket,39099563,1.15GB,99.00%,49.58MB,16
+one_type,e3_l3_days_type,389361,3.34MB,,15.66MB,7
+full_agg,e3_l1_days,39099563,852.65MB,,7.93MB,7
+full_agg,e3_l2_month_bucket,39099563,852.65MB,,8.44MB,16
+full_agg,e3_l3_days_type,39099563,581.78MB,,581.78MB,105
+run,query,layout,seconds,state
+1,full_agg,e3_l1_days,0.109,FINISHED
+1,full_agg,e3_l2_month_bucket,0.149,FINISHED
+1,full_agg,e3_l3_days_type,0.082,FINISHED
+1,one_day,e3_l1_days,0.403,FINISHED
+1,one_day,e3_l2_month_bucket,0.402,FINISHED
+1,one_day,e3_l3_days_type,0.321,FINISHED
+1,one_repo,e3_l1_days,0.117,FINISHED
+1,one_repo,e3_l2_month_bucket,0.084,FINISHED
+1,one_repo,e3_l3_days_type,0.205,FINISHED
+1,one_type,e3_l1_days,0.149,FINISHED
+1,one_type,e3_l2_month_bucket,0.149,FINISHED
+1,one_type,e3_l3_days_type,0.083,FINISHED
+2,full_agg,e3_l1_days,0.102,FINISHED
+2,full_agg,e3_l2_month_bucket,0.096,FINISHED
+2,full_agg,e3_l3_days_type,0.083,FINISHED
+2,one_day,e3_l1_days,0.386,FINISHED
+2,one_day,e3_l2_month_bucket,0.387,FINISHED
+2,one_day,e3_l3_days_type,0.306,FINISHED
+2,one_repo,e3_l1_days,0.118,FINISHED
+2,one_repo,e3_l2_month_bucket,0.083,FINISHED
+2,one_repo,e3_l3_days_type,0.185,FINISHED
+2,one_type,e3_l1_days,0.143,FINISHED
+2,one_type,e3_l2_month_bucket,0.155,FINISHED
+2,one_type,e3_l3_days_type,0.077,FINISHED
+3,full_agg,e3_l1_days,0.102,FINISHED
+3,full_agg,e3_l2_month_bucket,0.099,FINISHED
+3,full_agg,e3_l3_days_type,0.081,FINISHED
+3,one_day,e3_l1_days,0.478,FINISHED
+3,one_day,e3_l2_month_bucket,0.372,FINISHED
+3,one_day,e3_l3_days_type,0.308,FINISHED
+3,one_repo,e3_l1_days,0.122,FINISHED
+3,one_repo,e3_l2_month_bucket,0.093,FINISHED
+3,one_repo,e3_l3_days_type,0.193,FINISHED
+3,one_type,e3_l1_days,0.154,FINISHED
+3,one_type,e3_l2_month_bucket,0.13,FINISHED
+3,one_type,e3_l3_days_type,0.078,FINISHED

@@ -1,0 +1,15 @@
+GH Archive download throughput from the main machine (home network), 2026-11-30.
+Each curl downloads one hourly file of 2025-03-13 to /dev/null for 20 s (--max-time 20).
+
+1 connection   : 5.1 MB/s
+6 connections  : 5.8 MB/s aggregate
+12 connections : 6.1 MB/s aggregate
+24 connections : 6.1 MB/s aggregate
+
+Full-day download on 2026-11-24 (6 parallel, 24 files, 2.726 GiB): 873 s -> ~3.35 MB/s average.
+Conclusion: limited by the home connection (~5-6 MB/s), not per-connection; more workers do not help.
+
+Command:
+u=https://data.gharchive.org/2025-03-13
+curl -s -o /dev/null --max-time 20 -w "%{speed_download}\n" $u-15.json.gz
+for h in $(seq 0 11); do curl -s -o /dev/null --max-time 20 -w "%{speed_download}\n" $u-$h.json.gz & done | awk '{s+=$1} END{print s/1e6 " MB/s"}'

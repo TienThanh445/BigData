@@ -1,0 +1,4 @@
+run,killed_pod,killed_at_utc,replacement_pod,replacement_running_after_s
+1,scale-query-533356a242347532-exec-1,2026-12-04T17:58:00Z,scale-query-533356a242347532-exec-5,6.2
+2,scale-query-533356a242347532-exec-2,2026-12-04T17:58:28Z,scale-query-533356a242347532-exec-6,4.9
+3,scale-query-533356a242347532-exec-3,2026-12-04T18:00:49Z,scale-query-533356a242347532-exec-7,2.5

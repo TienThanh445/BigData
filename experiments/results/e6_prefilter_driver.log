@@ -1,0 +1,13 @@
+sparkapplication.sparkoperator.k8s.io/e6-prefilter created
+STATE=COMPLETED wall_s=69
+EQPLAN-BEGIN
+EQPLAN-END
+EQSNAP when=before table=lake.exp.scale_out snapshots=26 last_operation=append last_added=30441
+EQ start run=1
+EQ run=1 variant=prefilter rows_in=39099563 seconds=21.68 rows_out=30441 checksum=-124742530850
+EQ start run=2
+EQ run=2 variant=prefilter rows_in=39099563 seconds=13.58 rows_out=30441 checksum=-124742530850
+EQ start run=3
+EQ run=3 variant=prefilter rows_in=39099563 seconds=12.44 rows_out=30441 checksum=-124742530850
+EQSNAP when=after table=lake.exp.scale_out snapshots=29 last_operation=append last_added=30441
+RESULT job=exp.scale_query.prefilter status=ok duration_s=53.6 rows_in=39099563 rows_out=30441 1=21.7s 2=13.6s 3=12.4s

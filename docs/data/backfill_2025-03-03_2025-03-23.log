@@ -1,0 +1,182 @@
+deployment.apps/trino-coordinator scaled
+== 2026-12-01T16:27:51+07:00 bronze 2025-03-03..2025-03-23
+sparkapplication.sparkoperator.k8s.io/bronze-0303-0323 created
+STATE=COMPLETED wall_s=2042
+BRONZE 2025-03-03 manifest_lines=5869215 bronze=5869215 quarantine=0 check=OK
+BRONZE 2025-03-04 manifest_lines=5813925 bronze=5813925 quarantine=0 check=OK
+BRONZE 2025-03-05 manifest_lines=5874744 bronze=5874744 quarantine=0 check=OK
+BRONZE 2025-03-06 manifest_lines=5839634 bronze=5839634 quarantine=0 check=OK
+BRONZE 2025-03-07 manifest_lines=5777776 bronze=5777776 quarantine=0 check=OK
+BRONZE 2025-03-08 manifest_lines=4933728 bronze=4933728 quarantine=0 check=OK
+BRONZE 2025-03-09 manifest_lines=4990582 bronze=4990582 quarantine=0 check=OK
+BRONZE 2025-03-10 manifest_lines=6011757 bronze=6011757 quarantine=0 check=OK
+BRONZE 2025-03-11 manifest_lines=5896488 bronze=5896488 quarantine=0 check=OK
+BRONZE 2025-03-12 manifest_lines=6005191 bronze=6005191 quarantine=0 check=OK
+BRONZE 2025-03-13 manifest_lines=5991831 bronze=5991831 quarantine=0 check=OK
+BRONZE 2025-03-14 manifest_lines=5825770 bronze=5825770 quarantine=0 check=OK
+BRONZE 2025-03-15 manifest_lines=5029646 bronze=5029646 quarantine=0 check=OK
+BRONZE 2025-03-16 manifest_lines=4970534 bronze=4970534 quarantine=0 check=OK
+BRONZE 2025-03-17 manifest_lines=5962062 bronze=5962062 quarantine=0 check=OK
+BRONZE 2025-03-18 manifest_lines=5925736 bronze=5925736 quarantine=0 check=OK
+BRONZE 2025-03-19 manifest_lines=5878874 bronze=5878874 quarantine=0 check=OK
+BRONZE 2025-03-20 manifest_lines=5830634 bronze=5830634 quarantine=0 check=OK
+BRONZE 2025-03-21 manifest_lines=5671306 bronze=5671306 quarantine=0 check=OK
+BRONZE 2025-03-22 manifest_lines=4806313 bronze=4806313 quarantine=0 check=OK
+BRONZE 2025-03-23 manifest_lines=4820949 bronze=4820949 quarantine=0 check=OK
+RESULT job=bronze.load_day status=ok duration_s=2020.9 rows_in=117726695 rows_out=117726695 2025-03-03:5869215+0/5869215:OK 2025-03-04:5813925+0/5813925:OK 2025-03-05:5874744+0/5874744:OK 2025-03-06:5839634+0/5839634:OK 2025-03-07:5777776+0/5777776:OK 2025-03-08:4933728+0/4933728:OK 2025-03-09:4990582+0/4990582:OK 2025-03-10:6011757+0/6011757:OK 2025-03-11:5896488+0/5896488:OK 2025-03-12:6005191+0/6005191:OK 2025-03-13:5991831+0/5991831:OK 2025-03-14:5825770+0/5825770:OK 2025-03-15:5029646+0/5029646:OK 2025-03-16:4970534+0/4970534:OK 2025-03-17:5962062+0/5962062:OK 2025-03-18:5925736+0/5925736:OK 2025-03-19:5878874+0/5878874:OK 2025-03-20:5830634+0/5830634:OK 2025-03-21:5671306+0/5671306:OK 2025-03-22:4806313+0/4806313:OK 2025-03-23:4820949+0/4820949:OK
+== 2026-12-01T17:01:55+07:00 silver.events
+sparkapplication.sparkoperator.k8s.io/silver-0303-0323 created
+STATE=COMPLETED wall_s=411
+SILVER 2025-03-03 bronze_rows=5869215 silver_rows=5869208 duplicates=7
+SILVER 2025-03-04 bronze_rows=5813925 silver_rows=5813925 duplicates=0
+SILVER 2025-03-05 bronze_rows=5874744 silver_rows=5874714 duplicates=30
+SILVER 2025-03-06 bronze_rows=5839634 silver_rows=5839634 duplicates=0
+SILVER 2025-03-07 bronze_rows=5777776 silver_rows=5777773 duplicates=3
+SILVER 2025-03-08 bronze_rows=4933728 silver_rows=4933727 duplicates=1
+SILVER 2025-03-09 bronze_rows=4990582 silver_rows=4990582 duplicates=0
+SILVER 2025-03-10 bronze_rows=6011757 silver_rows=6011755 duplicates=2
+SILVER 2025-03-11 bronze_rows=5896488 silver_rows=5896487 duplicates=1
+SILVER 2025-03-12 bronze_rows=6005191 silver_rows=6005190 duplicates=1
+SILVER 2025-03-13 bronze_rows=5991831 silver_rows=5991831 duplicates=0
+SILVER 2025-03-14 bronze_rows=5825770 silver_rows=5825770 duplicates=0
+SILVER 2025-03-15 bronze_rows=5029646 silver_rows=5029645 duplicates=1
+SILVER 2025-03-16 bronze_rows=4970534 silver_rows=4970534 duplicates=0
+SILVER 2025-03-17 bronze_rows=5962062 silver_rows=5962052 duplicates=10
+SILVER 2025-03-18 bronze_rows=5925736 silver_rows=5925719 duplicates=17
+SILVER 2025-03-19 bronze_rows=5878874 silver_rows=5878872 duplicates=2
+SILVER 2025-03-20 bronze_rows=5830634 silver_rows=5830628 duplicates=6
+SILVER 2025-03-21 bronze_rows=5671306 silver_rows=5671306 duplicates=0
+SILVER 2025-03-22 bronze_rows=4806313 silver_rows=4806312 duplicates=1
+SILVER 2025-03-23 bronze_rows=4820949 silver_rows=4820949 duplicates=0
+RESULT job=silver.events status=ok duration_s=383.8 rows_in=117726695 rows_out=117726613 2025-03-03:5869215->5869208 2025-03-04:5813925->5813925 2025-03-05:5874744->5874714 2025-03-06:5839634->5839634 2025-03-07:5777776->5777773 2025-03-08:4933728->4933727 2025-03-09:4990582->4990582 2025-03-10:6011757->6011755 2025-03-11:5896488->5896487 2025-03-12:6005191->6005190 2025-03-13:5991831->5991831 2025-03-14:5825770->5825770 2025-03-15:5029646->5029645 2025-03-16:4970534->4970534 2025-03-17:5962062->5962052 2025-03-18:5925736->5925719 2025-03-19:5878874->5878872 2025-03-20:5830634->5830628 2025-03-21:5671306->5671306 2025-03-22:4806313->4806312 2025-03-23:4820949->4820949
+== 2026-12-01T17:08:47+07:00 silver typed
+sparkapplication.sparkoperator.k8s.io/typed-0303-0323 created
+STATE=COMPLETED wall_s=1693
+TYPED 2025-03-03 lake.silver.push_events rows=3549411
+TYPED 2025-03-03 lake.silver.pull_request_events rows=474919
+TYPED 2025-03-03 lake.silver.issues_events rows=94387
+TYPED 2025-03-03 lake.silver.issue_comment_events rows=275765
+TYPED 2025-03-03 lake.silver.fork_events rows=62119
+TYPED 2025-03-03 lake.silver.watch_events rows=236026
+TYPED 2025-03-04 lake.silver.push_events rows=3648598
+TYPED 2025-03-04 lake.silver.pull_request_events rows=390915
+TYPED 2025-03-04 lake.silver.issues_events rows=102653
+TYPED 2025-03-04 lake.silver.issue_comment_events rows=241529
+TYPED 2025-03-04 lake.silver.fork_events rows=59872
+TYPED 2025-03-04 lake.silver.watch_events rows=245019
+TYPED 2025-03-05 lake.silver.push_events rows=3748404
+TYPED 2025-03-05 lake.silver.pull_request_events rows=379117
+TYPED 2025-03-05 lake.silver.issues_events rows=105661
+TYPED 2025-03-05 lake.silver.issue_comment_events rows=232239
+TYPED 2025-03-05 lake.silver.fork_events rows=60117
+TYPED 2025-03-05 lake.silver.watch_events rows=257045
+TYPED 2025-03-06 lake.silver.push_events rows=3742098
+TYPED 2025-03-06 lake.silver.pull_request_events rows=371401
+TYPED 2025-03-06 lake.silver.issues_events rows=95955
+TYPED 2025-03-06 lake.silver.issue_comment_events rows=234587
+TYPED 2025-03-06 lake.silver.fork_events rows=57955
+TYPED 2025-03-06 lake.silver.watch_events rows=243318
+TYPED 2025-03-07 lake.silver.push_events rows=3728348
+TYPED 2025-03-07 lake.silver.pull_request_events rows=374646
+TYPED 2025-03-07 lake.silver.issues_events rows=92881
+TYPED 2025-03-07 lake.silver.issue_comment_events rows=219918
+TYPED 2025-03-07 lake.silver.fork_events rows=56576
+TYPED 2025-03-07 lake.silver.watch_events rows=244973
+TYPED 2025-03-08 lake.silver.push_events rows=3449786
+TYPED 2025-03-08 lake.silver.pull_request_events rows=251337
+TYPED 2025-03-08 lake.silver.issues_events rows=67807
+TYPED 2025-03-08 lake.silver.issue_comment_events rows=133892
+TYPED 2025-03-08 lake.silver.fork_events rows=46261
+TYPED 2025-03-08 lake.silver.watch_events rows=210730
+TYPED 2025-03-09 lake.silver.push_events rows=3540301
+TYPED 2025-03-09 lake.silver.pull_request_events rows=243597
+TYPED 2025-03-09 lake.silver.issues_events rows=72675
+TYPED 2025-03-09 lake.silver.issue_comment_events rows=126983
+TYPED 2025-03-09 lake.silver.fork_events rows=46461
+TYPED 2025-03-09 lake.silver.watch_events rows=214999
+TYPED 2025-03-10 lake.silver.push_events rows=3644263
+TYPED 2025-03-10 lake.silver.pull_request_events rows=473396
+TYPED 2025-03-10 lake.silver.issues_events rows=105162
+TYPED 2025-03-10 lake.silver.issue_comment_events rows=279584
+TYPED 2025-03-10 lake.silver.fork_events rows=57795
+TYPED 2025-03-10 lake.silver.watch_events rows=247869
+TYPED 2025-03-11 lake.silver.push_events rows=3653859
+TYPED 2025-03-11 lake.silver.pull_request_events rows=408827
+TYPED 2025-03-11 lake.silver.issues_events rows=102527
+TYPED 2025-03-11 lake.silver.issue_comment_events rows=247728
+TYPED 2025-03-11 lake.silver.fork_events rows=68014
+TYPED 2025-03-11 lake.silver.watch_events rows=256330
+TYPED 2025-03-12 lake.silver.push_events rows=3777539
+TYPED 2025-03-12 lake.silver.pull_request_events rows=408312
+TYPED 2025-03-12 lake.silver.issues_events rows=102853
+TYPED 2025-03-12 lake.silver.issue_comment_events rows=242790
+TYPED 2025-03-12 lake.silver.fork_events rows=58524
+TYPED 2025-03-12 lake.silver.watch_events rows=262314
+TYPED 2025-03-13 lake.silver.push_events rows=3808008
+TYPED 2025-03-13 lake.silver.pull_request_events rows=390402
+TYPED 2025-03-13 lake.silver.issues_events rows=102242
+TYPED 2025-03-13 lake.silver.issue_comment_events rows=237545
+TYPED 2025-03-13 lake.silver.fork_events rows=56074
+TYPED 2025-03-13 lake.silver.watch_events rows=252020
+TYPED 2025-03-14 lake.silver.push_events rows=3818508
+TYPED 2025-03-14 lake.silver.pull_request_events rows=357934
+TYPED 2025-03-14 lake.silver.issues_events rows=97463
+TYPED 2025-03-14 lake.silver.issue_comment_events rows=218793
+TYPED 2025-03-14 lake.silver.fork_events rows=51220
+TYPED 2025-03-14 lake.silver.watch_events rows=242627
+TYPED 2025-03-15 lake.silver.push_events rows=3561728
+TYPED 2025-03-15 lake.silver.pull_request_events rows=249755
+TYPED 2025-03-15 lake.silver.issues_events rows=77212
+TYPED 2025-03-15 lake.silver.issue_comment_events rows=134115
+TYPED 2025-03-15 lake.silver.fork_events rows=44134
+TYPED 2025-03-15 lake.silver.watch_events rows=198345
+TYPED 2025-03-16 lake.silver.push_events rows=3511861
+TYPED 2025-03-16 lake.silver.pull_request_events rows=247904
+TYPED 2025-03-16 lake.silver.issues_events rows=79096
+TYPED 2025-03-16 lake.silver.issue_comment_events rows=129600
+TYPED 2025-03-16 lake.silver.fork_events rows=48340
+TYPED 2025-03-16 lake.silver.watch_events rows=192450
+TYPED 2025-03-17 lake.silver.push_events rows=3671574
+TYPED 2025-03-17 lake.silver.pull_request_events rows=457786
+TYPED 2025-03-17 lake.silver.issues_events rows=97524
+TYPED 2025-03-17 lake.silver.issue_comment_events rows=269431
+TYPED 2025-03-17 lake.silver.fork_events rows=53644
+TYPED 2025-03-17 lake.silver.watch_events rows=232923
+TYPED 2025-03-18 lake.silver.push_events rows=3683870
+TYPED 2025-03-18 lake.silver.pull_request_events rows=400685
+TYPED 2025-03-18 lake.silver.issues_events rows=108280
+TYPED 2025-03-18 lake.silver.issue_comment_events rows=244224
+TYPED 2025-03-18 lake.silver.fork_events rows=63644
+TYPED 2025-03-18 lake.silver.watch_events rows=243364
+TYPED 2025-03-19 lake.silver.push_events rows=3685298
+TYPED 2025-03-19 lake.silver.pull_request_events rows=384865
+TYPED 2025-03-19 lake.silver.issues_events rows=112801
+TYPED 2025-03-19 lake.silver.issue_comment_events rows=237101
+TYPED 2025-03-19 lake.silver.fork_events rows=55646
+TYPED 2025-03-19 lake.silver.watch_events rows=244084
+TYPED 2025-03-20 lake.silver.push_events rows=3665076
+TYPED 2025-03-20 lake.silver.pull_request_events rows=389671
+TYPED 2025-03-20 lake.silver.issues_events rows=105247
+TYPED 2025-03-20 lake.silver.issue_comment_events rows=241266
+TYPED 2025-03-20 lake.silver.fork_events rows=54547
+TYPED 2025-03-20 lake.silver.watch_events rows=231384
+TYPED 2025-03-21 lake.silver.push_events rows=3623489
+TYPED 2025-03-21 lake.silver.pull_request_events rows=377085
+TYPED 2025-03-21 lake.silver.issues_events rows=94452
+TYPED 2025-03-21 lake.silver.issue_comment_events rows=227810
+TYPED 2025-03-21 lake.silver.fork_events rows=52351
+TYPED 2025-03-21 lake.silver.watch_events rows=212189
+TYPED 2025-03-22 lake.silver.push_events rows=3381917
+TYPED 2025-03-22 lake.silver.pull_request_events rows=243996
+TYPED 2025-03-22 lake.silver.issues_events rows=63704
+TYPED 2025-03-22 lake.silver.issue_comment_events rows=132382
+TYPED 2025-03-22 lake.silver.fork_events rows=43933
+TYPED 2025-03-22 lake.silver.watch_events rows=184915
+TYPED 2025-03-23 lake.silver.push_events rows=3377125
+TYPED 2025-03-23 lake.silver.pull_request_events rows=244934
+TYPED 2025-03-23 lake.silver.issues_events rows=64290
+TYPED 2025-03-23 lake.silver.issue_comment_events rows=130003
+TYPED 2025-03-23 lake.silver.fork_events rows=45717
+TYPED 2025-03-23 lake.silver.watch_events rows=204073
+RESULT job=silver.typed status=ok duration_s=1664.7 rows_in=0 rows_out=96174643 2025-03-03:push=3549411 2025-03-03:pull_request=474919 2025-03-03:issues=94387 2025-03-03:issue_comment=275765 2025-03-03:fork=62119 2025-03-03:watch=236026 2025-03-04:push=3648598 2025-03-04:pull_request=390915 2025-03-04:issues=102653 2025-03-04:issue_comment=241529 2025-03-04:fork=59872 2025-03-04:watch=245019 2025-03-05:push=3748404 2025-03-05:pull_request=379117 2025-03-05:issues=105661 2025-03-05:issue_comment=232239 2025-03-05:fork=60117 2025-03-05:watch=257045 2025-03-06:push=3742098 2025-03-06:pull_request=371401 2025-03-06:issues=95955 2025-03-06:issue_comment=234587 2025-03-06:fork=57955 2025-03-06:watch=243318 2025-03-07:push=3728348 2025-03-07:pull_request=374646 2025-03-07:issues=92881 2025-03-07:issue_comment=219918 2025-03-07:fork=56576 2025-03-07:watch=244973 2025-03-08:push=3449786 2025-03-08:pull_request=251337 2025-03-08:issues=67807 2025-03-08:issue_comment=133892 2025-03-08:fork=46261 2025-03-08:watch=210730 2025-03-09:push=3540301 2025-03-09:pull_request=243597 2025-03-09:issues=72675 2025-03-09:issue_comment=126983 2025-03-09:fork=46461 2025-03-09:watch=214999 2025-03-10:push=3644263 2025-03-10:pull_request=473396 2025-03-10:issues=105162 2025-03-10:issue_comment=279584 2025-03-10:fork=57795 2025-03-10:watch=247869 2025-03-11:push=3653859 2025-03-11:pull_request=408827 2025-03-11:issues=102527 2025-03-11:issue_comment=247728 2025-03-11:fork=68014 2025-03-11:watch=256330 2025-03-12:push=3777539 2025-03-12:pull_request=408312 2025-03-12:issues=102853 2025-03-12:issue_comment=242790 2025-03-12:fork=58524 2025-03-12:watch=262314 2025-03-13:push=3808008 2025-03-13:pull_request=390402 2025-03-13:issues=102242 2025-03-13:issue_comment=237545 2025-03-13:fork=56074 2025-03-13:watch=252020 2025-03-14:push=3818508 2025-03-14:pull_request=357934 2025-03-14:issues=97463 2025-03-14:issue_comment=218793 2025-03-14:fork=51220 2025-03-14:watch=242627 2025-03-15:push=3561728 2025-03-15:pull_request=249755 2025-03-15:issues=77212 2025-03-15:issue_comment=134115 2025-03-15:fork=44134 2025-03-15:watch=198345 2025-03-16:push=3511861 2025-03-16:pull_request=247904 2025-03-16:issues=79096 2025-03-16:issue_comment=129600 2025-03-16:fork=48340 2025-03-16:watch=192450 2025-03-17:push=3671574 2025-03-17:pull_request=457786 2025-03-17:issues=97524 2025-03-17:issue_comment=269431 2025-03-17:fork=53644 2025-03-17:watch=232923 2025-03-18:push=3683870 2025-03-18:pull_request=400685 2025-03-18:issues=108280 2025-03-18:issue_comment=244224 2025-03-18:fork=63644 2025-03-18:watch=243364 2025-03-19:push=3685298 2025-03-19:pull_request=384865 2025-03-19:issues=112801 2025-03-19:issue_comment=237101 2025-03-19:fork=55646 2025-03-19:watch=244084 2025-03-20:push=3665076 2025-03-20:pull_request=389671 2025-03-20:issues=105247 2025-03-20:issue_comment=241266 2025-03-20:fork=54547 2025-03-20:watch=231384 2025-03-21:push=3623489 2025-03-21:pull_request=377085 2025-03-21:issues=94452 2025-03-21:issue_comment=227810 2025-03-21:fork=52351 2025-03-21:watch=212189 2025-03-22:push=3381917 2025-03-22:pull_request=243996 2025-03-22:issues=63704 2025-03-22:issue_comment=132382 2025-03-22:fork=43933 2025-03-22:watch=184915 2025-03-23:push=3377125 2025-03-23:pull_request=244934 2025-03-23:issues=64290 2025-03-23:issue_comment=130003 2025-03-23:fork=45717 2025-03-23:watch=204073
+== 2026-12-01T17:37:02+07:00 done

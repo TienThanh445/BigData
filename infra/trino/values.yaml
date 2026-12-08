@@ -1,0 +1,45 @@
+# Trino chart 1.40.0 (Trino 476): one pod, coordinator also runs tasks.
+#   helm repo add trino https://trinodb.github.io/charts
+#   helm install trino trino/trino --version 1.40.0 -n serving -f infra/trino/values.yaml
+#   kubectl -n serving exec -it deploy/trino-coordinator -- trino --execute "SELECT count(*) FROM lake.test.smoke"
+# Before Spark measurements: kubectl -n serving scale deploy/trino-coordinator --replicas=0
+# Memory: 8GB per query (2GB was not enough for exact count(DISTINCT) over 117M events, 02/12/2026);
+# heap 12G = 8GB query memory + default 30% heap headroom. Trino and Spark never run at the same time.
+image:
+  tag: "476"
+server:
+  workers: 0
+  config:
+    query:
+      maxMemory: "8GB"
+coordinator:
+  jvm:
+    maxHeapSize: "12G"
+  config:
+    nodeScheduler:
+      includeCoordinator: true
+    query:
+      maxMemoryPerNode: "8GB"
+  resources:
+    requests: {cpu: "1", memory: 4Gi}
+    limits: {memory: 14Gi}
+# Credentials come from Secrets (pg-creds, minio-creds in namespace serving) via ${ENV:...}.
+envFrom:
+  - secretRef: {name: pg-creds}
+  - secretRef: {name: minio-creds}
+catalogs:
+  lake: |
+    connector.name=iceberg
+    iceberg.catalog.type=jdbc
+    iceberg.jdbc-catalog.driver-class=org.postgresql.Driver
+    iceberg.jdbc-catalog.connection-url=jdbc:postgresql://pg.storage:5432/iceberg
+    iceberg.jdbc-catalog.connection-user=${ENV:POSTGRES_USER}
+    iceberg.jdbc-catalog.connection-password=${ENV:POSTGRES_PASSWORD}
+    iceberg.jdbc-catalog.catalog-name=lake
+    iceberg.jdbc-catalog.default-warehouse-dir=s3a://lakehouse/warehouse
+    fs.native-s3.enabled=true
+    s3.endpoint=http://minio.storage:9000
+    s3.path-style-access=true
+    s3.region=us-east-1
+    s3.aws-access-key=${ENV:AWS_ACCESS_KEY_ID}
+    s3.aws-secret-key=${ENV:AWS_SECRET_ACCESS_KEY}

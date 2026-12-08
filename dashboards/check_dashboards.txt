@@ -1,0 +1,17 @@
+gh-growth    Số repo đủ điều kiện tính IRR72                              rows=     1 seconds= 0.11 value=[5231]
+gh-growth    IRR72 gộp (issue được phản hồi trong 72 giờ)                 rows=     1 seconds= 0.12 value=[0.426685544846315]
+gh-growth    Số repo có ngày z ≥ 10                                       rows=     1 seconds= 0.36 value=[1903]
+gh-growth    Repo tăng nhanh bất thường (ngày đỉnh của mỗi repo, xếp theo rows=    50 seconds= 0.49
+gh-growth    Quỹ đạo của 8 repo có z cao nhất (actor/ngày)                rows=   103 seconds= 0.44
+gh-growth    Phân bố IRR72 trên các repo đủ điều kiện                     rows=    10 seconds= 0.15
+gh-growth    Cộng đồng lớn nhất theo số issue (repo đủ điều kiện)         rows=    50 seconds= 0.15
+gh-overview  Tổng số event (03-03 → 03-23)                                rows=     1 seconds= 0.13 value=[117726613]
+gh-overview  Tỷ lệ event của bot                                          rows=     1 seconds= 0.14 value=[0.24036822498240054]
+gh-overview  Số repo hoạt động trung bình mỗi ngày                        rows=     1 seconds= 0.14 value=[993019.2380952381]
+gh-overview  Event theo ngày                                              rows=    21 seconds= 0.16
+gh-overview  Repo hoạt động và actor (người) theo ngày                    rows=    21 seconds= 0.13
+gh-overview  Event theo loại (21 ngày)                                    rows=    15 seconds= 0.14
+gh-overview  Event theo giờ trong ngày (UTC)                              rows=    24 seconds= 0.13
+gh-overview  Event theo giờ, từng loại (UTC)                              rows=  7560 seconds= 0.28
+all charts: seconds=3.09
+SQL Lab on silver: rows=15 seconds=0.21 top={'event_type': 'PushEvent', 'events': 3377125}

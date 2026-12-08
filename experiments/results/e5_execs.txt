@@ -1,0 +1,10 @@
+exec=3    scan=other    plan_gap=  0.45s total=   1.61s tasks=2     exec_run=     0.4s read=  0.00GiB rows=0 shuffle_r=0.0MB shuffle_w=0.0MB spill=0.0MB
+exec=4    scan=iceberg  plan_gap=  0.06s total=   1.66s tasks=2     exec_run=     0.9s read=  0.00GiB rows=11 shuffle_r=0.0MB shuffle_w=0.0MB spill=0.0MB
+exec=6    scan=iceberg  plan_gap=  0.15s total=  67.16s tasks=49    exec_run=    56.9s read=  0.27GiB rows=41961523 shuffle_r=339.5MB shuffle_w=349.8MB spill=0.0MB
+exec=7    scan=iceberg  plan_gap=  0.05s total=   0.38s tasks=3     exec_run=     0.3s read=  0.00GiB rows=30441 shuffle_r=0.0MB shuffle_w=0.0MB spill=0.0MB
+exec=9    scan=iceberg  plan_gap=  0.02s total=  95.64s tasks=54    exec_run=    35.2s read=  0.31GiB rows=49048844 shuffle_r=340.4MB shuffle_w=376.3MB spill=0.0MB
+exec=10   scan=iceberg  plan_gap=  0.03s total=   0.25s tasks=3     exec_run=     0.3s read=  0.00GiB rows=30441 shuffle_r=0.0MB shuffle_w=0.0MB spill=0.0MB
+exec=12   scan=iceberg  plan_gap=  0.02s total=  92.78s tasks=56    exec_run=    36.9s read=  0.32GiB rows=49917966 shuffle_r=375.9MB shuffle_w=400.1MB spill=0.0MB
+exec=13   scan=iceberg  plan_gap=  0.01s total=   0.40s tasks=3     exec_run=     0.3s read=  0.00GiB rows=30441 shuffle_r=0.0MB shuffle_w=0.0MB spill=0.0MB
+exec=14   scan=iceberg  plan_gap=  0.01s total=   0.19s tasks=2     exec_run=     0.1s read=  0.00GiB rows=14 shuffle_r=0.0MB shuffle_w=0.0MB spill=0.0MB
+exec=15   scan=other    plan_gap=  0.02s total=   0.89s tasks=4     exec_run=     2.2s read=  0.00GiB rows=0 shuffle_r=0.0MB shuffle_w=0.0MB spill=0.0MB

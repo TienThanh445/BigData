@@ -1,0 +1,18 @@
+             repo_name             | first_big_day | max_daily_actors | events_on_big_days 
+-----------------------------------+---------------+------------------+--------------------
+ microsoft/typescript-go           | 2025-03-11    |             4569 |               4731 
+ openai/openai-agents-python       | 2025-03-11    |              748 |                960 
+ langmanus/langmanus               | 2025-03-18    |              712 |                785 
+ wozulong/open-wegram-bot          | 2025-03-17    |              495 |                592 
+ thu-pacman/chitu                  | 2025-03-14    |              471 |                540 
+ oxen-io/session-desktop-temp      | 2025-03-20    |              362 |               1011 
+ learnk8s/xlskubectl               | 2025-03-13    |              323 |                325 
+ ai-dynamo/dynamo                  | 2025-03-18    |              304 |                404 
+ giacomo-b/rust-stakeholder        | 2025-03-15    |              303 |                323 
+ ProvableHQ/leo-contributors       | 2025-03-17    |              282 |                292 
+ PrunaAI/pruna                     | 2025-03-17    |              262 |                292 
+ liveblocks/frimousse              | 2025-03-20    |              257 |                259 
+ othmerinqw/Solana_Trading_Mev-Bot | 2025-03-18    |              231 |               1697 
+ christian-fei/my-yt               | 2025-03-15    |              213 |                242 
+ d2forum/19th                      | 2025-03-10    |              201 |                217 
+(15 rows)

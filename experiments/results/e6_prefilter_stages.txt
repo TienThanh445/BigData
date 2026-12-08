@@ -1,0 +1,41 @@
+stage=0    attempt=0 exec=3 start=    7.7s dur=   0.76s tasks=1    ok=1    failed=- task_med=  0.29s task_max=  0.29s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=2    attempt=0 exec=3 start=    8.5s dur=   0.21s tasks=1    ok=1    failed=- task_med=  0.10s task_max=  0.10s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=3    attempt=0 exec=4 start=    9.7s dur=   1.18s tasks=1    ok=1    failed=- task_med=  0.63s task_max=  0.63s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=5    attempt=0 exec=4 start=   10.9s dur=   0.23s tasks=1    ok=1    failed=- task_med=  0.13s task_max=  0.13s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=6    attempt=0 exec=6 start=   11.7s dur=   8.62s tasks=30   ok=30   failed=- task_med=  0.52s task_max=  3.79s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   139.9MB spill=   0.0MB name=sql
+stage=7    attempt=0 exec=6 start=   11.8s dur=  12.06s tasks=30   ok=30   failed=- task_med=  0.42s task_max=  0.89s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   111.2MB spill=   0.0MB name=sql
+stage=9    attempt=0 exec=6 start=   20.6s dur=   7.70s tasks=5    ok=5    failed=- task_med=  2.73s task_max=  2.87s input=     0.0MB shuffle_r=   139.9MB shuffle_w=    82.4MB spill=   0.0MB name=sql
+stage=11   attempt=0 exec=6 start=   24.0s dur=   4.59s tasks=5    ok=5    failed=- task_med=  1.98s task_max=  2.56s input=     0.0MB shuffle_r=   111.2MB shuffle_w=    56.3MB spill=   0.0MB name=sql
+stage=14   attempt=0 exec=6 start=   28.3s dur=   2.13s tasks=4    ok=4    failed=- task_med=  1.05s task_max=  1.08s input=     0.0MB shuffle_r=    82.4MB shuffle_w=    90.8MB spill=   0.0MB name=sql
+stage=17   attempt=0 exec=6 start=   28.7s dur=   1.70s tasks=4    ok=4    failed=- task_med=  0.68s task_max=  0.74s input=     0.0MB shuffle_r=    56.3MB shuffle_w=     0.2MB spill=   0.0MB name=sql
+stage=21   attempt=0 exec=6 start=   30.5s dur=   0.09s tasks=1    ok=1    failed=- task_med=  0.04s task_max=  0.04s input=     0.0MB shuffle_r=     0.2MB shuffle_w=     0.0MB spill=   0.0MB name=$anonfun$withThreadLocalCaptured$1
+stage=25   attempt=0 exec=6 start=   30.7s dur=   1.81s tasks=4    ok=4    failed=- task_med=  1.28s task_max=  1.39s input=     0.0MB shuffle_r=    90.8MB shuffle_w=     0.0MB spill=   0.0MB name=sql
+stage=26   attempt=0 exec=7 start=   32.9s dur=   0.17s tasks=1    ok=1    failed=- task_med=  0.14s task_max=  0.14s input=     0.5MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=28   attempt=0 exec=7 start=   33.1s dur=   0.04s tasks=1    ok=1    failed=- task_med=  0.01s task_max=  0.01s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=29   attempt=0 exec=9 start=   33.4s dur=   2.85s tasks=30   ok=30   failed=- task_med=  0.36s task_max=  0.46s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   139.9MB spill=   0.0MB name=sql
+stage=30   attempt=0 exec=9 start=   33.4s dur=   5.68s tasks=30   ok=30   failed=- task_med=  0.37s task_max=  0.47s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   111.2MB spill=   0.0MB name=sql
+stage=32   attempt=0 exec=9 start=   36.3s dur=   5.12s tasks=5    ok=5    failed=- task_med=  2.31s task_max=  2.51s input=     0.0MB shuffle_r=   139.9MB shuffle_w=    82.4MB spill=   0.0MB name=sql
+stage=34   attempt=0 exec=9 start=   39.2s dur=   4.31s tasks=5    ok=5    failed=- task_med=  1.92s task_max=  2.05s input=     0.0MB shuffle_r=   111.2MB shuffle_w=    56.3MB spill=   0.0MB name=sql
+stage=37   attempt=0 exec=9 start=   41.5s dur=   3.08s tasks=4    ok=4    failed=- task_med=  1.02s task_max=  1.12s input=     0.0MB shuffle_r=    82.4MB shuffle_w=    90.9MB spill=   0.0MB name=sql
+stage=40   attempt=0 exec=9 start=   43.5s dur=   1.70s tasks=4    ok=4    failed=- task_med=  0.62s task_max=  0.68s input=     0.0MB shuffle_r=    56.3MB shuffle_w=     0.2MB spill=   0.0MB name=sql
+stage=44   attempt=0 exec=9 start=   45.2s dur=   0.06s tasks=1    ok=1    failed=- task_med=  0.03s task_max=  0.03s input=     0.0MB shuffle_r=     0.2MB shuffle_w=     0.0MB spill=   0.0MB name=$anonfun$withThreadLocalCaptured$1
+stage=48   attempt=0 exec=9 start=   45.4s dur=   1.28s tasks=4    ok=4    failed=- task_med=  0.46s task_max=  1.14s input=     0.0MB shuffle_r=    90.9MB shuffle_w=     0.0MB spill=   0.0MB name=sql
+stage=49   attempt=0 exec=10 start=   46.8s dur=   0.22s tasks=1    ok=1    failed=- task_med=  0.18s task_max=  0.18s input=     0.5MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=51   attempt=0 exec=10 start=   47.1s dur=   0.07s tasks=1    ok=1    failed=- task_med=  0.01s task_max=  0.01s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=52   attempt=0 exec=12 start=   47.4s dur=   3.65s tasks=30   ok=30   failed=- task_med=  0.34s task_max=  0.45s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   139.9MB spill=   0.0MB name=sql
+stage=53   attempt=0 exec=12 start=   47.4s dur=   5.99s tasks=30   ok=30   failed=- task_med=  0.32s task_max=  0.38s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   111.2MB spill=   0.0MB name=sql
+stage=55   attempt=0 exec=12 start=   51.1s dur=   4.34s tasks=5    ok=5    failed=- task_med=  1.92s task_max=  2.04s input=     0.0MB shuffle_r=   139.9MB shuffle_w=    82.4MB spill=   0.0MB name=sql
+stage=57   attempt=0 exec=12 start=   53.4s dur=   3.81s tasks=5    ok=5    failed=- task_med=  1.81s task_max=  1.85s input=     0.0MB shuffle_r=   111.2MB shuffle_w=    56.3MB spill=   0.0MB name=sql
+stage=60   attempt=0 exec=12 start=   55.4s dur=   2.80s tasks=4    ok=4    failed=- task_med=  0.98s task_max=  1.00s input=     0.0MB shuffle_r=    82.4MB shuffle_w=    91.3MB spill=   0.0MB name=sql
+stage=63   attempt=0 exec=12 start=   57.3s dur=   1.64s tasks=4    ok=4    failed=- task_med=  0.62s task_max=  0.65s input=     0.0MB shuffle_r=    56.3MB shuffle_w=     0.2MB spill=   0.0MB name=sql
+stage=67   attempt=0 exec=12 start=   58.9s dur=   0.04s tasks=1    ok=1    failed=- task_med=  0.03s task_max=  0.03s input=     0.0MB shuffle_r=     0.2MB shuffle_w=     0.0MB spill=   0.0MB name=$anonfun$withThreadLocalCaptured$1
+stage=71   attempt=0 exec=12 start=   59.0s dur=   0.45s tasks=4    ok=4    failed=- task_med=  0.35s task_max=  0.42s input=     0.0MB shuffle_r=    91.3MB shuffle_w=     0.0MB spill=   0.0MB name=sql
+stage=72   attempt=0 exec=13 start=   59.7s dur=   0.16s tasks=1    ok=1    failed=- task_med=  0.14s task_max=  0.14s input=     0.5MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=74   attempt=0 exec=13 start=   59.8s dur=   0.05s tasks=1    ok=1    failed=- task_med=  0.01s task_max=  0.01s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=75   attempt=0 exec=14 start=   60.0s dur=   0.17s tasks=1    ok=1    failed=- task_med=  0.12s task_max=  0.12s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=77   attempt=0 exec=14 start=   60.1s dur=   0.05s tasks=1    ok=1    failed=- task_med=  0.03s task_max=  0.03s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=78   attempt=0 exec=15 start=   60.3s dur=   0.64s tasks=4    ok=4    failed=- task_med=  0.53s task_max=  0.54s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=append
+executor_added   id=1 at=4.7s
+executor_added   id=3 at=4.8s
+executor_added   id=2 at=4.8s
+executor_added   id=4 at=4.9s

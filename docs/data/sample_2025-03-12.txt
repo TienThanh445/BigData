@@ -1,0 +1,21 @@
+== sample\2025-03-12
+files: 24
+compressed: 2.726 GiB | uncompressed: 20.293 GiB | ratio: 7.4x
+events: 6,005,191 | bad lines: 0
+  PushEvent                           3,777,540   62.9%
+  CreateEvent                           686,502   11.4%
+  PullRequestEvent                      408,312    6.8%
+  WatchEvent                            262,314    4.4%
+  IssueCommentEvent                     242,790    4.0%
+  DeleteEvent                           154,325    2.6%
+  PullRequestReviewEvent                139,442    2.3%
+  IssuesEvent                           102,853    1.7%
+  PullRequestReviewCommentEvent          88,005    1.5%
+  ForkEvent                              58,524    1.0%
+  ReleaseEvent                           32,424    0.5%
+  MemberEvent                            20,413    0.3%
+  PublicEvent                            19,852    0.3%
+  GollumEvent                             7,662    0.1%
+  CommitCommentEvent                      4,233    0.1%
+PushEvent with payload.commits: 100.0% | with payload.size: 100.0%
+issue/PR/comment objects with author_association: 100.0%

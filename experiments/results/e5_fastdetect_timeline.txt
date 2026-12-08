@@ -1,0 +1,12 @@
+run=1 kill_executor=1 killed_at=16.8s removed_at=23.5s detect_delay=6.7s replacement=5 registered_at=25.3s (8.5s after kill)
+run=2 kill_executor=2 killed_at=44.8s removed_at=49.5s detect_delay=4.6s replacement=6 registered_at=50.9s (6.1s after kill)
+run=3 kill_executor=3 killed_at=185.8s removed_at=188.4s detect_delay=2.6s replacement=7 registered_at=190.0s (4.2s after kill)
+failed_task stage=6 attempt=0 reason=Resubmitted on_executor=1 launch=16.3s end=17.0s waited=0.7s
+failed_task stage=6 attempt=0 reason=Resubmitted on_executor=1 launch=13.0s end=16.3s waited=3.3s
+failed_task stage=6 attempt=0 reason=Resubmitted on_executor=1 launch=17.0s end=17.6s waited=0.6s
+failed_task stage=6 attempt=0 reason=ExecutorLostFailure on_executor=1 launch=17.6s end=23.5s waited=5.9s
+failed_task stage=21 attempt=0 reason=ExecutorLostFailure on_executor=2 launch=44.3s end=49.5s waited=5.2s
+failed_task stage=21 attempt=0 reason=FetchFailed on_executor=3 launch=46.4s end=170.5s waited=124.1s cause=ExecutorDeadException
+failed_task stage=21 attempt=0 reason=FetchFailed on_executor=4 launch=50.4s end=174.5s waited=124.1s cause=ExecutorDeadException
+failed_task stage=37 attempt=0 reason=ExecutorLostFailure on_executor=3 launch=186.1s end=188.4s waited=2.3s
+failed_task stage=37 attempt=0 reason=FetchFailed on_executor=4 launch=189.3s end=265.0s waited=75.7s cause=ExecutorDeadException

@@ -1,0 +1,16 @@
+# Output of: TAG=0.3 bash scripts/submit.sh gold-build 4 jobs/gold/build.py  (02/12/2026, 4 executors)
+deployment.apps/trino-coordinator scaled
+sparkapplication.sparkoperator.k8s.io/gold-build created
+STATE=COMPLETED wall_s=213
+GOLD lake.gold.daily_summary rows=21
+GOLD lake.gold.event_type_hourly rows=7560
+GOLD lake.gold.repo_daily_activity rows=20853404
+GOLD lake.gold.repo_growth_daily rows=65481
+GOLD lake.gold.issue_response rows=988311
+GOLD lake.gold.community_metric rows=17730
+RESULT job=gold.build status=ok duration_s=197.1 rows_in=0 rows_out=21932507 daily_summary=21 event_type_hourly=7560 repo_daily_activity=20853404 repo_growth_daily=65481 issue_response=988311 community_metric=17730
+
+# Rerun 02/12/2026 after adding the eligibility rule: TAG=0.4 bash scripts/submit.sh gold-cm 4 jobs/gold/build.py --tables community_metric
+STATE=COMPLETED wall_s=33
+GOLD lake.gold.community_metric rows=17730
+RESULT job=gold.build status=ok duration_s=10.2 rows_in=0 rows_out=17730 community_metric=17730

@@ -1,0 +1,137 @@
+                                                                                         Query Plan                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 476                                                                                                                                                                         
+ Queued: 632.76us, Analysis: 51.65ms, Planning: 92.92ms, Execution: 1.41s                                                                                                                   
+ Fragment 1 [ROUND_ROBIN]                                                                                                                                                                   
+     CPU: 2.31ms, Scheduled: 2.28ms, Blocked 10.81s (Input: 9.61s, Output: 0.00ns), Input: 3 rows (231B); per task: avg.: 3.00 std.dev.: 0.00, Output: 3 rows (231B)                        
+     Peak Memory: 636B, Tasks count: 1; per task: max: 636B                                                                                                                                 
+     Output layout: [gid_22, count_if, count_if_4, count_if_5, count_if_6, expr_26, expr_27, expr_28, expr_29]                                                                              
+     Output partitioning: SINGLE []                                                                                                                                                         
+     LocalMerge[orderBy = [gid_22 ASC NULLS LAST]]                                                                                                                                          
+     │   Layout: [gid_22:date, count_if:bigint, count_if_4:bigint, count_if_5:bigint, count_if_6:bigint, expr_26:double, expr_27:double, expr_28:double, expr_29:double]                    
+     │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                                                          
+     │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 1.20s (3.36%), Output: 3 rows (231B)                                                                                      
+     │   Input avg.: 0.38 rows, Input std.dev.: 129.10%                                                                                                                                     
+     └─ PartialSort[orderBy = [gid_22 ASC NULLS LAST]]                                                                                                                                      
+        │   Layout: [gid_22:date, count_if:bigint, count_if_4:bigint, count_if_5:bigint, count_if_6:bigint, expr_26:double, expr_27:double, expr_28:double, expr_29:double]                 
+        │   CPU: 1.00ms (0.01%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 3 rows (231B)                                                                                  
+        │   Input avg.: 0.38 rows, Input std.dev.: 129.10%                                                                                                                                  
+        └─ RemoteSource[sourceFragmentIds = [2]]                                                                                                                                            
+               Layout: [gid_22:date, count_if:bigint, count_if_4:bigint, count_if_5:bigint, count_if_6:bigint, expr_26:double, expr_27:double, expr_28:double, expr_29:double]              
+               CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 9.61s (26.94%), Output: 3 rows (231B)                                                                               
+               Input avg.: 0.38 rows, Input std.dev.: 129.10%                                                                                                                               
+                                                                                                                                                                                            
+ Fragment 2 [HASH]                                                                                                                                                                          
+     CPU: 13.15ms, Scheduled: 29.60ms, Blocked 29.09s (Input: 10.42s, Output: 0.00ns), Input: 126 rows (4.12kB); per task: avg.: 126.00 std.dev.: 0.00, Output: 3 rows (231B)               
+     Peak Memory: 1.00MB, Tasks count: 1; per task: max: 1.38MB                                                                                                                             
+     Output layout: [gid_22, count_if, count_if_4, count_if_5, count_if_6, expr_26, expr_27, expr_28, expr_29]                                                                              
+     Output partitioning: ROUND_ROBIN []                                                                                                                                                    
+     Project[]                                                                                                                                                                              
+     │   Layout: [gid_22:date, count_if:bigint, count_if_4:bigint, count_if_5:bigint, count_if_6:bigint, expr_26:double, expr_27:double, expr_28:double, expr_29:double]                    
+     │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                                          
+     │   CPU: 1.00ms (0.01%), Scheduled: 1.00ms (0.00%), Blocked: 0.00ns (0.00%), Output: 3 rows (231B)                                                                                     
+     │   Input avg.: 0.38 rows, Input std.dev.: 129.10%                                                                                                                                     
+     │   expr_26 := round($operator$divide($operator$multiply(CAST(count_if_4 AS double), double '100.0'), CAST($operator$add(count_if_4, count_if_5) AS double)), integer '1')             
+     │   expr_27 := round($operator$divide($operator$multiply(CAST(count_if_23 AS double), double '1.0'), CAST(count_if AS double)), integer '1')                                           
+     │   expr_28 := round($operator$divide($operator$multiply(CAST(count_if_24 AS double), double '1.0'), CAST(count_if AS double)), integer '2')                                           
+     │   expr_29 := round($operator$divide($operator$multiply(CAST(count_if_25 AS double), double '1.0'), CAST(count_if AS double)), integer '2')                                           
+     └─ InnerJoin[criteria = (gid_22 = gid), distribution = PARTITIONED]                                                                                                                    
+        │   Layout: [gid_22:date, count_if_23:bigint, count_if_24:bigint, count_if_25:bigint, count_if:bigint, count_if_4:bigint, count_if_5:bigint, count_if_6:bigint]                     
+        │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}                                                                                                                        
+        │   CPU: 2.00ms (0.02%), Scheduled: 3.00ms (0.01%), Blocked: 3.05s (8.55%), Output: 3 rows (204B)                                                                                   
+        │   Left (probe) Input avg.: 0.38 rows, Input std.dev.: 129.10%                                                                                                                     
+        │   Right (build) Input avg.: 0.38 rows, Input std.dev.: 129.10%                                                                                                                    
+        │   Distribution: PARTITIONED                                                                                                                                                       
+        ├─ Aggregate[type = FINAL, keys = [gid_22]]                                                                                                                                         
+        │  │   Layout: [gid_22:date, count_if_23:bigint, count_if_24:bigint, count_if_25:bigint]                                                                                            
+        │  │   Estimates: {rows: ? (?), cpu: 3.51G, memory: ?, network: 0B}                                                                                                                 
+        │  │   CPU: 1.00ms (0.01%), Scheduled: 1.00ms (0.00%), Blocked: 0.00ns (0.00%), Output: 3 rows (96B)                                                                                
+        │  │   Input avg.: 13.13 rows, Input std.dev.: 129.10%                                                                                                                              
+        │  │   count_if_23 := count_if(count_if_30)                                                                                                                                         
+        │  │   count_if_24 := count_if(count_if_31)                                                                                                                                         
+        │  │   count_if_25 := count_if(count_if_32)                                                                                                                                         
+        │  └─ LocalExchange[partitioning = HASH, arguments = [gid_22::date]]                                                                                                                
+        │     │   Layout: [gid_22:date, count_if_30:bigint, count_if_31:bigint, count_if_32:bigint]                                                                                         
+        │     │   Estimates: {rows: 117726613 (3.51GB), cpu: 3.51G, memory: 0B, network: 0B}                                                                                                
+        │     │   CPU: 2.00ms (0.02%), Scheduled: 8.00ms (0.03%), Blocked: 8.33s (23.35%), Output: 105 rows (3.28kB)                                                                        
+        │     │   Input avg.: 13.13 rows, Input std.dev.: 33.52%                                                                                                                            
+        │     └─ RemoteSource[sourceFragmentIds = [3]]                                                                                                                                      
+        │            Layout: [gid_22:date, count_if_30:bigint, count_if_31:bigint, count_if_32:bigint]                                                                                      
+        │            CPU: 1.00ms (0.01%), Scheduled: 12.00ms (0.05%), Blocked: 9.49s (26.60%), Output: 105 rows (3.28kB)                                                                    
+        │            Input avg.: 13.13 rows, Input std.dev.: 33.52%                                                                                                                         
+        └─ Aggregate[type = FINAL, keys = [gid]]                                                                                                                                            
+           │   Layout: [gid:date, count_if:bigint, count_if_4:bigint, count_if_5:bigint, count_if_6:bigint]                                                                                 
+           │   Estimates: {rows: ? (?), cpu: 294.09M, memory: ?, network: 0B}                                                                                                               
+           │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 3 rows (123B)                                                                               
+           │   Input avg.: 2.63 rows, Input std.dev.: 129.10%                                                                                                                               
+           │   count_if := count_if(count_if_33)                                                                                                                                            
+           │   count_if_4 := count_if(count_if_34)                                                                                                                                          
+           │   count_if_5 := count_if(count_if_35)                                                                                                                                          
+           │   count_if_6 := count_if(count_if_36)                                                                                                                                          
+           └─ LocalExchange[partitioning = HASH, arguments = [gid::date]]                                                                                                                   
+              │   Layout: [gid:date, count_if_33:bigint, count_if_34:bigint, count_if_35:bigint, count_if_36:bigint]                                                                        
+              │   Estimates: {rows: 7521484 (294.09MB), cpu: 294.09M, memory: 0B, network: 0B}                                                                                              
+              │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 3.06s (8.58%), Output: 21 rows (861B)                                                                            
+              │   Input avg.: 2.63 rows, Input std.dev.: 237.09%                                                                                                                            
+              └─ RemoteSource[sourceFragmentIds = [4]]                                                                                                                                      
+                     Layout: [gid:date, count_if_33:bigint, count_if_34:bigint, count_if_35:bigint, count_if_36:bigint]                                                                     
+                     CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 931.00ms (2.61%), Output: 21 rows (861B)                                                                      
+                     Input avg.: 2.63 rows, Input std.dev.: 237.09%                                                                                                                         
+                                                                                                                                                                                            
+ Fragment 3 [SOURCE]                                                                                                                                                                        
+     CPU: 10.72s, Scheduled: 22.82s, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 117726613 rows (3.93GB); per task: avg.: 117726613.00 std.dev.: 0.00, Output: 105 rows (3.28kB) 
+     Peak Memory: 135.85MB, Tasks count: 1; per task: max: 139.38MB                                                                                                                         
+     Output layout: [gid_22, count_if_30, count_if_31, count_if_32]                                                                                                                         
+     Output partitioning: HASH [gid_22]                                                                                                                                                     
+     Aggregate[type = PARTIAL, keys = [gid_22]]                                                                                                                                             
+     │   Layout: [gid_22:date, count_if_30:bigint, count_if_31:bigint, count_if_32:bigint]                                                                                                  
+     │   Estimates: {rows: 117726613 (3.51GB), cpu: ?, memory: ?, network: ?}                                                                                                               
+     │   CPU: 3.53s (29.49%), Scheduled: 6.60s (25.48%), Blocked: 0.00ns (0.00%), Output: 105 rows (3.28kB)                                                                                 
+     │   Input avg.: 1121205.84 rows, Input std.dev.: 48.74%                                                                                                                                
+     │   count_if_30 := count_if(expr_18)                                                                                                                                                   
+     │   count_if_31 := count_if(expr_19)                                                                                                                                                   
+     │   count_if_32 := count_if(expr_20)                                                                                                                                                   
+     └─ ScanProject[table = lake:silver.events$data@7714207459469291760]                                                                                                                    
+            Layout: [expr_18:boolean, expr_19:boolean, expr_20:boolean, gid_22:date]                                                                                                        
+            Estimates: {rows: 117726613 (1.21GB), cpu: 2.03G, memory: 0B, network: 0B}/{rows: 117726613 (1.21GB), cpu: 1.21G, memory: 0B, network: 0B}                                      
+            CPU: 7.19s (60.14%), Scheduled: 16.23s (62.70%), Blocked: 0.00ns (0.00%), Output: 117726613 rows (2.52GB)                                                                       
+            Input avg.: 1121205.84 rows, Input std.dev.: 48.74%                                                                                                                             
+            expr_18 := (event_type = varchar 'PushEvent')                                                                                                                                   
+            expr_19 := (event_type = varchar 'IssuesEvent')                                                                                                                                 
+            expr_20 := (event_type = varchar 'ForkEvent')                                                                                                                                   
+            gid_22 := CAST(date_trunc(varchar(4) 'week', created_at_8) AS date)                                                                                                             
+            event_type := 2:event_type:varchar                                                                                                                                              
+            created_at_8 := 3:created_at:timestamp(6) with time zone                                                                                                                        
+            Input: 117726613 rows (3.93GB), Filtered: 0.00%, Physical input: 504.63MB, Physical input time: 1.94s, Splits: 105, Splits generation wait time: 19.53ms                        
+                                                                                                                                                                                            
+ Fragment 4 [SOURCE]                                                                                                                                                                        
+     CPU: 1.23s, Scheduled: 3.03s, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 7521484 rows (219.97MB); per task: avg.: 7521484.00 std.dev.: 0.00, Output: 21 rows (861B)        
+     Peak Memory: 960B, Tasks count: 1; per task: max: 1.88MB                                                                                                                               
+     Output layout: [gid, count_if_33, count_if_34, count_if_35, count_if_36]                                                                                                               
+     Output partitioning: HASH [gid]                                                                                                                                                        
+     Aggregate[type = PARTIAL, keys = [gid]]                                                                                                                                                
+     │   Layout: [gid:date, count_if_33:bigint, count_if_34:bigint, count_if_35:bigint, count_if_36:bigint]                                                                                 
+     │   Estimates: {rows: 7521484 (294.09MB), cpu: ?, memory: ?, network: ?}                                                                                                               
+     │   CPU: 268.00ms (2.24%), Scheduled: 495.00ms (1.91%), Blocked: 0.00ns (0.00%), Output: 21 rows (861B)                                                                                
+     │   Input avg.: 358165.90 rows, Input std.dev.: 21.38%                                                                                                                                 
+     │   count_if_33 := count_if(expr)                                                                                                                                                      
+     │   count_if_34 := count_if(expr_0)                                                                                                                                                    
+     │   count_if_35 := count_if(expr_1)                                                                                                                                                    
+     │   count_if_36 := count_if(expr_2)                                                                                                                                                    
+     └─ ScanProject[table = lake:silver.pull_request_events$data@6503246084310757875]                                                                                                       
+            Layout: [expr:boolean, expr_0:boolean, expr_1:boolean, expr_2:boolean, gid:date]                                                                                                
+            Estimates: {rows: 7521484 (93.25MB), cpu: 146.15M, memory: 0B, network: 0B}/{rows: 7521484 (93.25MB), cpu: 93.25M, memory: 0B, network: 0B}                                     
+            CPU: 964.00ms (8.06%), Scheduled: 2.54s (9.81%), Blocked: 0.00ns (0.00%), Output: 7521484 rows (150.59MB)                                                                       
+            Input avg.: 358165.90 rows, Input std.dev.: 21.38%                                                                                                                              
+            expr := (action = varchar 'opened')                                                                                                                                             
+            expr_0 := ((action = varchar 'closed') AND merged)                                                                                                                              
+            expr_1 := ((action = varchar 'closed') AND $not(merged))                                                                                                                        
+            expr_2 := (action = varchar 'reopened')                                                                                                                                         
+            gid := CAST(date_trunc(varchar(4) 'week', created_at) AS date)                                                                                                                  
+            action := 9:action:varchar                                                                                                                                                      
+            created_at := 2:created_at:timestamp(6) with time zone                                                                                                                          
+            merged := 13:merged:boolean                                                                                                                                                     
+            Input: 7521484 rows (219.97MB), Filtered: 0.00%, Physical input: 26.59MB, Physical input time: 909.01ms, Splits: 21, Splits generation wait time: 12.43ms                       
+                                                                                                                                                                                            
+                                                                                                                                                                                            
+(1 row)

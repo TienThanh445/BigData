@@ -1,0 +1,19 @@
+Pipeline test on one day: 2025-03-12 (01/12/2026, k3d 1 server + 3 agents, WSL 12 CPU / ~19.5 GB)
+Image gh-spark:0.2, executors 4 x (1 core, 3g), driver 1 core 2g, Trino scaled to 0.
+Commands: bash scripts/submit.sh <name> 4 jobs/<stage>.py --start 2025-03-12 ; checks: scripts/check_day.sql
+
+Stage           duration_s (job_runs)  wall_s (incl. pod start)  rows_in   rows_out
+bronze.load_day 135.5 / 138.0 (rerun)  166 / 163                 6005191   6005191 (manifest 6005191, quarantine 0)
+silver.events   33.0 / 33.5 (rerun)    54 / 59                   6005191   6005190 (1 duplicate event_id)
+silver.typed    116.3                  136                       -         4852332 (6 tables)
+
+Typed tables vs silver.events per type (all OK, 0 null keys):
+PushEvent 3777539 | PullRequestEvent 408312 | WatchEvent 262314 | IssueCommentEvent 242790 | IssuesEvent 102853 | ForkEvent 58524
+
+Sizes (Iceberg $files): raw gz 2.73 GiB (2.93 GB) | bronze 2.009 GB, 24 files | silver.events 0.116 GB, 5 files
+| silver.push_events 0.293 GB | silver.pull_request_events 0.020 GB
+All events of the 2025-03-12 raw files have created_at on 2025-03-12 (bronze_rows by created_at = all rows).
+Rerun of bronze + silver for the same day: totals unchanged (bronze 6005191, silver 6005190) -> idempotent.
+
+Backfill estimate for 21 days (avg 2.4 GiB/day vs 2.73 for this day): bronze ~45 min, silver ~12 min,
+typed ~40 min, + app start -> ~1.5-2 h with 4 executors.

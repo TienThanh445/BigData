@@ -1,0 +1,9 @@
+# Same local-path provisioner as the default class, but PersistentVolumes are kept
+# when their PVC is deleted (raw GH Archive data must never disappear by accident).
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: local-path-retain
+provisioner: rancher.io/local-path
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer

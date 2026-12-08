@@ -1,0 +1,40 @@
+stage=0    attempt=0 exec=3 start=    8.3s dur=   0.87s tasks=1    ok=1    failed=- task_med=  0.33s task_max=  0.33s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=2    attempt=0 exec=3 start=    9.3s dur=   0.20s tasks=1    ok=1    failed=- task_med=  0.10s task_max=  0.10s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=3    attempt=0 exec=4 start=    9.8s dur=   2.32s tasks=1    ok=1    failed=- task_med=  0.74s task_max=  0.74s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=5    attempt=0 exec=4 start=   12.1s dur=   0.24s tasks=1    ok=1    failed=- task_med=  0.15s task_max=  0.15s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=6    attempt=0 exec=6 start=   13.0s dur=  12.19s tasks=30   ok=33   failed=Resubmitted:3,ExecutorLostFailure:1 task_med=  0.51s task_max=  4.00s input=   284.3MB shuffle_r=     0.0MB shuffle_w=   155.8MB spill=   0.0MB name=sql
+stage=8    attempt=0 exec=6 start=   25.4s dur=   4.65s tasks=4    ok=4    failed=- task_med=  3.45s task_max=  3.66s input=     0.0MB shuffle_r=   139.9MB shuffle_w=    80.8MB spill=   0.0MB name=sql
+stage=11   attempt=0 exec=6 start=   30.1s dur=   2.47s tasks=4    ok=4    failed=- task_med=  1.25s task_max=  1.27s input=     0.0MB shuffle_r=    80.8MB shuffle_w=   115.9MB spill=   0.0MB name=sql
+stage=15   attempt=0 exec=6 start=   32.8s dur=   5.95s tasks=5    ok=5    failed=- task_med=  3.25s task_max=  3.80s input=     0.0MB shuffle_r=   115.9MB shuffle_w=     0.0MB spill=   0.0MB name=sql
+stage=16   attempt=0 exec=7 start=   39.1s dur=   0.38s tasks=2    ok=2    failed=- task_med=  0.25s task_max=  0.32s input=     0.5MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=18   attempt=0 exec=7 start=   39.5s dur=   0.10s tasks=1    ok=1    failed=- task_med=  0.02s task_max=  0.02s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=19   attempt=0 exec=9 start=   39.9s dur=   4.34s tasks=30   ok=30   failed=- task_med=  0.40s task_max=  0.88s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   139.9MB spill=   0.0MB name=sql
+stage=21   attempt=0 exec=9 start=   44.2s dur= 126.27s tasks=5    ok=3    failed=ExecutorLostFailure:1,FetchFailed:2 task_med=  2.15s task_max=  2.48s input=     0.0MB shuffle_r=   104.2MB shuffle_w=    61.2MB spill=   0.0MB name=sql
+stage=20   attempt=1 exec=9 start=  170.7s dur=   2.96s tasks=7    ok=7    failed=- task_med=  0.40s task_max=  2.36s input=    64.2MB shuffle_r=     0.0MB shuffle_w=    34.5MB spill=   0.0MB name=sql
+stage=21   attempt=1 exec=9 start=  173.7s dur=   1.54s tasks=2    ok=2    failed=- task_med=  0.81s task_max=  1.51s input=     0.0MB shuffle_r=    35.7MB shuffle_w=    21.1MB spill=   0.0MB name=sql
+stage=24   attempt=0 exec=9 start=  175.2s dur=   1.92s tasks=4    ok=4    failed=- task_med=  1.08s task_max=  1.13s input=     0.0MB shuffle_r=    82.3MB shuffle_w=   117.6MB spill=   0.0MB name=sql
+stage=28   attempt=0 exec=9 start=  177.2s dur=   2.74s tasks=5    ok=5    failed=- task_med=  1.53s task_max=  1.61s input=     0.0MB shuffle_r=   117.6MB shuffle_w=     0.0MB spill=   0.0MB name=sql
+stage=29   attempt=0 exec=10 start=  180.1s dur=   0.26s tasks=2    ok=2    failed=- task_med=  0.13s task_max=  0.20s input=     0.5MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=31   attempt=0 exec=10 start=  180.4s dur=   0.11s tasks=1    ok=1    failed=- task_med=  0.05s task_max=  0.05s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=32   attempt=0 exec=12 start=  180.7s dur=   2.80s tasks=30   ok=30   failed=- task_med=  0.36s task_max=  0.60s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   139.9MB spill=   0.0MB name=sql
+stage=34   attempt=0 exec=12 start=  183.5s dur=   2.60s tasks=5    ok=5    failed=- task_med=  1.94s task_max=  2.52s input=     0.0MB shuffle_r=   139.9MB shuffle_w=    82.3MB spill=   0.0MB name=sql
+stage=37   attempt=0 exec=12 start=  186.1s dur=  78.85s tasks=4    ok=3    failed=ExecutorLostFailure:1,FetchFailed:1 task_med=  1.13s task_max=  1.16s input=     0.0MB shuffle_r=    61.7MB shuffle_w=    88.5MB spill=   0.0MB name=sql
+stage=35   attempt=0 exec=12 start=  265.2s dur=   3.05s tasks=8    ok=8    failed=- task_med=  0.37s task_max=  2.42s input=    67.9MB shuffle_r=     0.0MB shuffle_w=    35.7MB spill=   0.0MB name=sql
+stage=36   attempt=1 exec=12 start=  268.2s dur=   1.46s tasks=1    ok=1    failed=- task_med=  1.44s task_max=  1.44s input=     0.0MB shuffle_r=    34.3MB shuffle_w=    20.2MB spill=   0.0MB name=sql
+stage=37   attempt=1 exec=12 start=  269.7s dur=   0.87s tasks=1    ok=1    failed=- task_med=  0.83s task_max=  0.83s input=     0.0MB shuffle_r=    20.6MB shuffle_w=    29.3MB spill=   0.0MB name=sql
+stage=41   attempt=0 exec=12 start=  270.6s dur=   2.67s tasks=5    ok=5    failed=- task_med=  1.38s task_max=  2.29s input=     0.0MB shuffle_r=   117.7MB shuffle_w=     0.0MB spill=   0.0MB name=sql
+stage=42   attempt=0 exec=13 start=  273.4s dur=   0.16s tasks=2    ok=2    failed=- task_med=  0.09s task_max=  0.14s input=     0.5MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=44   attempt=0 exec=13 start=  273.6s dur=   0.03s tasks=1    ok=1    failed=- task_med=  0.01s task_max=  0.01s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=45   attempt=0 exec=14 start=  273.7s dur=   0.14s tasks=1    ok=1    failed=- task_med=  0.11s task_max=  0.11s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=47   attempt=0 exec=14 start=  273.8s dur=   0.06s tasks=1    ok=1    failed=- task_med=  0.03s task_max=  0.03s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=48   attempt=0 exec=15 start=  274.1s dur=   0.69s tasks=4    ok=4    failed=- task_med=  0.49s task_max=  0.57s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=append
+executor_added   id=2 at=4.9s
+executor_added   id=1 at=4.9s
+executor_added   id=3 at=5.0s
+executor_added   id=4 at=5.0s
+executor_removed id=1 at=23.5s reason=The executor with ID 1 (registered at 1796407068107 ms) was not found in the cluster at the polling 
+executor_added   id=5 at=25.3s
+executor_removed id=2 at=49.5s reason=The executor with ID 2 (registered at 1796407068053 ms) was not found in the cluster at the polling 
+executor_added   id=6 at=50.9s
+executor_removed id=3 at=188.4s reason=The executor with ID 3 (registered at 1796407068140 ms) was not found in the cluster at the polling 
+executor_added   id=7 at=190.0s

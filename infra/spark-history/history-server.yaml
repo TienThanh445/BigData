@@ -1,0 +1,47 @@
+# Spark History Server in namespace `processing`: the Spark UI of every finished job, rebuilt from the
+# event logs that every SparkApplication writes to s3a://spark-logs/events (infra/jobs/spark-job.tmpl.yaml).
+# Used for experiment evidence after the run (E4 executors, E5 failed tasks / stage retries, E6 SQL DAG).
+# Same image as the jobs (Spark 3.5.3 + hadoop-aws). Read-only on the logs: the cleaner stays off.
+#   kubectl apply -f infra/spark-history/history-server.yaml
+#   kubectl -n processing port-forward svc/spark-history 18080:18080     # then http://localhost:18080
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: spark-history, namespace: processing, labels: {app: spark-history}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: spark-history}}
+  template:
+    metadata: {labels: {app: spark-history}}
+    spec:
+      containers:
+        - name: history
+          image: gh-registry:5000/gh-spark:0.6
+          command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.history.HistoryServer"]
+          envFrom: [{secretRef: {name: minio-creds}}]     # AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY for S3A
+          env:
+            - {name: SPARK_DAEMON_MEMORY, value: 1g}
+            - name: SPARK_HISTORY_OPTS
+              value: >-
+                -Dspark.history.fs.logDirectory=s3a://spark-logs/events
+                -Dspark.history.fs.update.interval=30s
+                -Dspark.history.fs.cleaner.enabled=false
+                -Dspark.history.ui.port=18080
+                -Dspark.hadoop.fs.s3a.endpoint=http://minio.storage:9000
+                -Dspark.hadoop.fs.s3a.path.style.access=true
+                -Dspark.hadoop.fs.s3a.impl=org.apache.hadoop.fs.s3a.S3AFileSystem
+                -Dspark.hadoop.fs.s3a.aws.credentials.provider=com.amazonaws.auth.EnvironmentVariableCredentialsProvider
+          ports: [{name: ui, containerPort: 18080}]
+          resources:
+            requests: {cpu: 100m, memory: 1Gi}
+            limits: {memory: 1536Mi}
+          readinessProbe:
+            httpGet: {path: /api/v1/version, port: 18080}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata: {name: spark-history, namespace: processing}
+spec:
+  selector: {app: spark-history}
+  ports: [{name: ui, port: 18080, targetPort: 18080}]

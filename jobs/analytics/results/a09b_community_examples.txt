@@ -1,0 +1,23 @@
+                 repo_name                  | issues_opened | distinct_openers | responded_72h | response_rate_72h | median_hours_responded 
+--------------------------------------------+---------------+------------------+---------------+-------------------+------------------------
+ Kas-tle/java2bedrock.sh                    |          1302 |              389 |             0 |               0.0 |                   NULL 
+ department-of-veterans-affairs/va.gov-team |          1092 |              236 |           229 |            0.2097 |               3.140000 
+ langgenius/dify                            |          1045 |              740 |           734 |            0.7024 |               0.550000 
+ oxen-io/session-desktop-temp               |          1010 |              362 |             0 |               0.0 |                   NULL 
+ session-foundation/session-desktop         |           986 |              356 |             0 |               0.0 |                   NULL 
+ microsoft/vscode                           |           917 |              674 |           481 |            0.5245 |               4.820000 
+ stackblitz/bolt.new                        |           759 |              679 |            73 |            0.0962 |               5.010000 
+ rairprotocol/dev-dapp-season1              |           716 |              224 |             3 |            0.0042 |               0.460000 
+ microsoft/vscode-copilot-release           |           709 |              619 |           241 |            0.3399 |              13.150000 
+ IAAR-Shanghai/SurveyX                      |           678 |              446 |           141 |             0.208 |              51.980000 
+ Gazzerapp/Gazzerapp                        |           653 |                8 |           537 |            0.8224 |               0.690000 
+ hedge-dev/UnleashedRecomp                  |           618 |              494 |           536 |            0.8673 |               0.090000 
+ flutter/flutter                            |           614 |              351 |           334 |             0.544 |              11.330000 
+ llvm/llvm-project                          |           587 |              329 |           449 |            0.7649 |               0.130000 
+ home-assistant/core                        |           583 |              536 |           348 |            0.5969 |               2.550000 
+ elastic/kibana                             |           575 |              152 |           477 |            0.8296 |               0.000000 
+ CherryHQ/cherry-studio                     |           562 |              451 |           437 |            0.7776 |               0.710000 
+ Expensify/App                              |           557 |               54 |           411 |            0.7379 |               2.930000 
+ mannaandpoem/OpenManus                     |           525 |              430 |           351 |            0.6686 |               1.320000 
+ git-up/GitUp                               |           511 |               67 |            83 |            0.1624 |               0.310000 
+(20 rows)

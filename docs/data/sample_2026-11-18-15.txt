@@ -1,0 +1,17 @@
+== sample\2026-11-18
+files: 1
+compressed: 0.004 GiB | uncompressed: 0.020 GiB | ratio: 5.0x
+events: 4,500 | bad lines: 0
+  PullRequestEvent                        1,914   42.5%
+  IssuesEvent                               905   20.1%
+  PullRequestReviewEvent                    615   13.7%
+  IssueCommentEvent                         462   10.3%
+  ReleaseEvent                              259    5.8%
+  WatchEvent                                232    5.2%
+  ForkEvent                                  49    1.1%
+  MemberEvent                                34    0.8%
+  PublicEvent                                12    0.3%
+  CommitCommentEvent                         10    0.2%
+  GollumEvent                                 6    0.1%
+  DiscussionEvent                             2    0.0%
+issue/PR/comment objects with author_association: 0.0%

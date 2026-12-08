@@ -1,0 +1,16 @@
+# Namespaces used by the project. Apply: kubectl apply -f infra/k3d/namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata: {name: storage}        # MinIO, Postgres (Iceberg JDBC catalog)
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: processing}     # Spark Operator, Spark applications
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: serving}        # Trino, Superset
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: orchestration}  # Downloader jobs, backfill jobs

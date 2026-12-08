@@ -1,0 +1,6 @@
+sparkapplication.sparkoperator.k8s.io/e3-layouts created
+STATE=COMPLETED wall_s=125
+E3TABLE layout=e3_l1_days rows=39099563 files=7 bytes=698157783 partitions=7 avg_file_mb=99.7 min_file_kb=83193.2 max_file_mb=107.6
+E3TABLE layout=e3_l2_month_bucket rows=39099563 files=16 bytes=736686538 partitions=16 avg_file_mb=46.0 min_file_kb=44310.8 max_file_mb=48.3
+E3TABLE layout=e3_l3_days_type rows=39099563 files=105 bytes=836220799 partitions=105 avg_file_mb=8.0 min_file_kb=82.4 max_file_mb=67.6
+RESULT job=e3.layouts status=ok duration_s=103.7 rows_in=0 rows_out=117298689 layout=e3_l1_days rows=39099563 files=7 bytes=698157783 partitions=7 avg_file_mb=99.7 min_file_kb=83193.2 max_file_mb=107.6 | layout=e3_l2_month_bucket rows=39099563 files=16 bytes=736686538 partitions=16 avg_file_mb=46.0 min_file_kb=44310.8 max_file_mb=48.3 | layout=e3_l3_days_type rows=39099563 files=105 bytes=836220799 partitions=105 avg_file_mb=8.0 min_file_kb=82.4 max_file_mb=67.6

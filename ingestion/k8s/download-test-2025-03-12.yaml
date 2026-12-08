@@ -1,0 +1,22 @@
+# Test run: ingest one day (24 files, ~2.7 GiB) into gharchive-raw.
+#   kubectl apply -f ingestion/k8s/download-test-2025-03-12.yaml
+#   kubectl -n orchestration logs -f job/download-test-2025-03-12
+apiVersion: batch/v1
+kind: Job
+metadata: {name: download-test-2025-03-12, namespace: orchestration}
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: downloader
+          image: gh-registry:5000/gh-downloader:0.2
+          args: ["--start", "2025-03-12", "--end", "2025-03-12", "--workers", "4"]
+          env: [{name: MINIO_ENDPOINT, value: "http://minio.storage:9000"}]
+          envFrom: [{secretRef: {name: minio-creds}}]
+          resources:
+            requests: {cpu: 500m, memory: 256Mi}
+            limits: {memory: 512Mi}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {sizeLimit: 2Gi}}]

@@ -1,0 +1,50 @@
+deployment.apps/trino-coordinator scaled
+sparkapplication.sparkoperator.k8s.io/e2-d2 created
+STATE=COMPLETED wall_s=43
+EQSNAP when=before table=lake.exp.scale_out snapshots=14 last_operation=append last_added=30441
+EQ start run=1
+EQ run=1 variant=base rows_in=11683133 seconds=11.64 rows_out=10006 checksum=-36935117548
+EQ start run=2
+EQ run=2 variant=base rows_in=11683133 seconds=4.91 rows_out=10006 checksum=-36935117548
+EQ start run=3
+EQ run=3 variant=base rows_in=11683133 seconds=3.42 rows_out=10006 checksum=-36935117548
+EQSNAP when=after table=lake.exp.scale_out snapshots=17 last_operation=append last_added=10006
+RESULT job=exp.scale_query.base status=ok duration_s=25.5 rows_in=11683133 rows_out=10006 1=11.6s 2=4.9s 3=3.4s
+app=spark-1d73a2595fc948c5894babf4623fe42d
+360 events -> /tmp/e2-d2.evlog.json
+sparkapplication.sparkoperator.k8s.io/e2-d9 created
+STATE=COMPLETED wall_s=64
+EQSNAP when=before table=lake.exp.scale_out snapshots=17 last_operation=append last_added=10006
+EQ start run=1
+EQ run=1 variant=base rows_in=51007805 seconds=20.74 rows_out=40954 checksum=44321669072
+EQ start run=2
+EQ run=2 variant=base rows_in=51007805 seconds=10.96 rows_out=40954 checksum=44321669072
+EQ start run=3
+EQ run=3 variant=base rows_in=51007805 seconds=10.02 rows_out=40954 checksum=44321669072
+EQSNAP when=after table=lake.exp.scale_out snapshots=20 last_operation=append last_added=40954
+RESULT job=exp.scale_query.base status=ok duration_s=46.6 rows_in=51007805 rows_out=40954 1=20.7s 2=11.0s 3=10.0s
+app=spark-f284462b189142a2b9b65a4c88730e9b
+562 events -> /tmp/e2-d9.evlog.json
+sparkapplication.sparkoperator.k8s.io/e2-d21 created
+STATE=COMPLETED wall_s=117
+EQSNAP when=before table=lake.exp.scale_out snapshots=20 last_operation=append last_added=40954
+EQ start run=1
+EQ run=1 variant=base rows_in=117726613 seconds=40.17 rows_out=95922 checksum=689048296977
+EQ start run=2
+EQ run=2 variant=base rows_in=117726613 seconds=26.92 rows_out=95922 checksum=689048296977
+EQ start run=3
+EQ run=3 variant=base rows_in=117726613 seconds=27.61 rows_out=95922 checksum=689048296977
+EQSNAP when=after table=lake.exp.scale_out snapshots=23 last_operation=append last_added=95922
+RESULT job=exp.scale_query.base status=ok duration_s=99.9 rows_in=117726613 rows_out=95922 1=40.2s 2=26.9s 3=27.6s
+app=spark-0e372c8e6cee4530a3ff30e7f68478ab
+900 events -> /tmp/e2-d21.evlog.json
+config,executors,run,variant,rows_in,seconds,rows_out,checksum
+d2,4,1,base,11683133,11.64,10006,-36935117548
+d2,4,2,base,11683133,4.91,10006,-36935117548
+d2,4,3,base,11683133,3.42,10006,-36935117548
+d9,4,1,base,51007805,20.74,40954,44321669072
+d9,4,2,base,51007805,10.96,40954,44321669072
+d9,4,3,base,51007805,10.02,40954,44321669072
+d21,4,1,base,117726613,40.17,95922,689048296977
+d21,4,2,base,117726613,26.92,95922,689048296977
+d21,4,3,base,117726613,27.61,95922,689048296977

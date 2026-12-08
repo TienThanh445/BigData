@@ -1,0 +1,78 @@
+                                                                                           Query Plan                                                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 476                                                                                                                                                                              
+ Queued: 289.19us, Analysis: 17.44ms, Planning: 12.48ms, Execution: 139.08ms                                                                                                                     
+ Fragment 1 [SINGLE]                                                                                                                                                                             
+     CPU: 1.71ms, Scheduled: 1.85ms, Blocked 216.58ms (Input: 93.50ms, Output: 0.00ns), Input: 20 rows (1.56kB); per task: avg.: 20.00 std.dev.: 0.00, Output: 20 rows (1.56kB)                  
+     Peak Memory: 1.94kB, Tasks count: 1; per task: max: 1.94kB                                                                                                                                  
+     Output layout: [repo_name, issues_opened, responded_72h, response_rate_72h, distinct_openers, expr]                                                                                         
+     Output partitioning: SINGLE []                                                                                                                                                              
+     Project[]                                                                                                                                                                                   
+     │   Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, distinct_openers:bigint, expr:decimal(28,6)]                                          
+     │   Estimates: {rows: 20 (1.92kB), cpu: 1.92k, memory: 0B, network: 0B}                                                                                                                     
+     │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 20 rows (1.56kB)                                                                                       
+     │   Input avg.: 2.50 rows, Input std.dev.: 264.58%                                                                                                                                          
+     │   expr := round(median_hours_responded, integer '2')                                                                                                                                      
+     └─ LocalExchange[partitioning = ROUND_ROBIN]                                                                                                                                                
+        │   Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, median_hours_responded:decimal(27,6), distinct_openers:bigint]                     
+        │   Estimates: {rows: 20 (1.76kB), cpu: 1.76k, memory: 0B, network: 0B}                                                                                                                  
+        │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 110.00ms (41.83%), Output: 20 rows (1.56kB)                                                                                 
+        │   Input avg.: 20.00 rows, Input std.dev.: 0.00%                                                                                                                                        
+        └─ TopN[count = 20, orderBy = [issues_opened DESC NULLS LAST]]                                                                                                                           
+           │   Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, median_hours_responded:decimal(27,6), distinct_openers:bigint]                  
+           │   Estimates: {rows: 20 (1.76kB), cpu: ?, memory: ?, network: ?}                                                                                                                     
+           │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 20 rows (1.56kB)                                                                                 
+           │   Input avg.: 20.00 rows, Input std.dev.: 0.00%                                                                                                                                     
+           └─ LocalExchange[partitioning = SINGLE]                                                                                                                                               
+              │   Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, median_hours_responded:decimal(27,6), distinct_openers:bigint]               
+              │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                                                      
+              │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 13.00ms (4.94%), Output: 20 rows (1.56kB)                                                                             
+              │   Input avg.: 2.50 rows, Input std.dev.: 264.58%                                                                                                                                 
+              └─ RemoteSource[sourceFragmentIds = [2]]                                                                                                                                           
+                     Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, median_hours_responded:decimal(27,6), distinct_openers:bigint]            
+                     CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 94.00ms (35.74%), Output: 20 rows (1.56kB)                                                                         
+                     Input avg.: 2.50 rows, Input std.dev.: 264.58%                                                                                                                              
+                                                                                                                                                                                                 
+ Fragment 2 [SOURCE]                                                                                                                                                                             
+     CPU: 10.92ms, Scheduled: 11.01ms, Blocked 59.42ms (Input: 0.00ns, Output: 0.00ns), Input: 17730 rows (1.42MB); per task: avg.: 17730.00 std.dev.: 0.00, Output: 20 rows (1.56kB)            
+     Peak Memory: 1.94kB, Tasks count: 1; per task: max: 261.24kB                                                                                                                                
+     Output layout: [repo_name, issues_opened, responded_72h, response_rate_72h, median_hours_responded, distinct_openers]                                                                       
+     Output partitioning: SINGLE []                                                                                                                                                              
+     TopNPartial[count = 20, orderBy = [issues_opened DESC NULLS LAST]]                                                                                                                          
+     │   Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, median_hours_responded:decimal(27,6), distinct_openers:bigint]                        
+     │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 20 rows (1.56kB)                                                                                       
+     │   Input avg.: 60.00 rows, Input std.dev.: 0.00%                                                                                                                                           
+     └─ LocalExchange[partitioning = SINGLE]                                                                                                                                                     
+        │   Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, median_hours_responded:decimal(27,6), distinct_openers:bigint]                     
+        │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                                                            
+        │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 7.00ms (2.66%), Output: 60 rows (4.59kB)                                                                                    
+        │   Input avg.: 7.50 rows, Input std.dev.: 129.10%                                                                                                                                       
+        └─ TopNPartial[count = 20, orderBy = [issues_opened DESC NULLS LAST]]                                                                                                                    
+           │   Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, median_hours_responded:decimal(27,6), distinct_openers:bigint]                  
+           │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 60 rows (4.59kB)                                                                                 
+           │   Input avg.: 10.00 rows, Input std.dev.: 141.42%                                                                                                                                   
+           └─ LocalExchange[partitioning = ROUND_ROBIN]                                                                                                                                          
+              │   Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, median_hours_responded:decimal(27,6), distinct_openers:bigint]               
+              │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                                      
+              │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 39.00ms (14.83%), Output: 80 rows (6.16kB)                                                                            
+              │   Input avg.: 20.00 rows, Input std.dev.: 0.00%                                                                                                                                  
+              └─ TopNPartial[count = 20, orderBy = [issues_opened DESC NULLS LAST]]                                                                                                              
+                 │   Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, median_hours_responded:decimal(27,6), distinct_openers:bigint]            
+                 │   CPU: 1.00ms (10.00%), Scheduled: 1.00ms (11.11%), Blocked: 0.00ns (0.00%), Output: 80 rows (6.16kB)                                                                         
+                 │   Input avg.: 1307.75 rows, Input std.dev.: 1.64%                                                                                                                             
+                 └─ ScanFilterProject[table = lake:gold.community_metric$data@3956273977278904781, filterPredicate = (eligible = boolean 'true')]                                                
+                        Layout: [repo_name:varchar, issues_opened:bigint, responded_72h:bigint, response_rate_72h:double, median_hours_responded:decimal(27,6), distinct_openers:bigint]         
+                        Estimates: {rows: 17730 (1.53MB), cpu: 1.56M, memory: 0B, network: 0B}/{rows: ? (?), cpu: 1.56M, memory: 0B, network: 0B}/{rows: ? (?), cpu: ?, memory: 0B, network: 0B} 
+                        CPU: 9.00ms (90.00%), Scheduled: 8.00ms (88.89%), Blocked: 0.00ns (0.00%), Output: 5231 rows (406.62kB)                                                                  
+                        Input avg.: 4432.50 rows, Input std.dev.: 1.13%                                                                                                                          
+                        eligible := 9:eligible:boolean                                                                                                                                           
+                        issues_opened := 3:issues_opened:bigint                                                                                                                                  
+                        median_hours_responded := 6:median_hours_responded:decimal(27,6)                                                                                                         
+                        repo_name := 2:repo_name:varchar                                                                                                                                         
+                        responded_72h := 4:responded_72h:bigint                                                                                                                                  
+                        distinct_openers := 7:distinct_openers:bigint                                                                                                                            
+                        response_rate_72h := 5:response_rate_72h:double                                                                                                                          
+                        Input: 17730 rows (1.42MB), Filtered: 70.50%, Physical input: 450.47kB, Physical input time: 97.37us, Splits: 4, Splits generation wait time: 2.94ms                     
+                                                                                                                                                                                                 
+                                                                                                                                                                                                 
+(1 row)

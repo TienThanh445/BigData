@@ -1,0 +1,254 @@
+EQPLAN-BEGIN
+26/12/04 17:55:09 INFO SparkScanBuilder: Evaluating completely on Iceberg side: created_at IS NOT NULL
+26/12/04 17:55:09 INFO SparkScanBuilder: Evaluating completely on Iceberg side: created_at >= 1740960000000000
+26/12/04 17:55:09 INFO SparkScanBuilder: Evaluating completely on Iceberg side: created_at < 1741564800000000
+26/12/04 17:55:09 INFO V2ScanRelationPushDown: 
+Pushing operators to lake.silver.events
+Pushed Filters: created_at IS NOT NULL, created_at >= 1740960000000000, created_at < 1741564800000000, repo_id IS NOT NULL
+Post-Scan Filters: isnotnull(repo_id#43L)
+         
+26/12/04 17:55:09 INFO SparkScanBuilder: Evaluating completely on Iceberg side: created_at IS NOT NULL
+26/12/04 17:55:09 INFO SparkScanBuilder: Evaluating completely on Iceberg side: created_at >= 1740960000000000
+26/12/04 17:55:09 INFO SparkScanBuilder: Evaluating completely on Iceberg side: created_at < 1741564800000000
+26/12/04 17:55:09 INFO V2ScanRelationPushDown: 
+Pushing operators to lake.silver.events
+Pushed Filters: created_at IS NOT NULL, created_at >= 1740960000000000, created_at < 1741564800000000, repo_id IS NOT NULL
+Post-Scan Filters: isnotnull(repo_id#94L)
+         
+26/12/04 17:55:09 INFO V2ScanRelationPushDown: 
+Output: created_at#37, event_date#38, actor_id#40L, is_bot#42, repo_id#43L
+         
+26/12/04 17:55:09 INFO V2ScanRelationPushDown: 
+Output: created_at#88, event_date#89, actor_id#91L, is_bot#93, repo_id#94L
+         
+26/12/04 17:55:09 INFO SnapshotScan: Scanning table lake.silver.events snapshot 7714207459469291760 created at 2026-12-01T10:08:38.742+00:00 with filter (((created_at IS NOT NULL AND created_at >= (16-digit-int)) AND created_at < (16-digit-int)) AND repo_id IS NOT NULL)
+26/12/04 17:55:09 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.events
+26/12/04 17:55:09 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 30 partition(s) for table lake.silver.events
+26/12/04 17:55:09 INFO SnapshotScan: Scanning table lake.silver.events snapshot 7714207459469291760 created at 2026-12-01T10:08:38.742+00:00 with filter (((created_at IS NOT NULL AND created_at >= (16-digit-int)) AND created_at < (16-digit-int)) AND repo_id IS NOT NULL)
+26/12/04 17:55:09 INFO BaseDistributedDataScan: Planning file tasks locally for table lake.silver.events
+26/12/04 17:55:09 INFO SparkPartitioningAwareScan: Reporting UnknownPartitioning with 30 partition(s) for table lake.silver.events
+26/12/04 17:55:09 INFO BlockManagerInfo: Removed broadcast_1_piece0 on e6-prefilter-92f6f6a24231e935-driver-svc.processing.svc:7079 in memory (size: 6.4 KiB, free: 720.0 MiB)
+26/12/04 17:55:09 INFO BlockManagerInfo: Removed broadcast_1_piece0 on 10.42.2.63:41103 in memory (size: 6.4 KiB, free: 1048.8 MiB)
+26/12/04 17:55:09 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 32.0 KiB, free 720.0 MiB)
+26/12/04 17:55:09 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 31.3 KiB, free 719.9 MiB)
+26/12/04 17:55:09 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on e6-prefilter-92f6f6a24231e935-driver-svc.processing.svc:7079 (size: 31.3 KiB, free: 720.0 MiB)
+26/12/04 17:55:09 INFO SparkContext: Created broadcast 2 from broadcast at SparkBatch.java:79
+26/12/04 17:55:09 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 32.0 KiB, free 719.9 MiB)
+26/12/04 17:55:09 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 31.3 KiB, free 719.9 MiB)
+26/12/04 17:55:09 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on e6-prefilter-92f6f6a24231e935-driver-svc.processing.svc:7079 (size: 31.3 KiB, free: 719.9 MiB)
+26/12/04 17:55:09 INFO SparkContext: Created broadcast 3 from broadcast at SparkBatch.java:79
+26/12/04 17:55:09 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 32.0 KiB, free 719.8 MiB)
+26/12/04 17:55:09 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 31.3 KiB, free 719.8 MiB)
+26/12/04 17:55:09 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on e6-prefilter-92f6f6a24231e935-driver-svc.processing.svc:7079 (size: 31.3 KiB, free: 719.9 MiB)
+26/12/04 17:55:09 INFO SparkContext: Created broadcast 4 from broadcast at SparkBatch.java:79
+26/12/04 17:55:09 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 32.0 KiB, free 719.8 MiB)
+26/12/04 17:55:09 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 31.3 KiB, free 719.8 MiB)
+26/12/04 17:55:09 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on e6-prefilter-92f6f6a24231e935-driver-svc.processing.svc:7079 (size: 31.3 KiB, free: 719.9 MiB)
+26/12/04 17:55:09 INFO SparkContext: Created broadcast 5 from broadcast at SparkBatch.java:79
+== Physical Plan ==
+AdaptiveSparkPlan (34)
++- Project (33)
+   +- Project (32)
+      +- Filter (31)
+         +- Window (30)
+            +- Sort (29)
+               +- Project (28)
+                  +- SortMergeJoin LeftSemi (27)
+                     :- Sort (11)
+                     :  +- Exchange (10)
+                     :     +- HashAggregate (9)
+                     :        +- Exchange (8)
+                     :           +- HashAggregate (7)
+                     :              +- HashAggregate (6)
+                     :                 +- Exchange (5)
+                     :                    +- HashAggregate (4)
+                     :                       +- Project (3)
+                     :                          +- Filter (2)
+                     :                             +- BatchScan lake.silver.events (1)
+                     +- Sort (26)
+                        +- HashAggregate (25)
+                           +- Exchange (24)
+                              +- HashAggregate (23)
+                                 +- Project (22)
+                                    +- Filter (21)
+                                       +- HashAggregate (20)
+                                          +- Exchange (19)
+                                             +- HashAggregate (18)
+                                                +- HashAggregate (17)
+                                                   +- Exchange (16)
+                                                      +- HashAggregate (15)
+                                                         +- Project (14)
+                                                            +- Filter (13)
+                                                               +- BatchScan lake.silver.events (12)
+
+
+(1) BatchScan lake.silver.events
+Output [5]: [created_at#37, event_date#38, actor_id#40L, is_bot#42, repo_id#43L]
+lake.silver.events (branch=null) [filters=created_at IS NOT NULL, created_at >= 1740960000000000, created_at < 1741564800000000, repo_id IS NOT NULL, groupedBy=]
+
+(2) Filter
+Input [5]: [created_at#37, event_date#38, actor_id#40L, is_bot#42, repo_id#43L]
+Condition : isnotnull(repo_id#43L)
+
+(3) Project
+Output [4]: [event_date#38, actor_id#40L, is_bot#42, repo_id#43L]
+Input [5]: [created_at#37, event_date#38, actor_id#40L, is_bot#42, repo_id#43L]
+
+(4) HashAggregate
+Input [4]: [event_date#38, actor_id#40L, is_bot#42, repo_id#43L]
+Keys [3]: [event_date#38, repo_id#43L, CASE WHEN NOT is_bot#42 THEN actor_id#40L END AS CASE WHEN NOT is_bot#42 THEN actor_id#40L END#112L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count(1)#49L]
+Results [4]: [event_date#38, repo_id#43L, CASE WHEN NOT is_bot#42 THEN actor_id#40L END#112L, count#114L]
+
+(5) Exchange
+Input [4]: [event_date#38, repo_id#43L, CASE WHEN NOT is_bot#42 THEN actor_id#40L END#112L, count#114L]
+Arguments: hashpartitioning(event_date#38, repo_id#43L, CASE WHEN NOT is_bot#42 THEN actor_id#40L END#112L, 200), ENSURE_REQUIREMENTS, [plan_id=121]
+
+(6) HashAggregate
+Input [4]: [event_date#38, repo_id#43L, CASE WHEN NOT is_bot#42 THEN actor_id#40L END#112L, count#114L]
+Keys [3]: [event_date#38, repo_id#43L, CASE WHEN NOT is_bot#42 THEN actor_id#40L END#112L]
+Functions [1]: [merge_count(1)]
+Aggregate Attributes [1]: [count(1)#49L]
+Results [4]: [event_date#38, repo_id#43L, CASE WHEN NOT is_bot#42 THEN actor_id#40L END#112L, count#114L]
+
+(7) HashAggregate
+Input [4]: [event_date#38, repo_id#43L, CASE WHEN NOT is_bot#42 THEN actor_id#40L END#112L, count#114L]
+Keys [2]: [event_date#38, repo_id#43L]
+Functions [2]: [merge_count(1), partial_count(distinct CASE WHEN NOT is_bot#42 THEN actor_id#40L END#112L)]
+Aggregate Attributes [2]: [count(1)#49L, count(CASE WHEN NOT is_bot#42 THEN actor_id#40L END)#50L]
+Results [4]: [event_date#38, repo_id#43L, count#114L, count#117L]
+
+(8) Exchange
+Input [4]: [event_date#38, repo_id#43L, count#114L, count#117L]
+Arguments: hashpartitioning(event_date#38, repo_id#43L, 200), ENSURE_REQUIREMENTS, [plan_id=125]
+
+(9) HashAggregate
+Input [4]: [event_date#38, repo_id#43L, count#114L, count#117L]
+Keys [2]: [event_date#38, repo_id#43L]
+Functions [2]: [count(1), count(distinct CASE WHEN NOT is_bot#42 THEN actor_id#40L END#112L)]
+Aggregate Attributes [2]: [count(1)#49L, count(CASE WHEN NOT is_bot#42 THEN actor_id#40L END)#50L]
+Results [4]: [event_date#38, repo_id#43L, count(1)#49L AS events#28L, count(CASE WHEN NOT is_bot#42 THEN actor_id#40L END)#50L AS human_actors#29L]
+
+(10) Exchange
+Input [4]: [event_date#38, repo_id#43L, events#28L, human_actors#29L]
+Arguments: hashpartitioning(repo_id#43L, 200), ENSURE_REQUIREMENTS, [plan_id=141]
+
+(11) Sort
+Input [4]: [event_date#38, repo_id#43L, events#28L, human_actors#29L]
+Arguments: [repo_id#43L ASC NULLS FIRST], false, 0
+
+(12) BatchScan lake.silver.events
+Output [5]: [created_at#88, event_date#89, actor_id#91L, is_bot#93, repo_id#94L]
+lake.silver.events (branch=null) [filters=created_at IS NOT NULL, created_at >= 1740960000000000, created_at < 1741564800000000, repo_id IS NOT NULL, groupedBy=]
+
+(13) Filter
+Input [5]: [created_at#88, event_date#89, actor_id#91L, is_bot#93, repo_id#94L]
+Condition : isnotnull(repo_id#94L)
+
+(14) Project
+Output [4]: [event_date#89, actor_id#91L, is_bot#93, repo_id#94L]
+Input [5]: [created_at#88, event_date#89, actor_id#91L, is_bot#93, repo_id#94L]
+
+(15) HashAggregate
+Input [4]: [event_date#89, actor_id#91L, is_bot#93, repo_id#94L]
+Keys [3]: [event_date#89, repo_id#94L, CASE WHEN NOT is_bot#93 THEN actor_id#91L END AS CASE WHEN NOT is_bot#93 THEN actor_id#91L END#119L]
+Functions: []
+Aggregate Attributes: []
+Results [3]: [event_date#89, repo_id#94L, CASE WHEN NOT is_bot#93 THEN actor_id#91L END#119L]
+
+(16) Exchange
+Input [3]: [event_date#89, repo_id#94L, CASE WHEN NOT is_bot#93 THEN actor_id#91L END#119L]
+Arguments: hashpartitioning(event_date#89, repo_id#94L, CASE WHEN NOT is_bot#93 THEN actor_id#91L END#119L, 200), ENSURE_REQUIREMENTS, [plan_id=127]
+
+(17) HashAggregate
+Input [3]: [event_date#89, repo_id#94L, CASE WHEN NOT is_bot#93 THEN actor_id#91L END#119L]
+Keys [3]: [event_date#89, repo_id#94L, CASE WHEN NOT is_bot#93 THEN actor_id#91L END#119L]
+Functions: []
+Aggregate Attributes: []
+Results [3]: [event_date#89, repo_id#94L, CASE WHEN NOT is_bot#93 THEN actor_id#91L END#119L]
+
+(18) HashAggregate
+Input [3]: [event_date#89, repo_id#94L, CASE WHEN NOT is_bot#93 THEN actor_id#91L END#119L]
+Keys [2]: [event_date#89, repo_id#94L]
+Functions [1]: [partial_count(distinct CASE WHEN NOT is_bot#93 THEN actor_id#91L END#119L)]
+Aggregate Attributes [1]: [count(CASE WHEN NOT is_bot#93 THEN actor_id#91L END)#50L]
+Results [3]: [event_date#89, repo_id#94L, count#122L]
+
+(19) Exchange
+Input [3]: [event_date#89, repo_id#94L, count#122L]
+Arguments: hashpartitioning(event_date#89, repo_id#94L, 200), ENSURE_REQUIREMENTS, [plan_id=131]
+
+(20) HashAggregate
+Input [3]: [event_date#89, repo_id#94L, count#122L]
+Keys [2]: [event_date#89, repo_id#94L]
+Functions [1]: [count(distinct CASE WHEN NOT is_bot#93 THEN actor_id#91L END#119L)]
+Aggregate Attributes [1]: [count(CASE WHEN NOT is_bot#93 THEN actor_id#91L END)#50L]
+Results [2]: [repo_id#94L, count(CASE WHEN NOT is_bot#93 THEN actor_id#91L END)#50L AS human_actors#101L]
+
+(21) Filter
+Input [2]: [repo_id#94L, human_actors#101L]
+Condition : (human_actors#101L >= 10)
+
+(22) Project
+Output [1]: [repo_id#94L]
+Input [2]: [repo_id#94L, human_actors#101L]
+
+(23) HashAggregate
+Input [1]: [repo_id#94L]
+Keys [1]: [repo_id#94L]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [repo_id#94L]
+
+(24) Exchange
+Input [1]: [repo_id#94L]
+Arguments: hashpartitioning(repo_id#94L, 200), ENSURE_REQUIREMENTS, [plan_id=137]
+
+(25) HashAggregate
+Input [1]: [repo_id#94L]
+Keys [1]: [repo_id#94L]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [repo_id#94L]
+
+(26) Sort
+Input [1]: [repo_id#94L]
+Arguments: [repo_id#94L ASC NULLS FIRST], false, 0
+
+(27) SortMergeJoin
+Left keys [1]: [repo_id#43L]
+Right keys [1]: [repo_id#94L]
+Join type: LeftSemi
+Join condition: None
+
+(28) Project
+Output [6]: [event_date#38, repo_id#43L, events#28L, human_actors#29L, datediff(event_date#38, 2025-03-03) AS dn#30, (human_actors#29L * human_actors#29L) AS _w0#62L]
+Input [4]: [event_date#38, repo_id#43L, events#28L, human_actors#29L]
+
+(29) Sort
+Input [6]: [event_date#38, repo_id#43L, events#28L, human_actors#29L, dn#30, _w0#62L]
+Arguments: [repo_id#43L ASC NULLS FIRST, dn#30 ASC NULLS FIRST], false, 0
+
+(30) Window
+Input [6]: [event_date#38, repo_id#43L, events#28L, human_actors#29L, dn#30, _w0#62L]
+Arguments: [sum(human_actors#29L) windowspecdefinition(repo_id#43L, dn#30 ASC NULLS FIRST, specifiedwindowframe(RangeFrame, -7, -1)) AS base_sum#31L, sum(_w0#62L) windowspecdefinition(repo_id#43L, dn#30 ASC NULLS FIRST, specifiedwindowframe(RangeFrame, -7, -1)) AS base_sumsq#32L], [repo_id#43L], [dn#30 ASC NULLS FIRST]
+
+(31) Filter
+Input [8]: [event_date#38, repo_id#43L, events#28L, human_actors#29L, dn#30, _w0#62L, base_sum#31L, base_sumsq#32L]
+Condition : (human_actors#29L >= 10)
+
+(32) Project
+Output [6]: [event_date#38, repo_id#43L, events#28L, human_actors#29L, (cast(coalesce(base_sum#31L, 0) as decimal(20,0)) / 7.0) AS base_mean#33, SQRT(greatest((cast((cast(coalesce(base_sumsq#32L, 0) as decimal(20,0)) / 7.0) as double) - POWER(cast((cast(coalesce(base_sum#31L, 0) as decimal(20,0)) / 7.0) as double), 2.0)), 0.0)) AS base_std#34]
+Input [8]: [event_date#38, repo_id#43L, events#28L, human_actors#29L, dn#30, _w0#62L, base_sum#31L, base_sumsq#32L]
+
+(33) Project
+Output [7]: [event_date#38, repo_id#43L, events#28L, human_actors#29L, base_mean#33, base_std#34, (cast((cast(human_actors#29L as decimal(20,0)) - base_mean#33) as double) / (base_std#34 + 1.0)) AS z#27]
+Input [6]: [event_date#38, repo_id#43L, events#28L, human_actors#29L, base_mean#33, base_std#34]
+
+(34) AdaptiveSparkPlan
+Output [7]: [event_date#38, repo_id#43L, events#28L, human_actors#29L, base_mean#33, base_std#34, z#27]
+Arguments: isFinalPlan=false
+
+
+EQPLAN-END

@@ -1,0 +1,40 @@
+# PostgreSQL for the Iceberg JDBC catalog (database `iceberg`) in namespace `storage`.
+# Official postgres image instead of the Bitnami chart (bitnami/* images are no longer
+# published on Docker Hub, checked 2026-11-30).
+# Apply: kubectl apply -f infra/postgres/postgres.yaml
+apiVersion: apps/v1
+kind: StatefulSet
+metadata: {name: pg, namespace: storage}
+spec:
+  serviceName: pg
+  replicas: 1
+  selector: {matchLabels: {app: pg}}
+  template:
+    metadata: {labels: {app: pg}}
+    spec:
+      containers:
+        - name: postgres
+          image: docker.io/library/postgres:16.4
+          envFrom: [{secretRef: {name: pg-creds}}]
+          env: [{name: PGDATA, value: /var/lib/postgresql/data/pgdata}]
+          ports: [{name: pg, containerPort: 5432}]
+          volumeMounts: [{name: data, mountPath: /var/lib/postgresql/data}]
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {memory: 1Gi}
+          readinessProbe:
+            exec: {command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]}
+            periodSeconds: 10
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        storageClassName: local-path-retain
+        accessModes: [ReadWriteOnce]
+        resources: {requests: {storage: 5Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: pg, namespace: storage}
+spec:
+  selector: {app: pg}
+  ports: [{name: pg, port: 5432, targetPort: 5432}]

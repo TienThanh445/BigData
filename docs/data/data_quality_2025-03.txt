@@ -1,0 +1,66 @@
+ bronze_rows | missing_actor | missing_repo | not_public | empty_payload | quarantine_rows 
+-------------+---------------+--------------+------------+---------------+-----------------
+   117726695 |             0 |            0 |          0 |        390658 |               0 
+(1 row)
+    event_type     | empty_payload 
+-------------------+---------------
+ PublicEvent       |        390653 
+ IssueCommentEvent |             5 
+(2 rows)
+ hour_diff |  events   
+-----------+-----------
+         0 | 117726695 
+(1 row)
+          first_event           |           last_event           
+--------------------------------+--------------------------------
+ 2025-03-03 00:00:00.000000 UTC | 2025-03-23 23:59:59.000000 UTC 
+(1 row)
+      part      | dup_ids | extra_rows | in_2_files | diff_created_at | diff_payload 
+----------------+---------+------------+------------+-----------------+--------------
+ week 03-03..09 |      41 |         41 |          0 |               0 |            0 
+(1 row)
+      part      | dup_ids | extra_rows | in_2_files | diff_created_at | diff_payload 
+----------------+---------+------------+------------+-----------------+--------------
+ week 03-10..16 |       5 |          5 |          0 |               0 |            0 
+(1 row)
+      part      | dup_ids | extra_rows | in_2_files | diff_created_at | diff_payload 
+----------------+---------+------------+------------+-----------------+--------------
+ week 03-17..23 |      32 |         36 |          0 |               0 |            0 
+(1 row)
+ silver_rows_03_05 | distinct_ids_03_05 
+-------------------+--------------------
+           5874714 |            5874714 
+(1 row)
+  events   | bot_events | pct_bot_events | actors  | bot_actors 
+-----------+------------+----------------+---------+------------
+ 117726613 |   28297737 |          24.04 | 5440986 |       4829 
+(1 row)
+   actor_login   | events  | per_day  | repos |   sample_type    
+-----------------+---------+----------+-------+------------------
+ RayhanZuck      | 3562784 | 169656.0 |     8 | PushEvent        
+ frdpzk2         |  637976 |  30380.0 |     1 | PushEvent        
+ lorenzo132      |  607024 |  28906.0 |     8 | PushEvent        
+ CelestiaNFT     |  471582 |  22456.0 |     1 | PushEvent        
+ freefastconnect |  402744 |  19178.0 |     1 | PushEvent        
+ direwolf-github |  399096 |  19005.0 | 65461 | PullRequestEvent 
+ adi224foreverg  |  393019 |  18715.0 |     1 | PushEvent        
+ SoliSpirit      |  315958 |  15046.0 |     2 | PushEvent        
+ freeukapp       |  279014 |  13286.0 |     1 | PushEvent        
+ robocdnjs       |  277649 |  13221.0 |     2 | PushEvent        
+ Hall-1910       |  233795 |  11133.0 |     1 | PushEvent        
+ jqdwdty         |  228590 |  10885.0 |     6 | PushEvent        
+ zacw-243L       |  188709 |   8986.0 |     1 | PushEvent        
+ brotherlogic    |  185833 |   8849.0 |    71 | PullRequestEvent 
+ hotspotlab      |  172696 |   8224.0 |     2 | PushEvent        
+(15 rows)
+ repo_ids | renamed | max_names 
+----------+---------+-----------
+  9270550 |  126452 |       143 
+(1 row)
+    event_type     |  events  | pct_commits | pct_size | pct_author_association 
+-------------------+----------+-------------+----------+------------------------
+ PushEvent         | 76271106 |       100.0 |    100.0 |                    0.0 
+ PullRequestEvent  |  7521487 |       100.0 |    100.0 |                  100.0 
+ IssueCommentEvent |  4437290 |         0.0 |      0.0 |                  100.0 
+ IssuesEvent       |  1944874 |         0.0 |      0.0 |                  100.0 
+(4 rows)

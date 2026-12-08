@@ -1,0 +1,44 @@
+# Step 5 smoke test: raw MinIO -> Iceberg table lake.test.smoke (JDBC catalog on Postgres).
+#   kubectl apply -f infra/jobs/smoke.yaml
+#   kubectl -n processing get sparkapplications -w
+#   kubectl -n processing logs smoke-driver | grep SMOKE_COUNT
+# The sparkConf block below is the shared config copied into every job YAML.
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata: {name: smoke, namespace: processing}
+spec:
+  type: Python
+  pythonVersion: "3"
+  mode: cluster
+  image: gh-registry:5000/gh-spark:0.1
+  imagePullPolicy: Always
+  mainApplicationFile: local:///opt/jobs/smoke.py
+  sparkVersion: 3.5.3
+  restartPolicy: {type: Never}
+  sparkConf:
+    spark.sql.extensions: org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions
+    spark.sql.catalog.lake: org.apache.iceberg.spark.SparkCatalog
+    spark.sql.catalog.lake.type: jdbc
+    spark.sql.catalog.lake.uri: jdbc:postgresql://pg.storage:5432/iceberg
+    spark.sql.catalog.lake.warehouse: s3a://lakehouse/warehouse
+    spark.hadoop.fs.s3a.endpoint: http://minio.storage:9000
+    spark.hadoop.fs.s3a.path.style.access: "true"
+    spark.hadoop.fs.s3a.impl: org.apache.hadoop.fs.s3a.S3AFileSystem
+    spark.hadoop.fs.s3a.aws.credentials.provider: com.amazonaws.auth.EnvironmentVariableCredentialsProvider
+    spark.kubernetes.driver.secretKeyRef.AWS_ACCESS_KEY_ID: minio-creds:AWS_ACCESS_KEY_ID
+    spark.kubernetes.driver.secretKeyRef.AWS_SECRET_ACCESS_KEY: minio-creds:AWS_SECRET_ACCESS_KEY
+    spark.kubernetes.executor.secretKeyRef.AWS_ACCESS_KEY_ID: minio-creds:AWS_ACCESS_KEY_ID
+    spark.kubernetes.executor.secretKeyRef.AWS_SECRET_ACCESS_KEY: minio-creds:AWS_SECRET_ACCESS_KEY
+    spark.kubernetes.driver.secretKeyRef.POSTGRES_USER: pg-creds:POSTGRES_USER
+    spark.kubernetes.driver.secretKeyRef.POSTGRES_PASSWORD: pg-creds:POSTGRES_PASSWORD
+    spark.eventLog.enabled: "true"
+    spark.eventLog.dir: s3a://spark-logs/events
+    spark.sql.adaptive.enabled: "true"
+  driver:
+    cores: 1
+    memory: 2g
+    serviceAccount: spark
+  executor:
+    instances: 2
+    cores: 1
+    memory: 3g

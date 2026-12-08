@@ -1,0 +1,23 @@
+# Secrets
+.env
+*.env
+!.env.example
+kubeconfig*
+.kube/
+
+# Data (raw GH Archive is never committed)
+sample/
+*.json.gz
+*.parquet
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Python / IDE
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.claude/settings.local.json

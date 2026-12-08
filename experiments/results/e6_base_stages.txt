@@ -1,0 +1,29 @@
+stage=0    attempt=0 exec=3 start=    9.4s dur=   0.75s tasks=1    ok=1    failed=- task_med=  0.27s task_max=  0.27s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=2    attempt=0 exec=3 start=   10.3s dur=   0.17s tasks=1    ok=1    failed=- task_med=  0.08s task_max=  0.08s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=3    attempt=0 exec=4 start=   11.2s dur=   1.18s tasks=1    ok=1    failed=- task_med=  0.62s task_max=  0.62s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=5    attempt=0 exec=4 start=   12.4s dur=   0.21s tasks=1    ok=1    failed=- task_med=  0.12s task_max=  0.12s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=6    attempt=0 exec=6 start=   12.9s dur=   7.40s tasks=30   ok=30   failed=- task_med=  0.49s task_max=  3.60s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   139.9MB spill=   0.0MB name=sql
+stage=8    attempt=0 exec=6 start=   20.4s dur=   4.49s tasks=5    ok=5    failed=- task_med=  3.25s task_max=  3.41s input=     0.0MB shuffle_r=   139.9MB shuffle_w=    82.4MB spill=   0.0MB name=sql
+stage=11   attempt=0 exec=6 start=   25.0s dur=   1.90s tasks=4    ok=4    failed=- task_med=  1.68s task_max=  1.77s input=     0.0MB shuffle_r=    82.4MB shuffle_w=   118.3MB spill=   0.0MB name=sql
+stage=15   attempt=0 exec=6 start=   27.1s dur=   4.09s tasks=4    ok=4    failed=- task_med=  3.81s task_max=  3.93s input=     0.0MB shuffle_r=   118.3MB shuffle_w=     0.0MB spill=   0.0MB name=sql
+stage=16   attempt=0 exec=7 start=   31.6s dur=   0.21s tasks=1    ok=1    failed=- task_med=  0.17s task_max=  0.17s input=     0.5MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=18   attempt=0 exec=7 start=   31.9s dur=   0.05s tasks=1    ok=1    failed=- task_med=  0.02s task_max=  0.02s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=19   attempt=0 exec=9 start=   32.1s dur=   3.06s tasks=30   ok=30   failed=- task_med=  0.38s task_max=  0.56s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   139.9MB spill=   0.0MB name=sql
+stage=21   attempt=0 exec=9 start=   35.2s dur=   2.35s tasks=5    ok=5    failed=- task_med=  2.25s task_max=  2.31s input=     0.0MB shuffle_r=   139.9MB shuffle_w=    82.4MB spill=   0.0MB name=sql
+stage=24   attempt=0 exec=9 start=   37.6s dur=   1.16s tasks=4    ok=4    failed=- task_med=  1.09s task_max=  1.13s input=     0.0MB shuffle_r=    82.4MB shuffle_w=   117.8MB spill=   0.0MB name=sql
+stage=28   attempt=0 exec=9 start=   38.8s dur=   2.07s tasks=5    ok=5    failed=- task_med=  1.98s task_max=  2.04s input=     0.0MB shuffle_r=   117.8MB shuffle_w=     0.0MB spill=   0.0MB name=sql
+stage=29   attempt=0 exec=10 start=   41.1s dur=   0.16s tasks=2    ok=2    failed=- task_med=  0.08s task_max=  0.14s input=     0.5MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=31   attempt=0 exec=10 start=   41.2s dur=   0.06s tasks=1    ok=1    failed=- task_med=  0.01s task_max=  0.01s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=32   attempt=0 exec=12 start=   41.5s dur=   2.69s tasks=30   ok=30   failed=- task_med=  0.34s task_max=  0.46s input=   255.4MB shuffle_r=     0.0MB shuffle_w=   139.9MB spill=   0.0MB name=sql
+stage=34   attempt=0 exec=12 start=   44.2s dur=   2.03s tasks=5    ok=5    failed=- task_med=  1.91s task_max=  2.00s input=     0.0MB shuffle_r=   139.9MB shuffle_w=    82.4MB spill=   0.0MB name=sql
+stage=37   attempt=0 exec=12 start=   46.2s dur=   1.10s tasks=4    ok=4    failed=- task_med=  1.06s task_max=  1.07s input=     0.0MB shuffle_r=    82.4MB shuffle_w=   118.2MB spill=   0.0MB name=sql
+stage=41   attempt=0 exec=12 start=   47.3s dur=   1.53s tasks=4    ok=4    failed=- task_med=  1.47s task_max=  1.50s input=     0.0MB shuffle_r=   118.2MB shuffle_w=     0.0MB spill=   0.0MB name=sql
+stage=42   attempt=0 exec=13 start=   49.0s dur=   0.12s tasks=1    ok=1    failed=- task_med=  0.10s task_max=  0.10s input=     0.5MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=44   attempt=0 exec=13 start=   49.2s dur=   0.04s tasks=1    ok=1    failed=- task_med=  0.01s task_max=  0.01s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=45   attempt=0 exec=14 start=   49.3s dur=   0.13s tasks=1    ok=1    failed=- task_med=  0.10s task_max=  0.10s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=47   attempt=0 exec=14 start=   49.4s dur=   0.08s tasks=1    ok=1    failed=- task_med=  0.04s task_max=  0.04s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=48   attempt=0 exec=15 start=   49.6s dur=   0.59s tasks=4    ok=4    failed=- task_med=  0.50s task_max=  0.52s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=append
+executor_added   id=1 at=5.3s
+executor_added   id=2 at=5.3s
+executor_added   id=3 at=5.3s
+executor_added   id=4 at=6.3s

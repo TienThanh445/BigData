@@ -1,0 +1,220 @@
+== Physical Plan ==
+AppendData (38)
++- AdaptiveSparkPlan (37)
+   +- == Final Plan ==
+      * Project (22)
+      +- * Project (21)
+         +- * Filter (20)
+            +- Window (19)
+               +- * Sort (18)
+                  +- AQEShuffleRead (17)
+                     +- ShuffleQueryStage (16), Statistics(sizeInBytes=365.6 MiB, rowCount=6.85E+6)
+                        +- Exchange (15)
+                           +- * Project (14)
+                              +- * HashAggregate (13)
+                                 +- AQEShuffleRead (12)
+                                    +- ShuffleQueryStage (11), Statistics(sizeInBytes=295.0 MiB, rowCount=7.73E+6)
+                                       +- Exchange (10)
+                                          +- * HashAggregate (9)
+                                             +- * HashAggregate (8)
+                                                +- AQEShuffleRead (7)
+                                                   +- ShuffleQueryStage (6), Statistics(sizeInBytes=346.2 MiB, rowCount=9.08E+6)
+                                                      +- Exchange (5)
+                                                         +- * HashAggregate (4)
+                                                            +- * Project (3)
+                                                               +- * ColumnarToRow (2)
+                                                                  +- BatchScan lake.silver.events (1)
+   +- == Initial Plan ==
+      Project (36)
+      +- Project (35)
+         +- Filter (34)
+            +- Window (33)
+               +- Sort (32)
+                  +- Exchange (31)
+                     +- Project (30)
+                        +- HashAggregate (29)
+                           +- Exchange (28)
+                              +- HashAggregate (27)
+                                 +- HashAggregate (26)
+                                    +- Exchange (25)
+                                       +- HashAggregate (24)
+                                          +- Project (23)
+                                             +- BatchScan lake.silver.events (1)
+
+
+(1) BatchScan lake.silver.events
+Output [5]: [created_at#143, event_date#144, actor_id#146L, is_bot#148, repo_id#149L]
+lake.silver.events (branch=null) [filters=created_at IS NOT NULL, created_at >= 1740960000000000, created_at < 1741564800000000, groupedBy=]
+
+(2) ColumnarToRow [codegen id : 1]
+Input [5]: [created_at#143, event_date#144, actor_id#146L, is_bot#148, repo_id#149L]
+
+(3) Project [codegen id : 1]
+Output [4]: [event_date#144, actor_id#146L, is_bot#148, repo_id#149L]
+Input [5]: [created_at#143, event_date#144, actor_id#146L, is_bot#148, repo_id#149L]
+
+(4) HashAggregate [codegen id : 1]
+Input [4]: [event_date#144, actor_id#146L, is_bot#148, repo_id#149L]
+Keys [3]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END AS CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count(1)#155L]
+Results [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+
+(5) Exchange
+Input [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+Arguments: hashpartitioning(event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, 200), ENSURE_REQUIREMENTS, [plan_id=215]
+
+(6) ShuffleQueryStage
+Output [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+Arguments: 0
+
+(7) AQEShuffleRead
+Input [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+Arguments: coalesced
+
+(8) HashAggregate [codegen id : 2]
+Input [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+Keys [3]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L]
+Functions [1]: [merge_count(1)]
+Aggregate Attributes [1]: [count(1)#155L]
+Results [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+
+(9) HashAggregate [codegen id : 2]
+Input [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+Keys [2]: [event_date#144, repo_id#149L]
+Functions [2]: [merge_count(1), partial_count(distinct CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L)]
+Aggregate Attributes [2]: [count(1)#155L, count(CASE WHEN NOT is_bot#148 THEN actor_id#146L END)#156L]
+Results [4]: [event_date#144, repo_id#149L, count#186L, count#189L]
+
+(10) Exchange
+Input [4]: [event_date#144, repo_id#149L, count#186L, count#189L]
+Arguments: hashpartitioning(event_date#144, repo_id#149L, 200), ENSURE_REQUIREMENTS, [plan_id=278]
+
+(11) ShuffleQueryStage
+Output [4]: [event_date#144, repo_id#149L, count#186L, count#189L]
+Arguments: 1
+
+(12) AQEShuffleRead
+Input [4]: [event_date#144, repo_id#149L, count#186L, count#189L]
+Arguments: coalesced
+
+(13) HashAggregate [codegen id : 3]
+Input [4]: [event_date#144, repo_id#149L, count#186L, count#189L]
+Keys [2]: [event_date#144, repo_id#149L]
+Functions [2]: [count(1), count(distinct CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L)]
+Aggregate Attributes [2]: [count(1)#155L, count(CASE WHEN NOT is_bot#148 THEN actor_id#146L END)#156L]
+Results [5]: [event_date#144, repo_id#149L, count(1)#155L AS events#134L, count(CASE WHEN NOT is_bot#148 THEN actor_id#146L END)#156L AS human_actors#135L, datediff(event_date#144, 2025-03-03) AS dn#136]
+
+(14) Project [codegen id : 3]
+Output [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, (human_actors#135L * human_actors#135L) AS _w0#164L]
+Input [5]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136]
+
+(15) Exchange
+Input [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L]
+Arguments: hashpartitioning(repo_id#149L, 200), ENSURE_REQUIREMENTS, [plan_id=333]
+
+(16) ShuffleQueryStage
+Output [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L]
+Arguments: 2
+
+(17) AQEShuffleRead
+Input [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L]
+Arguments: coalesced
+
+(18) Sort [codegen id : 4]
+Input [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L]
+Arguments: [repo_id#149L ASC NULLS FIRST, dn#136 ASC NULLS FIRST], false, 0
+
+(19) Window
+Input [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L]
+Arguments: [sum(human_actors#135L) windowspecdefinition(repo_id#149L, dn#136 ASC NULLS FIRST, specifiedwindowframe(RangeFrame, -7, -1)) AS base_sum#137L, sum(_w0#164L) windowspecdefinition(repo_id#149L, dn#136 ASC NULLS FIRST, specifiedwindowframe(RangeFrame, -7, -1)) AS base_sumsq#138L], [repo_id#149L], [dn#136 ASC NULLS FIRST]
+
+(20) Filter [codegen id : 5]
+Input [8]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L, base_sum#137L, base_sumsq#138L]
+Condition : (human_actors#135L >= 10)
+
+(21) Project [codegen id : 5]
+Output [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, (cast(coalesce(base_sum#137L, 0) as decimal(20,0)) / 7.0) AS base_mean#139, SQRT(greatest((cast((cast(coalesce(base_sumsq#138L, 0) as decimal(20,0)) / 7.0) as double) - POWER(cast((cast(coalesce(base_sum#137L, 0) as decimal(20,0)) / 7.0) as double), 2.0)), 0.0)) AS base_std#140]
+Input [8]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L, base_sum#137L, base_sumsq#138L]
+
+(22) Project [codegen id : 5]
+Output [7]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, base_mean#139, base_std#140, (cast((cast(human_actors#135L as decimal(20,0)) - base_mean#139) as double) / (base_std#140 + 1.0)) AS z#133]
+Input [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, base_mean#139, base_std#140]
+
+(23) Project
+Output [4]: [event_date#144, actor_id#146L, is_bot#148, repo_id#149L]
+Input [5]: [created_at#143, event_date#144, actor_id#146L, is_bot#148, repo_id#149L]
+
+(24) HashAggregate
+Input [4]: [event_date#144, actor_id#146L, is_bot#148, repo_id#149L]
+Keys [3]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END AS CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count(1)#155L]
+Results [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+
+(25) Exchange
+Input [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+Arguments: hashpartitioning(event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, 200), ENSURE_REQUIREMENTS, [plan_id=173]
+
+(26) HashAggregate
+Input [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+Keys [3]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L]
+Functions [1]: [merge_count(1)]
+Aggregate Attributes [1]: [count(1)#155L]
+Results [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+
+(27) HashAggregate
+Input [4]: [event_date#144, repo_id#149L, CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L, count#186L]
+Keys [2]: [event_date#144, repo_id#149L]
+Functions [2]: [merge_count(1), partial_count(distinct CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L)]
+Aggregate Attributes [2]: [count(1)#155L, count(CASE WHEN NOT is_bot#148 THEN actor_id#146L END)#156L]
+Results [4]: [event_date#144, repo_id#149L, count#186L, count#189L]
+
+(28) Exchange
+Input [4]: [event_date#144, repo_id#149L, count#186L, count#189L]
+Arguments: hashpartitioning(event_date#144, repo_id#149L, 200), ENSURE_REQUIREMENTS, [plan_id=177]
+
+(29) HashAggregate
+Input [4]: [event_date#144, repo_id#149L, count#186L, count#189L]
+Keys [2]: [event_date#144, repo_id#149L]
+Functions [2]: [count(1), count(distinct CASE WHEN NOT is_bot#148 THEN actor_id#146L END#184L)]
+Aggregate Attributes [2]: [count(1)#155L, count(CASE WHEN NOT is_bot#148 THEN actor_id#146L END)#156L]
+Results [5]: [event_date#144, repo_id#149L, count(1)#155L AS events#134L, count(CASE WHEN NOT is_bot#148 THEN actor_id#146L END)#156L AS human_actors#135L, datediff(event_date#144, 2025-03-03) AS dn#136]
+
+(30) Project
+Output [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, (human_actors#135L * human_actors#135L) AS _w0#164L]
+Input [5]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136]
+
+(31) Exchange
+Input [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L]
+Arguments: hashpartitioning(repo_id#149L, 200), ENSURE_REQUIREMENTS, [plan_id=181]
+
+(32) Sort
+Input [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L]
+Arguments: [repo_id#149L ASC NULLS FIRST, dn#136 ASC NULLS FIRST], false, 0
+
+(33) Window
+Input [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L]
+Arguments: [sum(human_actors#135L) windowspecdefinition(repo_id#149L, dn#136 ASC NULLS FIRST, specifiedwindowframe(RangeFrame, -7, -1)) AS base_sum#137L, sum(_w0#164L) windowspecdefinition(repo_id#149L, dn#136 ASC NULLS FIRST, specifiedwindowframe(RangeFrame, -7, -1)) AS base_sumsq#138L], [repo_id#149L], [dn#136 ASC NULLS FIRST]
+
+(34) Filter
+Input [8]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L, base_sum#137L, base_sumsq#138L]
+Condition : (human_actors#135L >= 10)
+
+(35) Project
+Output [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, (cast(coalesce(base_sum#137L, 0) as decimal(20,0)) / 7.0) AS base_mean#139, SQRT(greatest((cast((cast(coalesce(base_sumsq#138L, 0) as decimal(20,0)) / 7.0) as double) - POWER(cast((cast(coalesce(base_sum#137L, 0) as decimal(20,0)) / 7.0) as double), 2.0)), 0.0)) AS base_std#140]
+Input [8]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, dn#136, _w0#164L, base_sum#137L, base_sumsq#138L]
+
+(36) Project
+Output [7]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, base_mean#139, base_std#140, (cast((cast(human_actors#135L as decimal(20,0)) - base_mean#139) as double) / (base_std#140 + 1.0)) AS z#133]
+Input [6]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, base_mean#139, base_std#140]
+
+(37) AdaptiveSparkPlan
+Output [7]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, base_mean#139, base_std#140, z#133]
+Arguments: isFinalPlan=true
+
+(38) AppendData
+Input [7]: [event_date#144, repo_id#149L, events#134L, human_actors#135L, base_mean#139, base_std#140, z#133]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$4204/0x00007241fd3470c8@3cfcf321, IcebergWrite(table=exp.scale_out, format=PARQUET)
+
+

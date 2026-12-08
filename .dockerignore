@@ -1,0 +1,4 @@
+# Only jobs/ is needed by infra/spark.Dockerfile; keep sample data out of the build context.
+*
+!jobs/
+**/__pycache__

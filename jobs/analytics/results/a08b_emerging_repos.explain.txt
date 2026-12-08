@@ -1,0 +1,103 @@
+                                                                                       Query Plan                                                                                        
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 476                                                                                                                                                                      
+ Queued: 360.74us, Analysis: 15.25ms, Planning: 23.27ms, Execution: 160.38ms                                                                                                             
+ Fragment 1 [SINGLE]                                                                                                                                                                     
+     CPU: 884.22us, Scheduled: 921.90us, Blocked 206.37ms (Input: 182.90ms, Output: 0.00ns), Input: 15 rows (742B); per task: avg.: 15.00 std.dev.: 0.00, Output: 15 rows (742B)         
+     Peak Memory: 959B, Tasks count: 1; per task: max: 959B                                                                                                                              
+     Output layout: [max_by, min, max, sum]                                                                                                                                              
+     Output partitioning: SINGLE []                                                                                                                                                      
+     TopN[count = 15, orderBy = [max DESC NULLS LAST]]                                                                                                                                   
+     │   Layout: [max_by:varchar, min:date, max:bigint, sum:bigint]                                                                                                                      
+     │   Estimates: {rows: 15 (1.14kB), cpu: ?, memory: ?, network: ?}                                                                                                                   
+     │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 15 rows (742B)                                                                                 
+     │   Input avg.: 15.00 rows, Input std.dev.: 0.00%                                                                                                                                   
+     └─ LocalExchange[partitioning = SINGLE]                                                                                                                                             
+        │   Layout: [max_by:varchar, min:date, max:bigint, sum:bigint]                                                                                                                   
+        │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                                                    
+        │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 23.00ms (3.66%), Output: 15 rows (742B)                                                                             
+        │   Input avg.: 1.88 rows, Input std.dev.: 264.58%                                                                                                                               
+        └─ RemoteSource[sourceFragmentIds = [2]]                                                                                                                                         
+               Layout: [max_by:varchar, min:date, max:bigint, sum:bigint]                                                                                                                
+               CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 183.00ms (29.14%), Output: 15 rows (742B)                                                                        
+               Input avg.: 1.88 rows, Input std.dev.: 264.58%                                                                                                                            
+                                                                                                                                                                                         
+ Fragment 2 [HASH]                                                                                                                                                                       
+     CPU: 9.73ms, Scheduled: 13.40ms, Blocked 422.35ms (Input: 127.75ms, Output: 0.00ns), Input: 2022 rows (135.85kB); per task: avg.: 2022.00 std.dev.: 0.00, Output: 15 rows (742B)    
+     Peak Memory: 959B, Tasks count: 1; per task: max: 959B                                                                                                                              
+     Output layout: [max_by, min, max, sum]                                                                                                                                              
+     Output partitioning: SINGLE []                                                                                                                                                      
+     TopNPartial[count = 15, orderBy = [max DESC NULLS LAST]]                                                                                                                            
+     │   Layout: [max_by:varchar, min:date, max:bigint, sum:bigint]                                                                                                                      
+     │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 15 rows (742B)                                                                                 
+     │   Input avg.: 60.00 rows, Input std.dev.: 0.00%                                                                                                                                   
+     └─ LocalExchange[partitioning = SINGLE]                                                                                                                                             
+        │   Layout: [max_by:varchar, min:date, max:bigint, sum:bigint]                                                                                                                   
+        │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                                                    
+        │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 18.00ms (2.87%), Output: 60 rows (3.04kB)                                                                           
+        │   Input avg.: 7.50 rows, Input std.dev.: 100.00%                                                                                                                               
+        └─ TopNPartial[count = 15, orderBy = [max DESC NULLS LAST]]                                                                                                                      
+           │   Layout: [max_by:varchar, min:date, max:bigint, sum:bigint]                                                                                                                
+           │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 60 rows (3.04kB)                                                                         
+           │   Input avg.: 15.00 rows, Input std.dev.: 111.80%                                                                                                                           
+           └─ LocalExchange[partitioning = ROUND_ROBIN]                                                                                                                                  
+              │   Layout: [max_by:varchar, min:date, max:bigint, sum:bigint]                                                                                                             
+              │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                              
+              │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 148.00ms (23.57%), Output: 120 rows (6.45kB)                                                                  
+              │   Input avg.: 15.00 rows, Input std.dev.: 0.00%                                                                                                                          
+              └─ TopNPartial[count = 15, orderBy = [max DESC NULLS LAST]]                                                                                                                
+                 │   Layout: [max_by:varchar, min:date, max:bigint, sum:bigint]                                                                                                          
+                 │   CPU: 1.00ms (2.94%), Scheduled: 2.00ms (4.88%), Blocked: 0.00ns (0.00%), Output: 120 rows (6.45kB)                                                                  
+                 │   Input avg.: 252.75 rows, Input std.dev.: 6.04%                                                                                                                      
+                 └─ Project[]                                                                                                                                                            
+                    │   Layout: [max_by:varchar, min:date, max:bigint, sum:bigint]                                                                                                       
+                    │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                        
+                    │   CPU: 1.00ms (2.94%), Scheduled: 1.00ms (2.44%), Blocked: 0.00ns (0.00%), Output: 2022 rows (106.23kB)                                                            
+                    │   Input avg.: 252.75 rows, Input std.dev.: 6.04%                                                                                                                   
+                    └─ Aggregate[type = FINAL, keys = [repo_id]]                                                                                                                         
+                       │   Layout: [repo_id:bigint, max_by:varchar, min:date, max:bigint, sum:bigint]                                                                                    
+                       │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}                                                                                                      
+                       │   CPU: 4.00ms (11.76%), Scheduled: 7.00ms (17.07%), Blocked: 0.00ns (0.00%), Output: 2022 rows (124.00kB)                                                       
+                       │   Input avg.: 252.75 rows, Input std.dev.: 6.04%                                                                                                                
+                       │   max_by := max_by(max_by_0)                                                                                                                                    
+                       │   min := min(min_1)                                                                                                                                             
+                       │   max := max(max_2)                                                                                                                                             
+                       │   sum := sum(sum_3)                                                                                                                                             
+                       └─ LocalExchange[partitioning = HASH, arguments = [repo_id::bigint]]                                                                                              
+                          │   Layout: [repo_id:bigint, max_by_0:row(date, varchar), min_1:date, max_2:bigint, sum_3:bigint]                                                              
+                          │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                  
+                          │   CPU: 1.00ms (2.94%), Scheduled: 1.00ms (2.44%), Blocked: 128.00ms (20.38%), Output: 2022 rows (135.85kB)                                                   
+                          │   Input avg.: 252.75 rows, Input std.dev.: 128.19%                                                                                                           
+                          └─ RemoteSource[sourceFragmentIds = [3]]                                                                                                                       
+                                 Layout: [repo_id:bigint, max_by_0:row(date, varchar), min_1:date, max_2:bigint, sum_3:bigint]                                                           
+                                 CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 128.00ms (20.38%), Output: 2022 rows (135.85kB)                                                
+                                 Input avg.: 252.75 rows, Input std.dev.: 128.19%                                                                                                        
+                                                                                                                                                                                         
+ Fragment 3 [SOURCE]                                                                                                                                                                     
+     CPU: 27.55ms, Scheduled: 29.77ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 65481 rows (2.80MB); per task: avg.: 65481.00 std.dev.: 0.00, Output: 2022 rows (143.75kB) 
+     Peak Memory: 154.93kB, Tasks count: 1; per task: max: 154.93kB                                                                                                                      
+     Output layout: [repo_id, max_by_0, min_1, max_2, sum_3]                                                                                                                             
+     Output partitioning: HASH [repo_id]                                                                                                                                                 
+     Aggregate[type = PARTIAL, keys = [repo_id]]                                                                                                                                         
+     │   Layout: [repo_id:bigint, max_by_0:row(date, varchar), min_1:date, max_2:bigint, sum_3:bigint]                                                                                   
+     │   CPU: 3.00ms (8.82%), Scheduled: 5.00ms (12.20%), Blocked: 0.00ns (0.00%), Output: 2022 rows (143.75kB)                                                                          
+     │   Input avg.: 505.50 rows, Input std.dev.: 56.72%                                                                                                                                 
+     │   max_by_0 := max_by(repo_name, event_date)                                                                                                                                       
+     │   min_1 := min(event_date)                                                                                                                                                        
+     │   max_2 := max(human_actors)                                                                                                                                                      
+     │   sum_3 := sum(events)                                                                                                                                                            
+     └─ ScanFilterProject[table = lake:gold.repo_growth_daily$data@1200092617683690151, filterPredicate = (is_new = boolean 'true')]                                                     
+            Layout: [event_date:date, repo_id:bigint, repo_name:varchar, events:bigint, human_actors:bigint]                                                                             
+            Estimates: {rows: 65481 (3.87MB), cpu: 4.00M, memory: 0B, network: 0B}/{rows: ? (?), cpu: 4.00M, memory: 0B, network: 0B}/{rows: ? (?), cpu: ?, memory: 0B, network: 0B}     
+            CPU: 24.00ms (70.59%), Scheduled: 25.00ms (60.98%), Blocked: 0.00ns (0.00%), Output: 2022 rows (127.44kB)                                                                    
+            Input avg.: 16370.25 rows, Input std.dev.: 9.87%                                                                                                                             
+            human_actors := 5:human_actors:bigint                                                                                                                                        
+            events := 4:events:bigint                                                                                                                                                    
+            repo_name := 3:repo_name:varchar                                                                                                                                             
+            is_new := 8:is_new:boolean                                                                                                                                                   
+            event_date := 1:event_date:date                                                                                                                                              
+            repo_id := 2:repo_id:bigint                                                                                                                                                  
+            Input: 65481 rows (2.80MB), Filtered: 96.91%, Physical input: 2.00MB, Physical input time: 222.57us, Splits: 4, Splits generation wait time: 2.77ms                          
+                                                                                                                                                                                         
+                                                                                                                                                                                         
+(1 row)

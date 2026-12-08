@@ -1,0 +1,67 @@
+sparkapplication.sparkoperator.k8s.io/e1-formats created
+STATE=COMPLETED wall_s=1512
+E1SIZE format=json_gz bytes=6198365624 files=48
+E1SIZE format=parquet_snappy bytes=9276435737 files=45
+E1SIZE format=parquet_zstd bytes=4233486652 files=46
+E1SIZE format=iceberg_zstd bytes=4215542541 files=48
+E1 run=1 query=scan_all format=json_gz seconds=107.25 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=1 query=scan_all format=parquet_snappy seconds=45.06 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=1 query=scan_all format=parquet_zstd seconds=41.58 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=1 query=scan_all format=iceberg_zstd seconds=123.80 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=1 query=count_by_type format=json_gz seconds=37.74 result=15 groups
+E1 run=1 query=count_by_type format=parquet_snappy seconds=1.63 result=15 groups
+E1 run=1 query=count_by_type format=parquet_zstd seconds=1.14 result=15 groups
+E1 run=1 query=count_by_type format=iceberg_zstd seconds=9.33 result=15 groups
+E1 run=1 query=one_repo format=json_gz seconds=39.26 result=1339
+E1 run=1 query=one_repo format=parquet_snappy seconds=1.40 result=1339
+E1 run=1 query=one_repo format=parquet_zstd seconds=0.80 result=1339
+E1 run=1 query=one_repo format=iceberg_zstd seconds=10.41 result=1339
+E1 run=1 query=fork_events format=json_gz seconds=23.02 result=121992
+E1 run=1 query=fork_events format=parquet_snappy seconds=1.05 result=121992
+E1 run=1 query=fork_events format=parquet_zstd seconds=0.91 result=121992
+E1 run=1 query=fork_events format=iceberg_zstd seconds=6.44 result=121992
+E1 run=1 query=distinct_actor format=json_gz seconds=40.79 result=1293754
+E1 run=1 query=distinct_actor format=parquet_snappy seconds=4.89 result=1293754
+E1 run=1 query=distinct_actor format=parquet_zstd seconds=1.53 result=1293754
+E1 run=1 query=distinct_actor format=iceberg_zstd seconds=7.36 result=1293754
+E1 run=2 query=scan_all format=json_gz seconds=103.61 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=2 query=scan_all format=parquet_snappy seconds=42.56 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=2 query=scan_all format=parquet_zstd seconds=43.88 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=2 query=scan_all format=iceberg_zstd seconds=119.86 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=2 query=count_by_type format=json_gz seconds=39.21 result=15 groups
+E1 run=2 query=count_by_type format=parquet_snappy seconds=1.18 result=15 groups
+E1 run=2 query=count_by_type format=parquet_zstd seconds=0.87 result=15 groups
+E1 run=2 query=count_by_type format=iceberg_zstd seconds=6.01 result=15 groups
+E1 run=2 query=one_repo format=json_gz seconds=38.33 result=1339
+E1 run=2 query=one_repo format=parquet_snappy seconds=1.09 result=1339
+E1 run=2 query=one_repo format=parquet_zstd seconds=0.62 result=1339
+E1 run=2 query=one_repo format=iceberg_zstd seconds=9.80 result=1339
+E1 run=2 query=fork_events format=json_gz seconds=23.26 result=121992
+E1 run=2 query=fork_events format=parquet_snappy seconds=0.86 result=121992
+E1 run=2 query=fork_events format=parquet_zstd seconds=1.04 result=121992
+E1 run=2 query=fork_events format=iceberg_zstd seconds=6.07 result=121992
+E1 run=2 query=distinct_actor format=json_gz seconds=42.56 result=1293754
+E1 run=2 query=distinct_actor format=parquet_snappy seconds=2.05 result=1293754
+E1 run=2 query=distinct_actor format=parquet_zstd seconds=1.44 result=1293754
+E1 run=2 query=distinct_actor format=iceberg_zstd seconds=6.89 result=1293754
+E1 run=3 query=scan_all format=json_gz seconds=104.10 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=3 query=scan_all format=parquet_snappy seconds=45.28 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=3 query=scan_all format=parquet_zstd seconds=40.74 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=3 query=scan_all format=iceberg_zstd seconds=123.39 result=11683140;39847300095;zzzzzzzyb/aldi;zzzzzzzzzzw;2025-03-04 23:59:59
+E1 run=3 query=count_by_type format=json_gz seconds=36.87 result=15 groups
+E1 run=3 query=count_by_type format=parquet_snappy seconds=1.08 result=15 groups
+E1 run=3 query=count_by_type format=parquet_zstd seconds=0.84 result=15 groups
+E1 run=3 query=count_by_type format=iceberg_zstd seconds=5.64 result=15 groups
+E1 run=3 query=one_repo format=json_gz seconds=38.57 result=1339
+E1 run=3 query=one_repo format=parquet_snappy seconds=1.15 result=1339
+E1 run=3 query=one_repo format=parquet_zstd seconds=0.61 result=1339
+E1 run=3 query=one_repo format=iceberg_zstd seconds=12.04 result=1339
+E1 run=3 query=fork_events format=json_gz seconds=20.17 result=121992
+E1 run=3 query=fork_events format=parquet_snappy seconds=0.77 result=121992
+E1 run=3 query=fork_events format=parquet_zstd seconds=0.77 result=121992
+E1 run=3 query=fork_events format=iceberg_zstd seconds=5.66 result=121992
+E1 run=3 query=distinct_actor format=json_gz seconds=42.84 result=1293754
+E1 run=3 query=distinct_actor format=parquet_snappy seconds=1.79 result=1293754
+E1 run=3 query=distinct_actor format=parquet_zstd seconds=1.55 result=1293754
+E1 run=3 query=distinct_actor format=iceberg_zstd seconds=6.49 result=1293754
+RESULT job=e1.formats status=ok duration_s=1493.8 rows_in=0 rows_out=0 1/scan_all/json_gz=107.3 1/scan_all/parquet_snappy=45.1 1/scan_all/parquet_zstd=41.6 1/scan_all/iceberg_zstd=123.8 1/count_by_type/json_gz=37.7 1/count_by_type/parquet_snappy=1.6 1/count_by_type/parquet_zstd=1.1 1/count_by_type/iceberg_zstd=9.3 1/one_repo/json_gz=39.3 1/one_repo/parquet_snappy=1.4 1/one_repo/parquet_zstd=0.8 1/one_repo/iceberg_zstd=10.4 1/fork_events/json_gz=23.0 1/fork_events/parquet_snappy=1.1 1/fork_events/parquet_zstd=0.9 1/fork_events/iceberg_zstd=6.4 1/distinct_actor/json_gz=40.8 1/distinct_actor/parquet_snappy=4.9 1/distinct_actor/parquet_zstd=1.5 1/distinct_actor/iceberg_zstd=7.4 2/scan_all/json_gz=103.6 2/scan_all/parquet_snappy=42.6 2/scan_all/parquet_zstd=43.9 2/scan_all/iceberg_zstd=119.9 2/count_by_type/json_gz=39.2 2/count_by_type/parquet_snappy=1.2 2/count_by_type/parquet_zstd=0.9 2/count_by_type/iceberg_zstd=6.0 2/one_repo/json_gz=38.3 2/one_repo/parquet_snappy=1.1 2/one_repo/parquet_zstd=0.6 2/one_repo/iceberg_zstd=9.8 2/fork_events/json_gz=23.3 2/fork_events/parquet_snappy=0.9 2/fork_events/parquet_zstd=1.0 2/fork_events/iceberg_zstd=6.1 2/distinct_actor/json_gz=42.6 2/distinct_actor/parquet_snappy=2.1 2/distinct_actor/parquet_zstd=1.4 2/distinct_actor/iceberg_zstd=6.9 3/scan_all/json_gz=104.1 3/scan_all/parquet_snappy=45.3 3/scan_all/parquet_zstd=40.7 3/scan_all/iceberg_zstd=123.4 3/count_by_type/json_gz=36.9 3/count_by_type/parquet_snappy=1.1 3/count_by_type/parquet_zstd=0.8 3/count_by_type/iceberg_zstd=5.6 3/one_repo/json_gz=38.6 3/one_repo/parquet_snappy=1.1 3/one_repo/parquet_zstd=0.6 3/one_repo/iceberg_zstd=12.0 3/fork_events/json_gz=20.2 3/fork_events/parquet_snappy=0.8 3/fork_events/parquet_zstd=0.8 3/fork_events/iceberg_zstd=5.7 3/distinct_actor/json_gz=42.8 3/distinct_actor/parquet_snappy=1.8 3/distinct_actor/parquet_zstd=1.6 3/distinct_actor/iceberg_zstd=6.5

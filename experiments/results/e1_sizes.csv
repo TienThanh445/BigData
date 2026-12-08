@@ -1,0 +1,5 @@
+format,bytes,files
+json_gz,6198365624,48
+parquet_snappy,9276435737,45
+parquet_zstd,4233486652,46
+iceberg_zstd,4215542541,48

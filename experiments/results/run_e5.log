@@ -1,0 +1,55 @@
+KILL_AFTER=4s
+deployment.apps/trino-coordinator scaled
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "scale-query-e0fcdfa24229010f-exec-1" force deleted
+run 1: killed scale-query-e0fcdfa24229010f-exec-1 at 2026-12-04T17:45:31Z
+run 1: replacement scale-query-e0fcdfa24229010f-exec-5 running after 16.4s
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "scale-query-e0fcdfa24229010f-exec-2" force deleted
+run 2: killed scale-query-e0fcdfa24229010f-exec-2 at 2026-12-04T17:46:39Z
+run 2: replacement scale-query-e0fcdfa24229010f-exec-6 running after 8.3s
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "scale-query-e0fcdfa24229010f-exec-3" force deleted
+run 3: killed scale-query-e0fcdfa24229010f-exec-3 at 2026-12-04T17:48:15Z
+run 3: replacement scale-query-e0fcdfa24229010f-exec-7 running after 4.9s
+sparkapplication.sparkoperator.k8s.io/e5-fault created
+STATE=COMPLETED wall_s=280
+EQSNAP when=before table=lake.exp.scale_out snapshots=11 last_operation=append last_added=30441
+EQ start run=1
+EQ run=1 variant=base rows_in=39099563 seconds=67.68 rows_out=30441 checksum=-124742530850
+EQ start run=2
+EQ run=2 variant=base rows_in=39099563 seconds=96.01 rows_out=30441 checksum=-124742530850
+EQ start run=3
+EQ run=3 variant=base rows_in=39099563 seconds=92.95 rows_out=30441 checksum=-124742530850
+EQSNAP when=after table=lake.exp.scale_out snapshots=14 last_operation=append last_added=30441
+RESULT job=exp.scale_query.base status=ok duration_s=262.5 rows_in=39099563 rows_out=30441 1=67.7s 2=96.0s 3=92.9s
+app=spark-98679f542d6b44bba3ac3459f5cb7ee2
+578 events -> /tmp/e5-fault.evlog.json
+run,killed_pod,killed_at_utc,replacement_pod,replacement_running_after_s
+1,scale-query-e0fcdfa24229010f-exec-1,2026-12-04T17:45:31Z,scale-query-e0fcdfa24229010f-exec-5,16.4
+2,scale-query-e0fcdfa24229010f-exec-2,2026-12-04T17:46:39Z,scale-query-e0fcdfa24229010f-exec-6,8.3
+3,scale-query-e0fcdfa24229010f-exec-3,2026-12-04T17:48:15Z,scale-query-e0fcdfa24229010f-exec-7,4.9
+config,executors,run,variant,rows_in,seconds,rows_out,checksum
+fault,4,1,base,39099563,67.68,30441,-124742530850
+fault,4,2,base,39099563,96.01,30441,-124742530850
+fault,4,3,base,39099563,92.95,30441,-124742530850
+baseline checksum (E4, 4 executors):
+-124742530850
+fault checksum:
+-124742530850
+experiments/results/e5_driver.log:EQSNAP when=before table=lake.exp.scale_out snapshots=11 last_operation=append last_added=30441
+experiments/results/e5_driver.log:EQSNAP when=after table=lake.exp.scale_out snapshots=14 last_operation=append last_added=30441
+experiments/results/e5_stages.txt:stage=20   attempt=1 exec=9 start=  166.6s dur=   2.94s tasks=7    ok=7    failed=- task_med=  0.35s task_max=  2.33s input=    66.0MB shuffle_r=     0.0MB shuffle_w=    35.9MB spill=   0.0MB name=sql
+experiments/results/e5_stages.txt:stage=21   attempt=1 exec=9 start=  169.6s dur=   1.63s tasks=2    ok=2    failed=- task_med=  0.85s task_max=  1.61s input=     0.0MB shuffle_r=    36.4MB shuffle_w=    21.5MB spill=   0.0MB name=sql
+experiments/results/e5_stages.txt:stage=36   attempt=1 exec=12 start=  264.6s dur=   1.55s tasks=2    ok=2    failed=- task_med=  0.82s task_max=  1.53s input=     0.0MB shuffle_r=    35.7MB shuffle_w=    21.2MB spill=   0.0MB name=sql
+experiments/results/e5_stages.txt:stage=37   attempt=1 exec=12 start=  266.1s dur=   1.30s tasks=1    ok=1    failed=- task_med=  0.80s task_max=  0.80s input=     0.0MB shuffle_r=    20.6MB shuffle_w=    29.4MB spill=   0.0MB name=sql
+experiments/results/e5_stages.txt:executor_added   id=4 at=4.9s
+experiments/results/e5_stages.txt:executor_added   id=2 at=4.9s
+experiments/results/e5_stages.txt:executor_added   id=3 at=4.9s
+experiments/results/e5_stages.txt:executor_added   id=1 at=6.3s
+experiments/results/e5_stages.txt:executor_added   id=5 at=35.1s
+experiments/results/e5_stages.txt:executor_removed id=1 at=64.1s reason=The executor with ID 1 (registered at 1796406318893 ms) was not found in the cluster at the polling 
+experiments/results/e5_stages.txt:executor_removed id=2 at=94.9s reason=The executor with ID 2 (registered at 1796406317433 ms) was not found in the cluster at the polling 
+experiments/results/e5_stages.txt:executor_added   id=6 at=96.8s
+experiments/results/e5_stages.txt:executor_removed id=3 at=187.6s reason=The executor with ID 3 (registered at 1796406317437 ms) was not found in the cluster at the polling 
+experiments/results/e5_stages.txt:executor_added   id=7 at=189.3s

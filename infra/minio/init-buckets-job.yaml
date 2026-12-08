@@ -1,0 +1,25 @@
+# Create the three buckets and enable versioning on the raw bucket. Idempotent.
+# Re-run: kubectl -n storage delete job minio-init-buckets --ignore-not-found && kubectl apply -f infra/minio/init-buckets-job.yaml
+apiVersion: batch/v1
+kind: Job
+metadata: {name: minio-init-buckets, namespace: storage}
+spec:
+  backoffLimit: 4
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: mc
+          image: docker.io/bitnamilegacy/minio-client:2025.7.21-debian-12-r3
+          envFrom: [{secretRef: {name: minio-creds}}]
+          env: [{name: HOME, value: /tmp}]
+          command: ["/bin/bash", "-ec"]
+          args:
+            - |
+              mc alias set lake http://minio.storage:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD"
+              for b in gharchive-raw lakehouse spark-logs; do mc mb --ignore-existing lake/$b; done
+              mc version enable lake/gharchive-raw
+              mc version info lake/gharchive-raw
+              # Spark event log dir: S3A cannot stat a bucket root, so use spark-logs/events/.
+              echo "Spark event logs" | mc pipe lake/spark-logs/events/.keep
+              mc ls lake

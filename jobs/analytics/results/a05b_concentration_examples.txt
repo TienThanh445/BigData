@@ -1,0 +1,18 @@
+                repo_name                 | actors | events | top1_share |  hhi   | gini  
+------------------------------------------+--------+--------+------------+--------+-------
+ home-assistant/core                      |   2377 |  13934 |      0.077 |  0.019 | 0.763 
+ NixOS/nixpkgs                            |   2081 |  33232 |      0.064 | 0.0178 | 0.835 
+ microsoft/vscode                         |   1512 |   8986 |      0.064 | 0.0231 | 0.786 
+ langgenius/dify                          |   1508 |   6751 |      0.305 | 0.0958 |  0.69 
+ llvm/llvm-project                        |   1408 |  36740 |      0.091 | 0.0141 | 0.785 
+ digitalinnovationone/dio-lab-open-source |   1295 |   2074 |      0.012 | 0.0015 | 0.315 
+ mannaandpoem/OpenManus                   |   1271 |   3545 |      0.098 | 0.0161 | 0.555 
+ vllm-project/vllm                        |   1206 |  10747 |      0.093 | 0.0219 |  0.81 
+ zen-browser/desktop                      |   1131 |   2619 |      0.157 | 0.0266 | 0.495 
+ flutter/flutter                          |   1046 |   8759 |      0.065 | 0.0213 | 0.818 
+ microsoft/vscode-copilot-release         |   1004 |   2327 |       0.05 | 0.0086 | 0.511 
+ stackblitz/bolt.new                      |    982 |   1579 |      0.076 | 0.0101 | 0.341 
+ godotengine/godot                        |    950 |   8586 |      0.101 | 0.0304 | 0.793 
+ CherryHQ/cherry-studio                   |    931 |   4779 |      0.183 | 0.0667 |  0.74 
+ pytorch/pytorch                          |    877 |  19397 |       0.19 | 0.0463 |  0.87 
+(15 rows)

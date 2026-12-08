@@ -1,0 +1,34 @@
+# k3d cluster for the GH Archive lakehouse (main machine only).
+# Create:  k3d cluster create --config infra/k3d/cluster.yaml
+# Delete:  k3d cluster delete gh        (destroys all PVC data - ask the team first)
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: gh
+servers: 1
+agents: 3
+image: rancher/k3s:v1.31.5-k3s1
+volumes:
+  # PVC data (local-path provisioner) lives on the WSL Ubuntu disk, not inside node containers,
+  # so MinIO/Postgres data survives `k3d cluster delete` + recreate.
+  # Create once:  sudo mkdir -p /srv/k3d-gh/storage
+  - volume: /srv/k3d-gh/storage:/var/lib/rancher/k3s/storage
+    nodeFilters:
+      - server:*
+      - agent:*
+registries:
+  # Local registry so rebuilt Spark images are pushed once instead of imported into every node.
+  # Push from WSL as localhost:5000/<image>, reference in pods as gh-registry:5000/<image>.
+  create:
+    name: gh-registry
+    host: "0.0.0.0"
+    hostPort: "5000"
+options:
+  k3s:
+    extraArgs:
+      - arg: --disable=traefik   # no ingress needed; UIs are reached with kubectl port-forward
+        nodeFilters:
+          - server:*
+  kubeconfig:
+    updateDefaultKubeconfig: true
+    switchCurrentContext: true

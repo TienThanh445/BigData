@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='620' height='340' viewBox='0 0 620 340'>
+<rect width='620' height='340' fill='#ffffff'/>
+<text x='20.0' y='28.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='16' fill='#191919' text-anchor='start' font-weight='600'>E5 — Thời gian truy vấn khi kill 1 executor mỗi lần chạy</text>
+<text x='20.0' y='48.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>giây, trung vị 3 lần (cột) và từng lần (chấm); nguồn: e5.csv, e5_fastdetect.csv, e5_tuned.csv</text>
+<line x1='70' x2='590' y1='280.0' y2='280.0' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='284.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>0,00s</text>
+<line x1='70' x2='590' y1='233.0' y2='233.0' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='237.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>50,0s</text>
+<line x1='70' x2='590' y1='186.0' y2='186.0' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='190.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>100s</text>
+<line x1='70' x2='590' y1='139.0' y2='139.0' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='143.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>150s</text>
+<line x1='70' x2='590' y1='92.0' y2='92.0' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='96.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>200s</text>
+<path d='M121.7,280.0 V196.6 Q121.7,192.6 125.7,192.6 H187.7 Q191.7,192.6 191.7,196.6 V280.0 Z' fill='#257de0'/>
+<text x='156.7' y='186.6' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>93,0s</text>
+<circle cx='200.7' cy='216.4' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='200.7' cy='189.8' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='200.7' cy='192.6' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='156.7' y='298.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>mặc định</text>
+<path d='M295.0,280.0 V196.7 Q295.0,192.7 299.0,192.7 H361.0 Q365.0,192.7 365.0,196.7 V280.0 Z' fill='#257de0'/>
+<text x='330.0' y='186.7' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>92,8s</text>
+<circle cx='374.0' cy='255.0' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='374.0' cy='148.0' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='374.0' cy='192.7' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='330.0' y='298.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>poll 5 s</text>
+<path d='M468.3,280.0 V263.9 Q468.3,259.9 472.3,259.9 H534.3 Q538.3,259.9 538.3,263.9 V280.0 Z' fill='#257de0'/>
+<text x='503.3' y='253.9' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>21,4s</text>
+<circle cx='547.3' cy='259.9' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='547.3' cy='251.0' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='547.3' cy='267.7' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='503.3' y='298.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>poll 5 s +</text>
+<text x='503.3' y='312.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>timeout shuffle 10 s</text>
+<line x1='70' x2='590' y1='271.1' y2='271.1' stroke='#191919' stroke-width='1.5' stroke-dasharray='5 4'/>
+<line x1='70' x2='94' y1='78' y2='78' stroke='#191919' stroke-width='1.5' stroke-dasharray='5 4'/>
+<text x='100.0' y='82.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='start' font-weight='normal'>không lỗi (E4, 4 executor): 9,49s</text>
+</svg>

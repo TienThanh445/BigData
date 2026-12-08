@@ -1,0 +1,9 @@
+run=1 kill_executor=1 killed_at=16.5s removed_at=18.5s detect_delay=2.0s replacement=5 registered_at=20.7s (4.1s after kill)
+run=2 kill_executor=2 killed_at=42.5s removed_at=44.6s detect_delay=2.1s replacement=6 registered_at=46.1s (3.6s after kill)
+run=3 kill_executor=3 killed_at=72.5s removed_at=75.6s detect_delay=3.1s replacement=7 registered_at=77.4s (4.8s after kill)
+failed_task stage=6 attempt=0 reason=Resubmitted on_executor=1 launch=12.4s end=16.8s waited=4.4s
+failed_task stage=6 attempt=0 reason=ExecutorLostFailure on_executor=1 launch=16.8s end=18.5s waited=1.7s
+failed_task stage=21 attempt=0 reason=Resubmitted on_executor=2 launch=40.3s end=42.1s waited=1.8s
+failed_task stage=21 attempt=0 reason=ExecutorLostFailure on_executor=2 launch=42.1s end=44.6s waited=2.5s
+failed_task stage=21 attempt=0 reason=FetchFailed on_executor=4 launch=45.5s end=55.8s waited=10.2s cause=ExecutorDeadException
+failed_task stage=21 attempt=0 reason=FetchFailed on_executor=3 launch=45.5s end=55.8s waited=10.2s cause=ExecutorDeadException

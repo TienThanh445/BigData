@@ -1,0 +1,7 @@
+                    what                    |   n    |        p10        |        p25         |        p50        |        p75         |       p90        | pct_zero 
+--------------------------------------------+--------+-------------------+--------------------+-------------------+--------------------+------------------+----------
+ IRR72 pooled over issues of eligible repos | 172333 |              NULL |               NULL |             0.427 |               NULL |             NULL |     NULL 
+ median response hours (eligible repos)     |   4902 | 0.550000011920929 | 1.6799999475479126 | 4.860000133514404 | 12.430000305175781 | 22.8799991607666 |     NULL 
+ IRR72 over eligible repos                  |   5231 |             0.072 |              0.217 |              0.45 |              0.668 |            0.829 |      6.3 
+ repos >= 10 issues removed as not eligible |  12499 |              NULL |               NULL |             0.062 |               NULL |             NULL |     NULL 
+(4 rows)

@@ -1,0 +1,85 @@
+  events   | pct_null_id | pct_null_type | pct_null_created_at | pct_null_actor_id | pct_null_actor_login | pct_null_repo_id | pct_null_repo_name | pct_no_org | pct_null_public | not_public | pct_null_payload 
+-----------+-------------+---------------+---------------------+-------------------+----------------------+------------------+--------------------+------------+-----------------+------------+------------------
+ 117726695 |         0.0 |           0.0 |                 0.0 |               0.0 |                  0.0 |              0.0 |                0.0 |      76.42 |             0.0 |          0 |              0.0 
+(1 row)
+          event_type           |  events  |  pct  | pct_bot |           typed_table            
+-------------------------------+----------+-------+---------+----------------------------------
+ PushEvent                     | 76271061 | 64.79 |    27.2 | push_events                      
+ CreateEvent                   | 13348987 | 11.34 |    13.0 | (events only; payload in bronze) 
+ PullRequestEvent              |  7521484 |  6.39 |    29.3 | pull_request_events              
+ WatchEvent                    |  4856997 |  4.13 |     0.0 | watch_events                     
+ IssueCommentEvent             |  4437285 |  3.77 |    40.4 | issue_comment_events             
+ DeleteEvent                   |  2922341 |  2.48 |    27.9 | (events only; payload in bronze) 
+ PullRequestReviewEvent        |  2236645 |   1.9 |    15.6 | (events only; payload in bronze) 
+ IssuesEvent                   |  1944872 |  1.65 |     5.1 | issues_events                    
+ PullRequestReviewCommentEvent |  1403853 |  1.19 |    16.5 | (events only; payload in bronze) 
+ ForkEvent                     |  1142944 |  0.97 |     0.0 | fork_events                      
+ ReleaseEvent                  |   635922 |  0.54 |    42.0 | (events only; payload in bronze) 
+ PublicEvent                   |   390652 |  0.33 |     0.0 | (events only; payload in bronze) 
+ MemberEvent                   |   388554 |  0.33 |     9.9 | (events only; payload in bronze) 
+ GollumEvent                   |   145791 |  0.12 |     0.4 | (events only; payload in bronze) 
+ CommitCommentEvent            |    79225 |  0.07 |    53.7 | (events only; payload in bronze) 
+(15 rows)
+      t      |  rows_   | push_id | ref | head | before | size | distinct_size | avg_size | max_size | pct_branch_ref 
+-------------+----------+---------+-----+------+--------+------+---------------+----------+----------+----------------
+ push_events | 76271061 |     0.0 | 0.0 |  0.0 |    0.0 |  0.0 |           0.0 |     4.18 |    10000 |          100.0 
+(1 row)
+          t          |  rows_  | action | pr_number | pr_id | pr_state | merged | draft | pr_created_at | pr_closed_at | merged_at | additions | deletions | changed_files | commits | base_repo_id 
+---------------------+---------+--------+-----------+-------+----------+--------+-------+---------------+--------------+-----------+-----------+-----------+---------------+---------+--------------
+ pull_request_events | 7521484 |    0.0 |       0.0 |   0.0 |      0.0 |    0.0 |   0.0 |           0.0 |       51.811 |    63.522 |       0.0 |       0.0 |           0.0 |     0.0 |          0.0 
+(1 row)
+       t       |  rows_  | action | issue_id | issue_number | issue_state | issue_created_at | issue_closed_at | comments | labels_null | pct_with_labels 
+---------------+---------+--------+----------+--------------+-------------+------------------+-----------------+----------+-------------+-----------------
+ issues_events | 1944872 |    0.0 |      0.0 |          0.0 |         0.0 |              0.0 |          60.976 |      0.0 |         0.0 |            44.0 
+(1 row)
+          t           |  rows_  | action | issue_id | issue_number | comment_id | pct_on_pr 
+----------------------+---------+--------+----------+--------------+------------+-----------
+ issue_comment_events | 4437285 |    0.0 |      0.0 |          0.0 |        0.0 |     62.73 
+(1 row)
+      t      |  rows_  | forkee_id | forkee_full_name 
+-------------+---------+-----------+------------------
+ fork_events | 1142944 |       0.0 |              0.0 
+(1 row)
+       t       |  action  |    n    |  pct  
+---------------+----------+---------+-------
+ issue_comment | created  | 4437280 | 100.0 
+ issue_comment | NULL     |       5 |   0.0 
+ issues        | opened   | 1163267 | 59.81 
+ issues        | closed   |  751688 | 38.65 
+ issues        | reopened |   29917 |  1.54 
+ pull_request  | opened   | 3870888 | 51.46 
+ pull_request  | closed   | 3613867 | 48.05 
+ pull_request  | reopened |   36729 |  0.49 
+ watch         | started  | 4856997 | 100.0 
+(9 rows)
+ pr_closed | closed_without_closed_at | pr_merged | merged_without_merged_at | merged_at_but_not_merged | opened_not_open 
+-----------+--------------------------+-----------+--------------------------+--------------------------+-----------------
+   3613867 |                       98 |   2735929 |                        0 |                        0 |           10769 
+(1 row)
+          event_type           |                          keys                          | events 
+-------------------------------+--------------------------------------------------------+--------
+ CommitCommentEvent            | comment                                                |   4233 
+ CreateEvent                   | description, master_branch, pusher_type, ref, ref_type | 686502 
+ DeleteEvent                   | pusher_type, ref, ref_type                             | 154325 
+ GollumEvent                   | pages                                                  |   7662 
+ MemberEvent                   | action, member                                         |  20413 
+ PublicEvent                   |                                                        |  19852 
+ PullRequestReviewCommentEvent | action, comment, pull_request                          |  88005 
+ PullRequestReviewEvent        | action, pull_request, review                           | 139442 
+ ReleaseEvent                  | action, release                                        |  32424 
+(9 rows)
+       event_type       |       value       | events 
+------------------------+-------------------+--------
+ CreateEvent            | branch            | 431369 
+ CreateEvent            | repository        | 209252 
+ CreateEvent            | tag               |  45881 
+ DeleteEvent            | branch            | 143905 
+ DeleteEvent            | tag               |  10420 
+ MemberEvent            | added             |  20413 
+ PullRequestReviewEvent | commented         |  66046 
+ PullRequestReviewEvent | approved          |  64458 
+ PullRequestReviewEvent | changes_requested |   6424 
+ PullRequestReviewEvent | dismissed         |   2513 
+ PullRequestReviewEvent | pending           |      1 
+ ReleaseEvent           | published         |  32424 
+(12 rows)

@@ -1,0 +1,72 @@
+                                                                                        Query Plan                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 476                                                                                                                                                                        
+ Queued: 240.81us, Analysis: 12.98ms, Planning: 12.74ms, Execution: 144.85ms                                                                                                               
+ Fragment 1 [SINGLE]                                                                                                                                                                       
+     CPU: 741.27us, Scheduled: 718.51us, Blocked 186.02ms (Input: 164.85ms, Output: 0.00ns), Input: 8 rows (72B); per task: avg.: 8.00 std.dev.: 0.00, Output: 1 row (9B)                  
+     Peak Memory: 104B, Tasks count: 1; per task: max: 104B                                                                                                                                
+     Output layout: [count]                                                                                                                                                                
+     Output partitioning: SINGLE []                                                                                                                                                        
+     Aggregate[type = FINAL]                                                                                                                                                               
+     │   Layout: [count:bigint]                                                                                                                                                            
+     │   Estimates: {rows: 1 (9B), cpu: ?, memory: 9B, network: 0B}                                                                                                                        
+     │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 1 row (9B)                                                                                       
+     │   Input avg.: 8.00 rows, Input std.dev.: 0.00%                                                                                                                                      
+     │   count := count(count_0)                                                                                                                                                           
+     └─ LocalExchange[partitioning = SINGLE]                                                                                                                                               
+        │   Layout: [count_0:bigint]                                                                                                                                                       
+        │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                                                      
+        │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 21.00ms (4.84%), Output: 8 rows (72B)                                                                                 
+        │   Input avg.: 1.00 rows, Input std.dev.: 132.29%                                                                                                                                 
+        └─ RemoteSource[sourceFragmentIds = [2]]                                                                                                                                           
+               Layout: [count_0:bigint]                                                                                                                                                    
+               CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 165.00ms (38.02%), Output: 8 rows (72B)                                                                            
+               Input avg.: 1.00 rows, Input std.dev.: 132.29%                                                                                                                              
+                                                                                                                                                                                           
+ Fragment 2 [HASH]                                                                                                                                                                         
+     CPU: 17.32ms, Scheduled: 16.17ms, Blocked 247.87ms (Input: 126.00ms, Output: 0.00ns), Input: 230612 rows (1.98MB); per task: avg.: 230612.00 std.dev.: 0.00, Output: 8 rows (72B)     
+     Peak Memory: 1.06kB, Tasks count: 1; per task: max: 1.06kB                                                                                                                            
+     Output layout: [count_0]                                                                                                                                                              
+     Output partitioning: SINGLE []                                                                                                                                                        
+     Aggregate[type = PARTIAL]                                                                                                                                                             
+     │   Layout: [count_0:bigint]                                                                                                                                                          
+     │   CPU: 1.00ms (2.38%), Scheduled: 1.00ms (2.27%), Blocked: 0.00ns (0.00%), Output: 8 rows (72B)                                                                                     
+     │   Input avg.: 21519.63 rows, Input std.dev.: 0.83%                                                                                                                                  
+     │   count_0 := count(repo_id)                                                                                                                                                         
+     └─ Aggregate[type = FINAL, keys = [repo_id]]                                                                                                                                          
+        │   Layout: [repo_id:bigint]                                                                                                                                                       
+        │   Estimates: {rows: ? (?), cpu: 3.34M, memory: ?, network: 0B}                                                                                                                   
+        │   CPU: 9.00ms (21.43%), Scheduled: 9.00ms (20.45%), Blocked: 0.00ns (0.00%), Output: 172157 rows (1.48MB)                                                                        
+        │   Input avg.: 28826.50 rows, Input std.dev.: 0.75%                                                                                                                               
+        └─ LocalExchange[partitioning = HASH, arguments = [repo_id::bigint]]                                                                                                               
+           │   Layout: [repo_id:bigint]                                                                                                                                                    
+           │   Estimates: {rows: 389361 (3.34MB), cpu: 3.34M, memory: 0B, network: 0B}                                                                                                     
+           │   CPU: 5.00ms (11.90%), Scheduled: 5.00ms (11.36%), Blocked: 122.00ms (28.11%), Output: 230612 rows (1.98MB)                                                                  
+           │   Input avg.: 28826.50 rows, Input std.dev.: 67.85%                                                                                                                           
+           └─ RemoteSource[sourceFragmentIds = [3]]                                                                                                                                        
+                  Layout: [repo_id:bigint]                                                                                                                                                 
+                  CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 126.00ms (29.03%), Output: 230612 rows (1.98MB)                                                                 
+                  Input avg.: 28826.50 rows, Input std.dev.: 67.85%                                                                                                                        
+                                                                                                                                                                                           
+ Fragment 3 [SOURCE]                                                                                                                                                                       
+     CPU: 27.38ms, Scheduled: 29.32ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 389361 rows (3.34MB); per task: avg.: 389361.00 std.dev.: 0.00, Output: 230612 rows (1.98MB) 
+     Peak Memory: 1.00MB, Tasks count: 1; per task: max: 1.00MB                                                                                                                            
+     Output layout: [repo_id]                                                                                                                                                              
+     Output partitioning: HASH [repo_id]                                                                                                                                                   
+     Aggregate[type = PARTIAL, keys = [repo_id]]                                                                                                                                           
+     │   Layout: [repo_id:bigint]                                                                                                                                                          
+     │   Estimates: {rows: 389361 (3.34MB), cpu: ?, memory: ?, network: ?}                                                                                                                 
+     │   CPU: 15.00ms (35.71%), Scheduled: 14.00ms (31.82%), Blocked: 0.00ns (0.00%), Output: 230612 rows (1.98MB)                                                                         
+     │   Input avg.: 55623.00 rows, Input std.dev.: 10.92%                                                                                                                                 
+     └─ TableScan[table = lake:exp.e3_l3_days_type$data@5845010396033651778 constraint on [event_type]]                                                                                    
+            Layout: [repo_id:bigint]                                                                                                                                                       
+            Estimates: {rows: 389361 (3.34MB), cpu: 3.34M, memory: 0B, network: 0B}                                                                                                        
+            CPU: 12.00ms (28.57%), Scheduled: 15.00ms (34.09%), Blocked: 0.00ns (0.00%), Output: 389361 rows (3.34MB)                                                                      
+            Input avg.: 55623.00 rows, Input std.dev.: 10.92%                                                                                                                              
+            repo_id := 9:repo_id:bigint                                                                                                                                                    
+            2:event_type:varchar                                                                                                                                                           
+                :: [[ForkEvent]]                                                                                                                                                           
+            Input: 389361 rows (3.34MB), Physical input: 15.66MB, Physical input time: 2.85ms, Splits: 7, Splits generation wait time: 3.41ms                                              
+                                                                                                                                                                                           
+                                                                                                                                                                                           
+(1 row)
