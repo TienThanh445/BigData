@@ -1,0 +1,9 @@
+# Keep LF line endings in every checkout, also on Windows with core.autocrlf=true:
+# the scripts and YAML run inside WSL/Linux containers, where CRLF breaks bash.
+* text=auto eol=lf
+*.pdf binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.docx binary
+*.pptx binary
