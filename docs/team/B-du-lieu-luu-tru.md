@@ -10,6 +10,7 @@ B trả lời 3 câu hỏi của giảng viên:
 3. **Định dạng và cách partition ảnh hưởng thế nào đến dung lượng và tốc độ?** (tiêu chí Thí nghiệm định dạng lưu trữ, 15 điểm: E1, E3)
 
 Chỗ nối với người khác:
+- Bài kiểm tra tái lập (C dựng lại hệ thống trên máy C) chạy chính code bronze/silver/typed của mảng B.
 - B nhận từ A: file raw trong `gharchive-raw` + manifest; cách chạy job (`scripts/submit.sh`).
 - B giao cho C: `lake.silver.events` và 6 bảng `lake.silver.*_events`; quyết định tách bot (`is_bot`) và gom theo `repo_id`.
 - Cơ chế snapshot/commit Iceberg do A trình bày (mục 4.4); B giải thích vì sao chọn partition giúp việc ghi đè an toàn.
@@ -95,9 +96,9 @@ lake.silver.{push, pull_request, issues, issue_comment, fork, watch}_events
 | E3 file | L1 7 file ~100 MB; L2 16 file 44–48 MB; L3 105 file, 82 KB → 67,6 MB, tổng lớn hơn L1 20 % | `e3_files.txt` |
 | E3 pruning | one_day: L1 đọc 1 split; one_repo: L2 đọc 1 split, L3 phải mở 105 split (116 MB); one_type: L3 đọc 0,39M dòng | `e3_scan.csv` |
 
-## 5. Lệnh B tự chạy để hiểu
+## 5. Lệnh chạy để hiểu (khi tập demo trên máy A)
 
-### 5.1. Trên máy A (Ubuntu, gốc repo, Trino bật, đã định nghĩa hàm `trino` theo `docs/screenshots.md` mục 1)
+Ubuntu, gốc repo, Trino bật, đã định nghĩa hàm `trino` theo `docs/screenshots.md` mục 1.
 
 1. Một event thô: lệnh S09 (`curl … | gunzip | head -n 1 | python3 -m json.tool`). Chỉ ra phong bì và `payload` lồng nhau.
 2. Bảng và DDL: S11, S12, S13. So `SHOW CREATE TABLE` với DDL trong `load_day.py`, `events.py`.
@@ -112,27 +113,9 @@ lake.silver.{push, pull_request, issues, issue_comment, fork, watch}_events
 
 Không chạy lại `run_e1.sh` (27 phút) hay `run_e3.sh`: các script này ghi đè kết quả đang dùng trong báo cáo.
 
-### 5.2. Trên máy B: dựng lại hệ thống với 1 ngày dữ liệu
+## 6. Ảnh minh hoạ của mảng B
 
-Đây là bằng chứng "tái lập được" và là lần B tự chạy toàn bộ code của mảng mình. Làm theo `README.md`, mục "Cài đặt từ đầu":
-1. Bước 1–6 như README (WSL, k3d, Secret/MinIO/Postgres, image, Spark Operator, Trino). Phần lớn thời gian là chờ tải image.
-2. Bước 7: thay Job 21 ngày bằng Job 1 ngày: `kubectl apply -f ingestion/k8s/download-test-2025-03-12.yaml` (khoảng 10 phút), rồi `bash scripts/check_ingest.sh 2025-03-12 2025-03-12`.
-3. Bước 8 cho một ngày (Trino tắt trong lúc chạy):
-   ```bash
-   bash scripts/submit.sh bronze-0312 4 jobs/bronze/load_day.py --start 2025-03-12
-   bash scripts/submit.sh silver-0312 4 jobs/silver/events.py --start 2025-03-12
-   bash scripts/submit.sh typed-0312 4 jobs/silver/typed.py --start 2025-03-12
-   ```
-   Đúng: `BRONZE 2025-03-12 manifest_lines=6005191 bronze=6005191 quarantine=0 check=OK`; bật Trino rồi `check_day.sql` cho bronze 6.005.191, silver 6.005.190, mọi loại `OK` (so với `docs/data/day_run_2025-03-12.txt`).
-4. Chạy lại bronze ngày đó lần nữa: số dòng không đổi (ghi đè partition, không trùng).
-5. Bước 9–10 (gold, Superset) nếu còn thời gian, để C thử dashboard trên 1 ngày.
-6. Mọi chỗ README thiếu, sai, hoặc phải làm khác → ghi `docs/repro-notes.md` (bước nào, lỗi gì, đã xử lý ra sao) để A sửa README.
-
-Máy B không đủ tài nguyên thì giảm còn 1 agent và 2 executor; ghi lại vào `repro-notes.md`.
-
-## 6. Ảnh B chụp
-
-S09–S13 (mục 4.1–4.3), S15, S16 (mục 5), S36–S38 (8.1 E1), S41–S43 (8.3 E3). Tất cả cần Trino hoặc chỉ mở file, không cần chạy Spark. Lệnh, kết quả đúng và mục điền: `docs/screenshots.md`.
+A chụp toàn bộ ảnh. Các ảnh thuộc mảng B: S09–S13 (mục 4.1–4.3), S15, S16 (mục 5), S36–S38 (8.1 E1), S41–S43 (8.3 E3). Lệnh và kết quả đúng: `docs/screenshots.md`; xem trước để biết mỗi ảnh chứng minh điều gì.
 
 ## 7. Mục báo cáo B phụ trách
 
@@ -157,12 +140,21 @@ Cách rà: đọc từng câu trong Word, mỗi con số phải tìm thấy tron
 | E3 kết luận gì? Vì sao không chọn L3? | Mỗi layout chỉ thắng ở kiểu truy vấn khớp partition. L3 sinh 105 file nhỏ và lệch (82 KB → 67,6 MB), một năm sẽ ~5.500 partition; one_repo trên L3 phải mở cả 105 file. Giữ partition theo ngày + sắp theo `repo_id` bên trong file: one_repo trên silver chỉ đọc 9,45M / 39,1M dòng |
 | Dữ liệu sau 10/2025 thì sao? | Mất field và ít event hẳn; nếu vắt qua mốc thì phải đo null theo tháng và đánh dấu field không dùng được. Đó là lý do chọn tháng 3/2025 |
 
-## 9. Việc còn lại của B
+## 9. Việc thực tế của B
 
-1. Dựng lại hệ thống trên máy B với 1 ngày dữ liệu (mục 5.2), ghi `docs/repro-notes.md`. Bắt đầu sớm vì phần chờ tải image lâu.
-2. Ngồi máy A chụp ảnh phần mình (mục 6). Chọn lúc Trino đang bật, không trùng lúc A chạy Spark.
-3. Rà mục báo cáo của mình (mục 7), làm 5–6 phút slide: một event JSON → bronze → silver → typed; bảng dung lượng các tầng; chất lượng dữ liệu; biểu đồ E1 và bảng E3.
-4. Demo phần mình: event thô → bảng bronze có payload chuỗi → bảng typed có cột kiểu rõ ràng → `check_day.sql` khớp số dòng → kết quả E1/E3.
+### 9.1. Kiểm chứng kết quả phân tích với GitHub
+
+Việc này trả lời câu hỏi "kết quả có đúng với thực tế không?". Làm ngay được, không cần cụm. Lấy 5–10 repo từ A4, A8, A8b, A8c và A9b (`jobs/analytics/results/`, diễn giải ở `docs/analytics.md`), mở trang GitHub của từng repo, đối chiếu:
+- repo có thật, mô tả khớp với kiểu hoạt động (ví dụ repo môn học ở A8c, AI agent ở A4);
+- sao tăng hợp lý trong tháng 3/2025 (trang Stargazers, hoặc star-history), có thông báo ra mắt đúng ngày (microsoft/typescript-go, openai/openai-agents-python ngày 11/03);
+- các đợt tràn issue (session-foundation/session-desktop ngày 20/03, Flowseal/zapret-discord-youtube ngày 20/03), repo IRR72 = 0 (Kas-tle/java2bedrock.sh) có đúng là issue không được trả lời không.
+
+Ghi `docs/data/analytics-check.md`: mỗi repo một dòng (repo, phân tích, số liệu của nhóm, thấy gì trên GitHub, khớp/không khớp, link). Báo A 2–3 ví dụ khớp để đưa vào mục 6.2 của báo cáo.
+
+### 9.2. Các việc khác
+
+1. Đọc soát báo cáo Word sau khi A ghép ảnh: câu chữ, số liệu khớp với file nguồn; ghi chỗ cần sửa gửi A.
+2. Đọc kỹ tài liệu này để trình bày mảng B. Khi tập demo: tự gõ lệnh và trình bày (event thô → bronze có payload chuỗi → bảng typed có cột kiểu rõ ràng → `check_day.sql` khớp số dòng → kết quả E1/E3).
 
 ## 10. Đọc thêm
 

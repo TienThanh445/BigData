@@ -9,7 +9,7 @@ C trả lời 3 câu hỏi của giảng viên:
 2. **Người dùng cuối xem kết quả ở đâu?** (tiêu chí Dashboard, 5 điểm: Superset 2 trang)
 3. **Truy vấn phân tích lớn lên theo dữ liệu thế nào, và Spark thực thi nó ra sao?** (E2 quy mô dữ liệu, E6 execution plan)
 
-Ngoài ra C phụ trách phần **tổng hợp**: mở đầu, đánh giá, kết luận của báo cáo, ghép báo cáo và slide bản cuối, dẫn tập demo (tiêu chí Báo cáo, 5 điểm).
+Ngoài ra C phụ trách phần **tổng hợp** của báo cáo: mở đầu, đánh giá và hạn chế, kết luận (tiêu chí Báo cáo, 5 điểm).
 
 Chỗ nối với người khác:
 - C nhận từ B: `lake.silver.events` và 6 bảng typed; cột `is_bot`, gom theo `repo_id`.
@@ -97,7 +97,7 @@ Vì sao dashboard đọc bảng gold mà không đọc silver: bảng gold nhỏ
 | E6 skew | task lâu nhất / trung vị tối đa 1,35 → không skew | `e6_base_stages.txt` |
 | E6 biến thể | base 9,06 s; prefilter 13,58 s (đọc 2 lần: 78,2M dòng, 2 BatchScan) | `e6.csv`, `e6_prefilter_final_plan.txt` |
 
-## 5. Lệnh C tự chạy để hiểu (trên máy A, Ubuntu, gốc repo)
+## 5. Lệnh chạy để hiểu (khi tập demo trên máy A, Ubuntu, gốc repo)
 
 Chuẩn bị: `docs/screenshots.md` mục 1 (bật Trino, định nghĩa hàm `trino`, port-forward Superset).
 
@@ -111,22 +111,17 @@ Không chạy lại `scripts/run_analytics.sh` (ghi đè `jobs/analytics/results
 
 ## 6. Kiểm chứng kết quả với GitHub
 
-Việc này trả lời câu hỏi "kết quả có đúng với thực tế không?". Lấy 5–10 repo từ A4, A8, A8b, A8c và A9b, mở trang GitHub của từng repo, đối chiếu:
-- repo có thật, mô tả khớp với kiểu hoạt động (ví dụ repo môn học ở A8c, AI agent ở A4);
-- sao tăng hợp lý trong tháng 3/2025 (trang Stargazers, hoặc star-history), có thông báo ra mắt đúng ngày (typescript-go, openai-agents-python ngày 11/03);
-- các đợt tràn issue (session-desktop ngày 20/03, Flowseal ngày 20/03), repo IRR72 = 0 (Kas-tle/java2bedrock.sh) có đúng là issue không được trả lời không.
+Việc kiểm chứng do B làm (`B-du-lieu-luu-tru.md` mục 9.1), kết quả ở `docs/data/analytics-check.md`. C đọc kết quả này để trả lời câu hỏi "kết quả có đúng với thực tế không?".
 
-Ghi `docs/data/analytics-check.md`: mỗi repo một dòng (repo, phân tích, số liệu của nhóm, thấy gì trên GitHub, khớp/không khớp, link). Đưa 2–3 ví dụ khớp vào mục 6.2 của báo cáo.
+## 7. Ảnh minh hoạ của mảng C
 
-## 7. Ảnh C chụp
-
-S22–S32 và S63 (mục 6.2), S33–S35 (mục 7), S39, S40 (8.2 E2), S55–S59 (8.6 E6). Ảnh History Server và biểu đồ không cần Trino. Lệnh, kết quả đúng và mục điền: `docs/screenshots.md`.
+A chụp toàn bộ ảnh. Các ảnh thuộc mảng C: S22–S32 và S63 (mục 6.2), S33–S35 (mục 7), S39, S40 (8.2 E2), S55–S59 (8.6 E6). Lệnh và kết quả đúng: `docs/screenshots.md`; xem trước để biết mỗi ảnh chứng minh điều gì.
 
 ## 8. Mục báo cáo C phụ trách
 
-1 Giới thiệu; 6.2 Phân tích A1–A9; 7 Dashboard; 8 (đoạn đầu: điều kiện đo chung); 8.2 E2; 8.6 E6; 9 Đánh giá, hạn chế và khác biệt so với đề; 10 Kết luận; Phụ lục B Truy vết số liệu; mục Phân công công việc.
+1 Giới thiệu; 6.2 Phân tích A1–A9; 7 Dashboard; 8 (đoạn đầu: điều kiện đo chung); 8.2 E2; 8.6 E6; 9 Đánh giá, hạn chế và khác biệt so với đề; 10 Kết luận; Phụ lục B Truy vết số liệu.
 
-Ghép bản cuối: chèn ảnh của cả nhóm vào đúng chỗ đánh dấu "Ảnh Sxx", cập nhật mục lục (Word: chuột phải mục lục → Update Field → Update entire table), kiểm tra mọi số trong báo cáo có trong Phụ lục B, xuất PDF.
+Cách rà: đọc từng câu trong Word, mỗi con số phải tìm thấy trong file ở mục 4. Câu nào chưa hiểu thì đọc lại phần tương ứng trong `docs/analytics.md`, `docs/experiments.md`.
 
 ## 9. Câu hỏi bảo vệ dự kiến
 
@@ -144,13 +139,29 @@ Ghép bản cuối: chèn ảnh của cả nhóm vào đúng chỗ đánh dấu 
 | Thử tối ưu thì sao? | Lọc trước repo có thể vào kết quả rồi mới window: kết quả giống hệt nhưng chậm hơn (13,58 so với 9,06 s), vì Spark chép CTE vào 2 chỗ và quét dữ liệu 2 lần. Bài học: đọc plan trước khi tối ưu; phần tốn thật là quét và đếm distinct, và project đã tính sẵn ở gold |
 | Kết quả có đúng thực tế không? | Kiểm chứng với GitHub (`docs/data/analytics-check.md`): typescript-go và openai-agents-python được công bố đúng 11/03; OpenManus bùng nổ đầu tháng 3/2025 |
 
-## 10. Việc còn lại của C
+## 10. Việc thực tế của C
 
-1. Kiểm chứng GitHub (mục 6), ghi `docs/data/analytics-check.md`. Làm ngay được, không cần cụm.
-2. Ngồi máy A chụp ảnh phần mình (mục 7). Ảnh cần Trino nên chụp trước khi A chạy Spark.
-3. Rà mục báo cáo của mình (mục 8), làm 5–6 phút slide: kết quả A1–A9 chọn lọc, IRR72, dashboard, E2, E6, kết luận.
-4. Ghép báo cáo bản cuối và slide của cả nhóm; dẫn 2–3 buổi tập demo, hỏi chéo theo danh sách câu hỏi trong 3 tài liệu.
-5. Demo phần mình: chạy 2–3 truy vấn phân tích trên Trino (một truy vấn quét lớn kèm `EXPLAIN ANALYZE`), mở 2 dashboard, mở plan E6 trên History Server.
+### 10.1. Dựng lại hệ thống theo README với 1 ngày dữ liệu (bài kiểm tra tái lập)
+
+Đây là bằng chứng "người khác dựng lại được từ README". Làm trên máy C, theo `README.md` mục "Cài đặt từ đầu":
+1. Bước 1–6 như README (WSL, k3d, Secret/MinIO/Postgres, image, Spark Operator, Trino). Phần lớn thời gian là chờ tải image.
+2. Bước 7: thay Job 21 ngày bằng Job 1 ngày: `kubectl apply -f ingestion/k8s/download-test-2025-03-12.yaml` (khoảng 10 phút), rồi `bash scripts/check_ingest.sh 2025-03-12 2025-03-12`.
+3. Bước 8 cho một ngày (Trino tắt trong lúc chạy):
+   ```bash
+   bash scripts/submit.sh bronze-0312 4 jobs/bronze/load_day.py --start 2025-03-12
+   bash scripts/submit.sh silver-0312 4 jobs/silver/events.py --start 2025-03-12
+   bash scripts/submit.sh typed-0312 4 jobs/silver/typed.py --start 2025-03-12
+   ```
+   Đúng: `BRONZE 2025-03-12 manifest_lines=6005191 bronze=6005191 quarantine=0 check=OK`; bật Trino rồi `scripts/check_day.sql` cho bronze 6.005.191, silver 6.005.190, mọi loại `OK` (so với `docs/data/day_run_2025-03-12.txt`).
+4. Bước 9: `bash scripts/submit.sh gold-build 4 jobs/gold/build.py`, rồi chạy thử vài truy vấn phân tích (`jobs/analytics/a01_…sql`, `a07_…sql`): đây là lần C tự chạy code của mảng mình (số liệu chỉ của 1 ngày, khác báo cáo).
+5. Bước 10: `bash infra/superset/install.sh`; đạt khi 2 dashboard mở được trên máy C.
+6. Mọi chỗ README thiếu, sai, hoặc phải làm khác → ghi `docs/repro-notes.md` (bước nào, lỗi gì, đã xử lý ra sao) để A sửa README. Máy C không đủ tài nguyên thì giảm còn 1 agent và 2 executor, ghi lại.
+
+### 10.2. Các việc khác
+
+1. Slide 15–20 phút, chia theo 3 phần trình bày (`README.md` mục 1); ảnh và số liệu lấy từ báo cáo. Sơ đồ kiến trúc có sẵn: `docs/figures/architecture.svg`.
+2. Dẫn cả nhóm tập demo 2–3 lần theo kịch bản demo của A; hỏi chéo theo danh sách câu hỏi trong 3 tài liệu.
+3. Đọc kỹ tài liệu này để trình bày mảng C. Khi tập demo: tự gõ lệnh và trình bày (2–3 truy vấn phân tích trên Trino, một truy vấn quét lớn kèm `EXPLAIN ANALYZE`; 2 dashboard; plan E6 trên History Server).
 
 ## 11. Đọc thêm
 

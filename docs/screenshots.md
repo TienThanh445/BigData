@@ -2,17 +2,15 @@
 
 Mỗi ảnh ghi: chạy ở đâu, lệnh hoặc thao tác, kết quả đúng trông thế nào, và điền vào mục nào của báo cáo. Mọi ảnh chụp **trên máy A** (cụm có đủ dữ liệu 21 ngày).
 
-Mỗi người tự chụp ảnh của mảng mình (phân công: `docs/team/README.md`):
+A chụp toàn bộ ảnh. Bảng dưới chỉ để biết ảnh nào thuộc mảng nào trong phân công của báo cáo (`docs/team/README.md`), giúp mỗi người biết ảnh minh hoạ cho phần mình trình bày:
 
-| Người | Ảnh | Mục báo cáo |
+| Mảng | Ảnh | Mục báo cáo |
 |---|---|---|
-| A | S01–S08, S14, S17–S21, S44–S54, S60–S62 | 2, 3.2, 4.4, 6.1, 8.4, 8.5, 8.7 |
-| B | S09–S13, S15, S16, S36–S38, S41–S43 | 4.1–4.3, 5, 8.1, 8.3 |
-| C | S22–S35, S39, S40, S55–S59, S63 | 6.2, 7, 8.2, 8.6 |
+| A – Hạ tầng, mở rộng, chịu lỗi | S01–S08, S14, S17–S21, S44–S54, S60–S62 | 2, 3.2, 4.4, 6.1, 8.4, 8.5, 8.7 |
+| B – Dữ liệu, lưu trữ, định dạng | S09–S13, S15, S16, S36–S38, S41–S43 | 4.1–4.3, 5, 8.1, 8.3 |
+| C – Phân tích, dashboard | S22–S35, S39, S40, S55–S59, S63 | 6.2, 7, 8.2, 8.6 |
 
-Chỉ một người dùng cụm tại một thời điểm. Gợi ý thứ tự: C và B chụp các ảnh cần Trino trước; A chụp các ảnh có chạy Spark (S20, S47, S61) sau cùng, vì lúc đó Trino phải tắt.
-
-Lưu ảnh vào `docs/screenshots/` với tên `Sxx-<mô-tả-ngắn>.png`, ví dụ `S01-nodes.png`. Nếu kết quả khác với cột "Kết quả đúng", **đừng chụp**: ghi lại lệnh và kết quả thật rồi báo người phụ trách mảng đó.
+Lưu ảnh vào `docs/screenshots/` với tên `Sxx-<mô-tả-ngắn>.png`, ví dụ `S01-nodes.png`. Nếu kết quả khác với cột "Kết quả đúng", **đừng chụp**: ghi lại lệnh và kết quả thật để kiểm tra lại.
 
 Ảnh không được lộ mật khẩu: không chụp màn hình lúc đang mở file `.env` hoặc lúc gõ mật khẩu.
 
@@ -437,4 +435,4 @@ S41, S42 đọc bảng `lake.exp.e3_*`; chụp trước khi các bảng này b�
 - Kiểm tra đủ S01–S63 trong `docs/screenshots/` (S04, phần thêm của S10 và ảnh `check_day` của S20 là tuỳ chọn).
 - Xoá file tạm: `rm -f experiments/results/e5_shot* experiments/results/e5_node_shot*`.
 - Bật lại Trino nếu đã tắt: `kubectl -n serving scale deploy/trino-coordinator --replicas=1`.
-- Báo người phụ trách mảng những ảnh có kết quả khác với cột "Kết quả đúng".
+- Ghi lại những ảnh có kết quả khác với cột "Kết quả đúng" để kiểm tra và sửa báo cáo nếu cần.

@@ -122,9 +122,9 @@ Chuẩn bị mỗi lần: `docs/screenshots.md` mục 1 (bật Docker Desktop, `
 
 Không chạy lại `run_e4.sh`, `run_e4b.sh`, `run_e5.sh` không có `OUT=...`, hay `run_trino_workers.sh`: các script này ghi đè hoặc ghi thêm vào CSV đang dùng trong báo cáo.
 
-## 6. Ảnh A chụp
+## 6. Ảnh minh hoạ của mảng A
 
-S01–S04 (mục 2.2), S05–S08 (3.2), S14 (4.4, chụp sau S20), S17–S21 (6.1), S44–S46 và S60 (8.4), S47–S54 và S61 (8.5), S62 (8.7). Lệnh, kết quả đúng và mục điền: `docs/screenshots.md`.
+A chụp toàn bộ 63 ảnh của báo cáo (`docs/screenshots.md`). Các ảnh thuộc mảng A: S01–S04 (mục 2.2), S05–S08 (3.2), S14 (4.4, chụp sau S20), S17–S21 (6.1), S44–S46 và S60 (8.4), S47–S54 và S61 (8.5), S62 (8.7).
 
 ## 7. Mục báo cáo A phụ trách
 
@@ -149,14 +149,15 @@ Cách rà: đọc từng câu trong Word, mỗi con số phải tìm thấy tron
 | Tắt cả node khác kill pod thế nào? | Pod vẫn `Running` trong API server vì kubelet chết, Spark chỉ biết qua heartbeat (120 s) → 401 s, gấp 4 lần; không có executor thay thế; một task cũ treo chiếm core. Cách giảm: hạ `spark.network.timeout`, external/remote shuffle service, cho Kubernetes xoá pod trên node chết nhanh hơn |
 | Nếu có cụm nhiều máy thật thì sao? | Mỗi node mang thêm CPU/RAM/băng thông riêng, speedup E4b và Trino 2 worker sẽ gần tuyến tính hơn; nhưng shuffle qua mạng thật tốn hơn. Cấu hình k3s nhiều máy nằm trong hướng mở rộng |
 
-## 9. Việc còn lại của A
+## 9. Việc thực tế của A
 
-1. Chụp ảnh phần mình (mục 6). Ảnh có chạy Spark (S20, S47, S61) gom vào một lượt; báo cho người khác trước khi tắt Trino.
-2. Giữ cụm ổn định trong các buổi chụp ảnh và demo (README mục "Sau khi khởi động lại máy" nếu Docker Desktop tắt).
-3. Đọc `docs/repro-notes.md` của B và sửa `README.md` chỗ nào B vấp.
-4. Rà mục báo cáo của mình (mục 7), làm 5–6 phút slide: sơ đồ kiến trúc, ingestion, E4/E4b, E5/E5b.
-5. Demo phần mình: cụm và các pod; tải lại (toàn `skipped`); chạy một job và xem pod trên nhiều node; kill executor giữa chừng và kết quả không đổi.
-6. Cuối cùng, sau khi cả nhóm chụp xong: dọn bảng `lake.exp.*` và Parquet của E1 trong MinIO (**hỏi cả nhóm trước**), xoá nhánh local `backup/before-cleanup`.
+1. Chụp toàn bộ ảnh S01–S63 theo `docs/screenshots.md`: làm các ảnh cần Trino trước, gom các ảnh có chạy Spark (S20, S47, S61) vào cuối.
+2. Soạn kịch bản demo theo từng phần của đề; chốt cách demo "nạp ngày mới" mà không làm đổi số liệu trong báo cáo (nạp vào namespace riêng, hoặc rollback snapshot Iceberg sau demo).
+3. Ghép ảnh vào báo cáo Word, cập nhật mục lục; rà mọi số liệu đều truy được về file nguồn; sửa theo ghi chú đọc soát của B.
+4. Đọc `docs/repro-notes.md` của C và sửa `README.md` chỗ nào C vấp.
+5. Giữ cụm ổn định trong các buổi tập demo (README mục "Sau khi khởi động lại máy" nếu Docker Desktop tắt).
+6. Khi tập demo: tự gõ lệnh và trình bày mảng A (cụm và các pod; tải lại toàn `skipped`; một job chạy trên nhiều node; kill executor giữa chừng mà kết quả không đổi).
+7. Sau khi chụp đủ ảnh: dọn bảng `lake.exp.*` và Parquet của E1 trong MinIO (**hỏi cả nhóm trước**), xoá nhánh local `backup/before-cleanup`.
 
 ## 10. Đọc thêm
 
