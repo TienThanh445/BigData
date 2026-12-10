@@ -17,6 +17,7 @@ a07_time_distribution            silver.events                  117726613 rows (
 a08_fast_growing_repos           gold.repo_daily_activity       20853404 rows (1.05GB)       physical 99.98MB
 a08_fast_growing_repos           gold.repo_growth_daily         65481 rows (5.94MB)          physical 2.00MB
 a08b_emerging_repos              gold.repo_growth_daily         65481 rows (2.80MB)          physical 2.00MB
+a08c_growth_by_signal            silver.events                  117726613 rows (9.05GB)      physical 771.25MB
 a09_community_metric             gold.community_metric          17730 rows (190.44kB)        physical 450.47kB
 a09_community_metric             gold.community_metric          17730 rows (328.94kB)        physical 450.47kB
 a09_community_metric             gold.community_metric          17730 rows (346.25kB)        physical 450.47kB

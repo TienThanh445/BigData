@@ -1,0 +1,11 @@
+              node_id               |        http_uri         | coordinator | state  
+------------------------------------+-------------------------+-------------+--------
+ trino-coordinator-6896fdf566-n7x9w | http://10.42.1.131:8080 | true        | active 
+ trino-worker-5647cddbb7-pwltm      | http://10.42.0.129:8080 | false       | active 
+ trino-worker-5647cddbb7-bgdvh      | http://10.42.2.84:8080  | false       | active 
+(3 rows)
+NAME                                 READY   STATUS    RESTARTS      AGE     IP            NODE              NOMINATED NODE   READINESS GATES
+superset-58b564cbdf-ckqkh            1/1     Running   2 (68m ago)   5d      10.42.0.124   k3d-gh-agent-0    <none>           <none>
+trino-coordinator-6896fdf566-n7x9w   1/1     Running   0             3m19s   10.42.1.131   k3d-gh-server-0   <none>           <none>
+trino-worker-5647cddbb7-bgdvh        1/1     Running   0             3m19s   10.42.2.84    k3d-gh-agent-2    <none>           <none>
+trino-worker-5647cddbb7-pwltm        1/1     Running   0             3m19s   10.42.0.129   k3d-gh-agent-0    <none>           <none>

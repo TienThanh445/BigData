@@ -1,0 +1,63 @@
+== run 1: node k3d-gh-agent-1 killed at 2026-12-09T18:51:43Z with 2 executors; Kubernetes marked it NotReady after 40.6s
+  141.3s failed_task stage=21 attempt=0 reason=ExecutorLostFailure on_executor=1 launched=-0.7s
+  141.3s executor_removed id=1 reason=Executor killed by driver.
+  141.3s executor_removed id=1 reason=Executor heartbeat timed out after 150719 ms
+  141.3s executor_removed id=4 reason=Executor killed by driver.
+  141.3s executor_removed id=4 reason=Executor heartbeat timed out after 144080 ms
+  141.3s failed_task stage=21 attempt=0 reason=ExecutorLostFailure on_executor=4 launched=-0.7s
+  240.5s never_ended_task stage=21 attempt=0 index=0 on_executor=3
+  240.5s failed_task stage=21 attempt=0 reason=FetchFailed on_executor=3 launched=1.5s cause=ExecutorDeadException
+  240.5s stage_end stage=21 attempt=0 started=-0.7s tasks=5 FAILED org.apache.spark.shuffle.FetchFailedException
+  381.1s failed_task stage=21 attempt=0 reason=FetchFailed on_executor=2 launched=142.2s cause=ExecutorDeadException
+  385.0s stage_end stage=20 attempt=1 started=240.7s tasks=15
+  388.2s stage_end stage=21 attempt=1 started=385.0s tasks=3
+  391.9s stage_end stage=24 attempt=0 started=388.3s tasks=2
+  397.3s stage_end stage=28 attempt=0 started=392.0s tasks=2
+  397.6s stage_end stage=29 attempt=0 started=397.5s tasks=1
+  397.6s stage_end stage=31 attempt=0 started=397.6s tasks=1
+  397.8s stage_end stage=32 attempt=0 started=397.7s tasks=1
+  397.9s stage_end stage=34 attempt=0 started=397.9s tasks=1
+  398.6s stage_end stage=35 attempt=0 started=398.1s tasks=2
+replacement executors registered after the kill: 0
+== run 2: node k3d-gh-agent-1 killed at 2026-12-09T18:59:14Z with 2 executors; Kubernetes marked it NotReady after 30.9s
+  145.9s failed_task stage=21 attempt=0 reason=ExecutorLostFailure on_executor=1 launched=-0.8s
+  145.9s executor_removed id=1 reason=Executor killed by driver.
+  145.9s executor_removed id=1 reason=Executor heartbeat timed out after 148142 ms
+  145.9s failed_task stage=21 attempt=0 reason=ExecutorLostFailure on_executor=4 launched=-0.8s
+  145.9s executor_removed id=4 reason=Executor killed by driver.
+  145.9s executor_removed id=4 reason=Executor heartbeat timed out after 153081 ms
+  146.6s never_ended_task stage=21 attempt=0 index=3 on_executor=3
+  240.2s failed_task stage=21 attempt=0 reason=FetchFailed on_executor=2 launched=1.3s cause=ExecutorDeadException
+  240.2s stage_end stage=21 attempt=0 started=-0.8s tasks=5 FAILED org.apache.spark.shuffle.FetchFailedException
+  359.6s failed_task stage=21 attempt=0 reason=FetchFailed on_executor=2 launched=240.2s cause=ExecutorDeadException
+  363.6s stage_end stage=20 attempt=1 started=240.4s tasks=15
+  366.9s stage_end stage=21 attempt=1 started=363.6s tasks=3
+  370.3s stage_end stage=24 attempt=0 started=366.9s tasks=2
+  376.6s stage_end stage=28 attempt=0 started=370.4s tasks=2
+  376.9s stage_end stage=29 attempt=0 started=376.8s tasks=1
+  377.0s stage_end stage=31 attempt=0 started=376.9s tasks=1
+  377.2s stage_end stage=32 attempt=0 started=377.0s tasks=1
+  377.3s stage_end stage=34 attempt=0 started=377.2s tasks=1
+  377.9s stage_end stage=35 attempt=0 started=377.4s tasks=2
+replacement executors registered after the kill: 0
+== run 3: node k3d-gh-agent-1 killed at 2026-12-09T19:06:23Z with 2 executors; Kubernetes marked it NotReady after 40.1s
+  144.4s failed_task stage=21 attempt=0 reason=ExecutorLostFailure on_executor=1 launched=-1.1s
+  144.4s executor_removed id=1 reason=Executor killed by driver.
+  144.4s executor_removed id=1 reason=Executor heartbeat timed out after 152223 ms
+  144.4s failed_task stage=21 attempt=0 reason=ExecutorLostFailure on_executor=4 launched=-1.1s
+  144.4s executor_removed id=4 reason=Executor killed by driver.
+  144.4s executor_removed id=4 reason=Executor heartbeat timed out after 152965 ms
+  239.8s never_ended_task stage=21 attempt=0 index=2 on_executor=3
+  239.8s failed_task stage=21 attempt=0 reason=FetchFailed on_executor=3 launched=0.9s cause=ExecutorDeadException
+  239.8s stage_end stage=21 attempt=0 started=-1.1s tasks=5 FAILED org.apache.spark.shuffle.FetchFailedException
+  383.9s failed_task stage=21 attempt=0 reason=FetchFailed on_executor=2 launched=145.1s cause=ExecutorDeadException
+  387.9s stage_end stage=20 attempt=1 started=240.0s tasks=15
+  391.1s stage_end stage=21 attempt=1 started=387.9s tasks=3
+  394.7s stage_end stage=24 attempt=0 started=391.1s tasks=2
+  400.8s stage_end stage=28 attempt=0 started=394.8s tasks=2
+  401.1s stage_end stage=29 attempt=0 started=401.0s tasks=1
+  401.2s stage_end stage=31 attempt=0 started=401.1s tasks=1
+  401.3s stage_end stage=32 attempt=0 started=401.2s tasks=1
+  401.3s stage_end stage=34 attempt=0 started=401.3s tasks=1
+  402.0s stage_end stage=35 attempt=0 started=401.5s tasks=2
+replacement executors registered after the kill: 0

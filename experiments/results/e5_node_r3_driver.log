@@ -1,0 +1,9 @@
+sparkapplication.sparkoperator.k8s.io/e5-node-r3 created
+STATE=COMPLETED wall_s=451
+EQSNAP when=before table=lake.exp.scale_out snapshots=39 last_operation=append last_added=30441
+EQ start run=1
+EQ run=1 variant=base rows_in=39099563 seconds=18.61 rows_out=30441 checksum=-124742530850
+EQ start run=2
+EQ run=2 variant=base rows_in=39099563 seconds=405.48 rows_out=30441 checksum=-124742530850
+EQSNAP when=after table=lake.exp.scale_out snapshots=41 last_operation=append last_added=30441
+RESULT job=exp.scale_query.base status=ok duration_s=429.5 rows_in=39099563 rows_out=30441 1=18.6s 2=405.5s

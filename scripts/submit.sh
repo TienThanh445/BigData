@@ -39,5 +39,5 @@ while :; do
   sleep 5
 done
 echo "STATE=$s wall_s=$(( $(date +%s) - t0 ))"
-kubectl -n processing logs "$name-driver" 2>/dev/null | grep -E "^(RESULT|BRONZE|SILVER|TYPED|GOLD|E[0-9]|EQ)|Traceback|Error:" || true
+kubectl -n processing logs "$name-driver" 2>/dev/null | grep -E "^(RESULT|BRONZE|SILVER|TYPED|GOLD|E[0-9]|EQ|EB)|Traceback|Error:" || true
 [ "$s" = COMPLETED ]

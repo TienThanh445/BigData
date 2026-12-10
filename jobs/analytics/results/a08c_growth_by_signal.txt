@@ -1,0 +1,33 @@
+    signal    | rk |                             repo_name                              |  peak_day  | value | base_mean |   z   | other_value 
+--------------+----+--------------------------------------------------------------------+------------+-------+-----------+-------+-------------
+ contributors |  1 | session-foundation/session-desktop                                 | 2025-03-20 |   354 |       1.9 | 140.1 |           1 
+ contributors |  2 | Flowseal/zapret-discord-youtube                                    | 2025-03-20 |   337 |      12.0 |  81.6 |          77 
+ contributors |  3 | woowacourse/java-janggi                                            | 2025-03-20 |    87 |       0.1 |  66.8 |           0 
+ contributors |  4 | csuet/AdvProg_AY2425                                               | 2025-03-12 |    69 |       0.3 |  47.1 |           0 
+ contributors |  5 | kaibin-zhang/MobileAppDevelopment                                  | 2025-03-13 |    58 |       0.4 |  33.2 |           6 
+ contributors |  6 | CCTC-CCS-PROG-I-2024-2025/BSIT-I-A                                 | 2025-03-17 |    43 |       0.1 |  33.0 |           0 
+ contributors |  7 | ByteXync/Commit-And-Conquer                                        | 2025-03-10 |    65 |       0.4 |  31.2 |           1 
+ contributors |  8 | Data-structures-and-algorithms-2025/DSA_courses_for_teamwork       | 2025-03-10 |    54 |       0.6 |  30.8 |           0 
+ contributors |  9 | StarShopCr/StarShop-Frontend                                       | 2025-03-20 |    44 |       0.3 |  30.0 |           1 
+ contributors | 10 | info-design-lab/DE705-Interactive-Data-Visualization               | 2025-03-23 |    45 |       0.6 |  29.8 |           0 
+ contributors | 11 | woowacourse/javascript-movie-review                                | 2025-03-20 |    41 |       0.3 |  27.9 |           0 
+ contributors | 12 | ValveSoftware/csgo-osx-linux                                       | 2025-03-12 |    53 |       2.3 |  27.5 |           2 
+ contributors | 13 | IngFranciscoMena/Desarrollo-De-Software-Empresarial-2025-Parcial-1 | 2025-03-11 |    33 |       0.1 |  25.3 |           0 
+ contributors | 14 | nowshadcv/OOP-LAB-2024-2026-Batch                                  | 2025-03-21 |    36 |       0.3 |  24.5 |           0 
+ contributors | 15 | home-assistant/operating-system                                    | 2025-03-17 |    51 |       2.9 |  24.1 |          19 
+ stargazers   |  1 | suitenumerique/docs                                                | 2025-03-16 |  2172 |       1.3 | 911.3 |           6 
+ stargazers   |  2 | kern/filepizza                                                     | 2025-03-12 |   552 |       1.1 | 291.7 |           6 
+ stargazers   |  3 | Devolutions/IronRDP                                                | 2025-03-21 |   326 |       0.9 | 183.9 |           5 
+ stargazers   |  4 | hpcaitech/Open-Sora                                                | 2025-03-13 |   437 |       8.4 | 161.4 |           8 
+ stargazers   |  5 | SkyworkAI/Skywork-R1V                                              | 2025-03-18 |   261 |       0.3 | 152.1 |           7 
+ stargazers   |  6 | ocrmypdf/OCRmyPDF                                                  | 2025-03-21 |  1050 |      14.9 | 150.4 |           1 
+ stargazers   |  7 | fastplotlib/fastplotlib                                            | 2025-03-11 |   223 |       0.4 | 149.4 |           3 
+ stargazers   |  8 | hotheadhacker/awesome-selfhost-docker                              | 2025-03-18 |   222 |       0.6 | 148.6 |           2 
+ stargazers   |  9 | varnish/tinykvm                                                    | 2025-03-14 |   242 |       0.4 | 139.3 |           1 
+ stargazers   | 10 | sharkdp/fd                                                         | 2025-03-19 |   342 |      16.0 | 135.0 |           2 
+ stargazers   | 11 | vueform/builder                                                    | 2025-03-12 |   193 |       0.3 | 132.1 |           0 
+ stargazers   | 12 | DiceDB/dice                                                        | 2025-03-16 |   308 |       2.6 | 124.0 |          11 
+ stargazers   | 13 | ZachGoldberg/Startup-CTO-Handbook                                  | 2025-03-12 |  1190 |       4.3 | 119.8 |           3 
+ stargazers   | 14 | gaogaotiantian/coredumpy                                           | 2025-03-15 |   215 |       0.7 | 112.8 |           2 
+ stargazers   | 15 | xiaoiver/infinite-canvas-tutorial                                  | 2025-03-18 |   172 |       0.9 | 111.2 |           1 
+(30 rows)

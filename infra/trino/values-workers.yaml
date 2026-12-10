@@ -1,0 +1,39 @@
+# Experiment only (experiments/run_trino_workers.sh): Trino with 1 coordinator + 2 workers, overlaid on values.yaml.
+#   helm upgrade trino trino/trino --version 1.40.0 -n serving -f infra/trino/values.yaml -f infra/trino/values-workers.yaml
+# Back to the normal single pod:
+#   helm upgrade trino trino/trino --version 1.40.0 -n serving -f infra/trino/values.yaml
+# Same total query memory as the single pod (8GB = 2 workers x 4GB); the coordinator only plans and schedules.
+# Workers prefer different k3d nodes (pod anti-affinity), so a query really runs on several nodes.
+server:
+  workers: 2
+  config:
+    query:
+      maxMemory: "8GB"
+coordinator:
+  jvm:
+    maxHeapSize: "2G"
+  config:
+    nodeScheduler:
+      includeCoordinator: false
+    query:
+      maxMemoryPerNode: "1GB"
+  resources:
+    requests: {cpu: "500m", memory: 2Gi}
+    limits: {memory: 3Gi}
+worker:
+  jvm:
+    maxHeapSize: "6G"
+  config:
+    query:
+      maxMemoryPerNode: "4GB"
+  resources:
+    requests: {cpu: "1", memory: 3Gi}
+    limits: {memory: 7Gi}
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            topologyKey: kubernetes.io/hostname
+            labelSelector:
+              matchLabels: {app.kubernetes.io/name: trino, app.kubernetes.io/component: worker}

@@ -23,3 +23,9 @@ e6-base               spark-d103cd28e96f4d09b3795cfa1e55a722   COMPLETED   2026-
 e6-prefilter          spark-7fb9d170e8fd427ebea965fc55ef7bc4   COMPLETED   2026-12-04T17:54:55Z
 e5-fastdetect-fault   spark-acabdba12dbd497984bfab920c4fdac7   COMPLETED   2026-12-04T17:57:38Z
 e5-tuned-fault        spark-ee813a33ce3e46c9a3aa9b09e8fa7468   COMPLETED   2026-12-04T18:03:25Z
+e4b-exec1             spark-7e6bcf0ba0944ef999c5458d87ec8b06   COMPLETED   2026-12-09T18:17:31Z
+e4b-exec2             spark-29dbf469f9b9403c988c83c6d7683cb7   COMPLETED   2026-12-09T18:34:33Z
+e4b-exec4             spark-ad14f5d48c2b4299a6a87f6dd60afcb7   COMPLETED   2026-12-09T18:44:39Z
+e5-node-r1            spark-6422c7381fb0420981d5cf7e085633c0   COMPLETED   2026-12-09T18:50:57Z
+e5-node-r2            spark-ce590266a87d4fd89ec05c19793a9141   COMPLETED   2026-12-09T18:58:35Z
+e5-node-r3            spark-3c9b67261a6349738c73e97eead87553   COMPLETED   2026-12-09T19:05:42Z

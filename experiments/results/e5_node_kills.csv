@@ -1,0 +1,4 @@
+run,node,executors_on_node,killed_at_utc,node_notready_after_s,replacement_running_after_s,app_state
+1,k3d-gh-agent-1,2,2026-12-09T18:51:43Z,40.6,none,COMPLETED
+2,k3d-gh-agent-1,2,2026-12-09T18:59:14Z,30.9,none,COMPLETED
+3,k3d-gh-agent-1,2,2026-12-09T19:06:23Z,40.1,none,COMPLETED

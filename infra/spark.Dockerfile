@@ -4,7 +4,7 @@
 #   docker push localhost:5000/gh-spark:0.7
 # Pods pull it as gh-registry:5000/gh-spark:0.7.
 # Tag history (checked 02/12/2026 by diffing /opt/jobs): 0.2 ran the backfill (bronze/silver/common identical to 0.6);
-# 0.3 built gold (only community_metric differed, rebuilt with 0.4 = repo code); 0.5 built the E3 tables; 0.6 ran E1/E3; 0.7 = current jobs/ (0.6 + experiments/scale_query.py for E2/E4-E6).
+# 0.3 built gold (only community_metric differed, rebuilt with 0.4 = repo code); 0.5 built the E3 tables; 0.6 ran E1/E3; 0.7 = 0.6 + experiments/scale_query.py for E2/E4-E6; 0.8 = 0.7 + experiments/bronze_scale.py for E4b (current jobs/).
 FROM apache/spark:3.5.3-scala2.12-java17-python3-ubuntu
 USER root
 ARG M=https://repo1.maven.org/maven2

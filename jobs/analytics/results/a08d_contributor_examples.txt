@@ -1,0 +1,18 @@
+            repo_name            | event_date |          event_type           | events | actors 
+---------------------------------+------------+-------------------------------+--------+--------
+ Flowseal/zapret-discord-youtube | 2025-03-20 | IssueCommentEvent             |    930 |    319 
+ Flowseal/zapret-discord-youtube | 2025-03-20 | WatchEvent                    |     78 |     77 
+ Flowseal/zapret-discord-youtube | 2025-03-20 | IssuesEvent                   |     57 |     51 
+ Flowseal/zapret-discord-youtube | 2025-03-20 | ForkEvent                     |     10 |     10 
+ ValveSoftware/csgo-osx-linux    | 2025-03-12 | IssueCommentEvent             |     68 |     53 
+ csuet/AdvProg_AY2425            | 2025-03-12 | PullRequestEvent              |     95 |     69 
+ csuet/AdvProg_AY2425            | 2025-03-12 | ForkEvent                     |     73 |     70 
+ home-assistant/operating-system | 2025-03-17 | IssueCommentEvent             |     58 |     47 
+ home-assistant/operating-system | 2025-03-17 | WatchEvent                    |     19 |     19 
+ home-assistant/operating-system | 2025-03-17 | IssuesEvent                   |      7 |      6 
+ home-assistant/operating-system | 2025-03-17 | PushEvent                     |      5 |      2 
+ woowacourse/java-janggi         | 2025-03-20 | PullRequestReviewCommentEvent |    269 |     28 
+ woowacourse/java-janggi         | 2025-03-20 | PullRequestReviewEvent        |     98 |     28 
+ woowacourse/java-janggi         | 2025-03-20 | PullRequestEvent              |     75 |     71 
+ woowacourse/java-janggi         | 2025-03-20 | ForkEvent                     |     13 |     12 
+(15 rows)

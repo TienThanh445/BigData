@@ -4,7 +4,8 @@
 
 Every chart shows the median of the 3 runs (bar or line) and each run as a small dot, so the spread
 (and the slow first run) stays visible. SVG inserts directly into Word (Insert > Pictures) and stays sharp.
-Charts: e1_sizes, e1_query_times, e3_bytes_read, e2_data_scale, e4_speedup, e5_recovery, e6_variants.
+Charts: e1_sizes, e1_query_times, e3_bytes_read, e2_data_scale, e4_speedup, e4b_speedup, e5_recovery, e5b_node,
+e6_variants.
 """
 import csv
 import math
@@ -211,6 +212,14 @@ def main():
                ex, [med[1] / med[n] for n in ex], [[] for _ in ex],
                "số executor (mỗi executor 1 core)", lambda x: str(x), "×", ideal=(ex, ex, "lý tưởng y = n"))
 
+    # E4b speedup on the bronze job of one day
+    g4b = by(rows("e4b.csv"), "executors")
+    medb = {n: statistics.median(g4b[(str(n),)]) for n in ex}
+    line_chart("e4b_speedup", "E4b — Speedup trên job nặng: bronze 1 ngày (2,73 GiB gz, 6,0M event)",
+               "speedup = thời gian 1 executor / thời gian n executor (trung vị 3 lần); nguồn: e4b.csv",
+               ex, [medb[1] / medb[n] for n in ex], [[] for _ in ex],
+               "số executor (mỗi executor 1 core)", lambda x: str(x), "×", ideal=(ex, ex, "lý tưởng y = n"))
+
     # E5 recovery: three configurations vs the E4 baseline
     base = med[4]
     labels, meds, runs = [], [], []
@@ -221,6 +230,16 @@ def main():
     single_bars("e5_recovery", "E5 — Thời gian truy vấn khi kill 1 executor mỗi lần chạy",
                 "giây, trung vị 3 lần (cột) và từng lần (chấm); nguồn: e5.csv, e5_fastdetect.csv, e5_tuned.csv",
                 labels, meds, runs, "s", baseline=(base, f"không lỗi (E4, 4 executor): {fmt(base)}s"), width=620)
+
+    # E5b: whole node killed, vs. one executor pod killed (E5) and no fault (run 1 of the same applications)
+    en = rows("e5_node.csv")
+    ok = [float(r["seconds"]) for r in en if r["run"] == "1"]
+    node = [float(r["seconds"]) for r in en if r["run"] == "2"]
+    pod = [float(r["seconds"]) for r in rows("e5.csv")]
+    single_bars("e5b_node", "E5b — Tắt hẳn 1 node so với kill 1 pod executor",
+                "giây, trung vị 3 lần (cột) và từng lần (chấm); nguồn: e5_node.csv, e5.csv",
+                ["không lỗi|(lần 1, E5b)", "kill 1 pod|(E5 mặc định)", "tắt cả node|(E5b, 2/4 executor)"],
+                [statistics.median(v) for v in (ok, pod, node)], [ok, pod, node], "s", width=620)
 
     # E6 variants
     g6 = by(rows("e6.csv"), "variant")

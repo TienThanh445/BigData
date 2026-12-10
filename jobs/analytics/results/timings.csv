@@ -36,3 +36,6 @@ run_at,query,seconds,status
 2026-12-02T00:48:46+07:00,a08b_emerging_repos,1.1,ok
 2026-12-02T00:48:49+07:00,a09_community_metric,1.4,ok
 2026-12-02T00:48:52+07:00,a09b_community_examples,1.1,ok
+2026-12-10T02:26:22+07:00,a08c_growth_by_signal,58.4,ok
+2026-12-10T02:28:00+07:00,a08c_growth_by_signal,18.0,ok
+2026-12-10T02:29:16+07:00,a08d_contributor_examples,2.1,ok

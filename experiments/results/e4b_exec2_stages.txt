@@ -1,0 +1,12 @@
+stage=0    attempt=0 exec=4 start=    7.5s dur= 201.69s tasks=24   ok=24   failed=- task_med= 16.28s task_max= 28.87s input=  2790.9MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill= 503.7MB name=createOrReplace
+stage=1    attempt=0 exec=5 start=  210.0s dur=   0.85s tasks=24   ok=24   failed=- task_med=  0.03s task_max=  0.28s input=     8.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=3    attempt=0 exec=5 start=  210.9s dur=   0.16s tasks=1    ok=1    failed=- task_med=  0.08s task_max=  0.08s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=4    attempt=0 exec=7 start=  211.4s dur= 191.44s tasks=24   ok=24   failed=- task_med= 16.44s task_max= 22.23s input=  2790.9MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill= 503.7MB name=createOrReplace
+stage=5    attempt=0 exec=8 start=  403.1s dur=   0.45s tasks=24   ok=24   failed=- task_med=  0.03s task_max=  0.05s input=     8.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=7    attempt=0 exec=8 start=  403.5s dur=   0.14s tasks=1    ok=1    failed=- task_med=  0.06s task_max=  0.06s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=8    attempt=0 exec=10 start=  403.9s dur= 189.33s tasks=24   ok=24   failed=- task_med= 16.22s task_max= 21.65s input=  2790.9MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill= 503.7MB name=createOrReplace
+stage=9    attempt=0 exec=11 start=  593.4s dur=   0.45s tasks=24   ok=24   failed=- task_med=  0.02s task_max=  0.08s input=     8.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=11   attempt=0 exec=11 start=  593.9s dur=   0.04s tasks=1    ok=1    failed=- task_med=  0.01s task_max=  0.01s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=first
+stage=12   attempt=0 exec=12 start=  594.1s dur=   0.49s tasks=2    ok=2    failed=- task_med=  0.41s task_max=  0.42s input=     0.0MB shuffle_r=     0.0MB shuffle_w=     0.0MB spill=   0.0MB name=append
+executor_added   id=2 at=4.1s
+executor_added   id=1 at=4.1s

@@ -288,11 +288,11 @@ Stretch goal (không bắt buộc): đã có so sánh `count(DISTINCT)` chính x
 | Việc | Ghi chú |
 |---|---|
 | Kiểm chứng kết quả phân tích với trang GitHub | Lấy 5–10 repo từ A4, A8, A8b, A9b, mở trang GitHub xem có khớp không (repo có thật, sao tăng hợp lý, có thông báo ra mắt, issue spam); hướng dẫn ở cuối `docs/analytics.md`; ghi kết quả vào `docs/data/analytics-check.md` |
-| Danh sách ảnh cần chụp | Mỗi ảnh: lệnh gì, chạy ở đâu, kết quả đúng trông thế nào, điền vào mục nào của báo cáo. Ảnh chụp trên máy A, lưu `docs/screenshots/` |
+| Chụp ảnh cho báo cáo | Theo `docs/screenshots.md` (63 ảnh, mỗi ảnh có lệnh, kết quả đúng và mục báo cáo). Ảnh chụp trên máy A, lưu `docs/screenshots/` |
 | Dựng lại hệ thống theo README trên một máy khác | Đây là bằng chứng "tái lập được"; mọi chỗ vấp ghi vào `docs/repro-notes.md` để sửa README |
 | Kịch bản demo | Đi theo từng phần của đề; còn phải chốt cách demo "nạp thêm một ngày mới" mà không làm thay đổi số liệu trong báo cáo (rollback snapshot Iceberg sau demo, hoặc nạp vào bảng riêng) |
 | Sơ đồ kiến trúc dạng hình | Cho báo cáo và slide, dựa trên `docs/architecture.md` mục 0 |
 | Báo cáo kỹ thuật (Word) | Có mục riêng cho các khác biệt ở mục 5 |
 | Slide 15–20 phút | |
 
-Phân công chi tiết theo người được gửi riêng trong nhóm.
+Phân công chi tiết theo người: `docs/team/README.md` (bảng phân công) và tài liệu riêng của từng thành viên trong `docs/team/`.

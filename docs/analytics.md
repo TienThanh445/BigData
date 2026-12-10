@@ -25,9 +25,10 @@ Thời gian từng truy vấn nằm ở `jobs/analytics/results/timings.csv`. Fi
 | A6 | `a06_issue_pr_relation.sql` | issues / PR / issue_comment + gold | không (đọc 3 bảng typed) | 3,7 s |
 | A7 | `a07_time_distribution.sql` | silver.events | có (1,97 GB / 534 MB) | 5,7 s |
 | A8 | `a08_fast_growing_repos.sql`, `a08b_…` | gold.repo_growth_daily | không | 1,7 s / 1,1 s |
+| A8c | `a08c_growth_by_signal.sql` (thêm 10/12/2026) | silver.events | có (9,05 GB / 771 MB) | 18 s |
 | A9 | `a09_community_metric.sql`, `a09b_…` | gold.community_metric | không | 1,4 s / 1,1 s |
 
-Có 6 truy vấn quét toàn bộ dữ liệu: A1, A2, A3, A5, A5b và A7. Đề yêu cầu ít nhất 5.
+Có 7 truy vấn quét toàn bộ dữ liệu: A1, A2, A3, A5, A5b, A7 và A8c. Đề yêu cầu ít nhất 5.
 
 Thời gian trên là lúc dữ liệu đã nằm sẵn trong page cache của MinIO. A1 và A2 chậm nhất vì phải tính `count(DISTINCT)` chính xác trên vài triệu repo và actor.
 
@@ -133,6 +134,22 @@ Kết quả chính:
 - session-foundation/session-desktop ngày 20/03 có 983 issue mở trong 1 ngày. Đây là đợt tràn issue, không phải tăng sao; A9 cũng bắt gặp repo này.
 - A8b (repo mới nổi): microsoft/typescript-go và openai/openai-agents-python cùng nổi ngày 11/03. Đúng hôm đó hai dự án được công bố, nên đây là một cách kiểm chứng bên ngoài.
 - Hạn chế: 7 ngày đầu (03–09/03) chỉ dùng làm baseline. Vì vậy OpenManus, với đỉnh 07/03, không xuất hiện trong A8.
+
+### A8c. Tách theo loại hoạt động: người đóng góp và người gắn sao (thêm 10/12/2026)
+
+Vì A8 đếm mọi loại event, đỉnh z của A8 phần lớn là đợt tăng sao. A8c tính cùng công thức z, nhưng tách riêng 2 tín hiệu:
+- **Người đóng góp:** actor (không tính bot) có push, mở, review hoặc bình luận PR, mở hoặc bình luận issue.
+- **Người gắn sao:** actor (không tính bot) có `WatchEvent`.
+
+Baseline vẫn là 7 ngày trước, chỉ xét ngày có giá trị ≥ 10, và repo phải có hoạt động cùng loại trong 7 ngày trước (như A8; repo mới nổi thuộc A8b). A8c quét thẳng `silver.events` một lần (117,7M dòng, 771 MB đọc từ MinIO, 18 s), không dùng bảng gold. Kết quả: `results/a08c_growth_by_signal.txt`, top 15 mỗi tín hiệu. Thành phần loại event của một số repo ở dưới: `a08d_contributor_examples.sql` (kết quả `results/a08d_contributor_examples.txt`).
+
+Kết quả chính:
+- **Theo người gắn sao:** 14/15 repo đã có trong top 25 của A8 (suitenumerique/docs z = 911, kern/filepizza, Devolutions/IronRDP, ocrmypdf/OCRmyPDF…). A8 thực chất đang xếp hạng các đợt tăng sao.
+- **Theo người đóng góp:** chỉ 1/15 repo có trong top 25 của A8 (session-foundation/session-desktop, z = 140 với 354 người, gần như toàn là mở issue). Danh sách này gồm 2 nhóm:
+  - **Repo môn học, bài tập lớp:** csuet/AdvProg_AY2425, woowacourse/java-janggi, nowshadcv/OOP-LAB-2024-2026-Batch, CCTC-CCS-PROG-I-2024-2025/BSIT-I-A… Nhiều sinh viên cùng nộp bài bằng PR trong một ngày, ví dụ csuet/AdvProg_AY2425 ngày 12/03 có 69 người mở PR, woowacourse/java-janggi ngày 20/03 có 71 người.
+  - **Đợt người dùng vào bình luận issue:** Flowseal/zapret-discord-youtube ngày 20/03 có 319 người bình luận issue (930 bình luận), ValveSoftware/csgo-osx-linux và home-assistant/operating-system cũng vậy. Thường là khi một bản cập nhật gây lỗi cho nhiều người dùng.
+- **Hai tín hiệu gần như tách biệt.** Repo tăng sao mạnh hầu như không có thêm người đóng góp trong cùng ngày (cột `other_value` chỉ 0–11). Repo tăng người đóng góp phần lớn có 0–6 người gắn sao; ngoại lệ là Flowseal (77) và home-assistant/operating-system (19).
+- **Hệ quả cho câu hỏi "repo có hoạt động thay đổi nhanh":** phải nói rõ thay đổi về mặt nào. Tăng sao phản ánh sự chú ý từ bên ngoài. Tăng người đóng góp phản ánh hoạt động phát triển, nhưng bị nhiễu bởi repo môn học. Một xếp hạng chung như A8 chỉ thấy được loại thứ nhất.
 
 ## A9. Metric cộng đồng: tỷ lệ issue được phản hồi trong 72 giờ (IRR72)
 

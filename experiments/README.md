@@ -5,7 +5,7 @@
 | Thành phần | Giá trị |
 |---|---|
 | Cụm | k3d 1 server + 3 agent trên WSL2 (12 CPU, ~19,5 GB RAM), máy A |
-| Spark | 3.5.3, Iceberg 1.6.1, image `gh-spark:0.6` (E1, E3), `gh-spark:0.7` (E2, E4–E6: thêm `jobs/experiments/scale_query.py`, các job khác giữ nguyên) |
+| Spark | 3.5.3, Iceberg 1.6.1, image `gh-spark:0.6` (E1, E3), `gh-spark:0.7` (E2, E4–E6: thêm `jobs/experiments/scale_query.py`, các job khác giữ nguyên), `gh-spark:0.8` (E4b: thêm `jobs/experiments/bronze_scale.py`) |
 | Executor | 4 × (1 core, heap 2 GB + overhead 1 GB); driver 1 core, 1,5 GB (biến `EXEC_MEM`, `DRIVER_MEM`, `EXTRA_CONF="spark.executor.memoryOverhead: 1g"` của `scripts/submit.sh`). Riêng E4 đổi số executor. Pipeline dữ liệu dùng heap 3 GB + overhead mặc định 384 MB. Với overhead mặc định, executor 2 GB bị OOM-kill khi ghi Parquet (bộ đệm nén nằm ngoài heap) (02/12/2026) |
 | Batch đọc Parquet | 1.024 dòng cho cả reader Parquet của Spark (`spark.sql.parquet.columnarReaderBatchSize`) và reader Iceberg (read option `batch-size`), đặt trong `jobs/experiments/e1_formats.py`. Mặc định 4.096 và 5.000: batch của Iceberg nằm ngoài heap, và 5.000 dòng `payload` dài làm executor bị OOM-kill (02/12/2026) |
 | Trino | 476, 1 pod; scale về 0 khi đo Spark |
@@ -20,7 +20,10 @@ Trong lúc đo, máy để rảnh: không chạy job khác, không mở Superset
 | E3 Partitioning | `EXEC_MEM=2g DRIVER_MEM=1500m EXTRA_CONF="spark.executor.memoryOverhead: 1g" TAG=0.6 bash scripts/submit.sh e3-layouts 4 jobs/experiments/e3_layouts.py` (2 phút), sau đó scale Trino lên 1 và chạy `bash experiments/run_e3.sh` (2 phút) | `results/e3.csv`, `e3_files.txt`, `e3_scan.csv`, `e3_explain/`, `e3_layouts.log` |
 | E2 Quy mô dữ liệu | `bash experiments/run_e2.sh` (khoảng 4 phút) | `results/e2.csv`, `e2_<cỡ>_driver.log`, `e2_<cỡ>_execs.txt`, `e2_<cỡ>_stages.txt` |
 | E4 Scale-out 1→2→4 executor | `bash experiments/run_e4.sh` (khoảng 4 phút) | `results/e4.csv`, `e4_exec<N>_*` |
+| E4b Scale-out trên job nặng (bronze 1 ngày) | `bash experiments/run_e4b.sh` (khoảng 40 phút) | `results/e4b.csv`, `e4b_exec<N>_*` |
 | E5 Kill executor | `bash experiments/run_e5.sh` (khoảng 5 phút). Chạy sau E4 vì lấy E4 4 executor làm mốc. Script kill một executor sau `KILL_AFTER` giây, mặc định bằng nửa trung vị E4. Hai biến thể dùng biến `OUT` và `E5_CONF`, lệnh ở `docs/experiments.md` mục E5. Dòng thời gian kill và lỗi: `python3 experiments/e5_timeline.py /tmp/<app>.evlog.json experiments/results/<OUT>_kills.csv` | `results/e5*.csv`, `e5*_kills.csv`, `e5*_timeline.txt`, `e5*_driver.log`, `e5*_execs.txt`, `e5*_stages.txt` (`e5`, `e5_fastdetect`, `e5_tuned`) |
+| E5b Tắt hẳn một node | `bash experiments/run_e5_node.sh` (khoảng 25 phút). Tắt node `k3d-gh-agent-1` bằng `docker kill`, driver ghim ở `k3d-gh-agent-0`, sau mỗi lần bật lại node | `results/e5_node.csv`, `e5_node_kills.csv`, `e5_node_timeline.txt`, `e5_node_r<r>_*` |
+| Trino 1 pod vs 1 coordinator + 2 worker | `bash experiments/run_trino_workers.sh single`, rồi `... workers`, cuối cùng `... restore` (khoảng 15 phút) | `results/trino_workers.csv`, `trino_<config>_pods.txt`, `trino_<config>_a02.explain.txt` |
 | E6 Execution plan | `bash experiments/run_e6.sh` (khoảng 2,5 phút) | `results/e6.csv`, `e6_<variant>_plan.txt`, `e6_<variant>_final_plan.txt`, `e6_<variant>_stages.txt` |
 
 E2, E4, E5 và E6 cùng dùng một truy vấn: z-score tăng trưởng repo (`jobs/experiments/scale_query.py`), có 2 lần shuffle (gom theo ngày + repo, rồi window theo repo). Mỗi cấu hình là một Spark application chạy truy vấn 3 lần. Mỗi lần ghi kết quả bằng `CREATE OR REPLACE TABLE lake.exp.scale_out` và in checksum của kết quả, nhờ đó so được kết quả giữa các cấu hình. Các file `*_stages.txt` sinh bằng `python3 experiments/eventlog_summary.py <event-log> --stages`, mỗi dòng là một stage: số task, thời gian task trung vị và lớn nhất (để thấy skew), lượng shuffle, spill, task lỗi; cuối file có các lần executor được thêm hoặc bị gỡ.

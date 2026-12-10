@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='620' height='340' viewBox='0 0 620 340'>
+<rect width='620' height='340' fill='#ffffff'/>
+<text x='20.0' y='28.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='16' fill='#191919' text-anchor='start' font-weight='600'>E5b — Tắt hẳn 1 node so với kill 1 pod executor</text>
+<text x='20.0' y='48.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>giây, trung vị 3 lần (cột) và từng lần (chấm); nguồn: e5_node.csv, e5.csv</text>
+<line x1='70' x2='590' y1='280.0' y2='280.0' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='284.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>0,00s</text>
+<line x1='70' x2='590' y1='217.3' y2='217.3' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='221.3' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>200s</text>
+<line x1='70' x2='590' y1='154.7' y2='154.7' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='158.7' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>400s</text>
+<line x1='70' x2='590' y1='92.0' y2='92.0' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='96.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>600s</text>
+<path d='M121.7,280.0 V278.2 Q121.7,274.2 125.7,274.2 H187.7 Q191.7,274.2 191.7,278.2 V280.0 Z' fill='#257de0'/>
+<text x='156.7' y='268.2' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>18,6s</text>
+<circle cx='200.7' cy='273.5' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='200.7' cy='274.3' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='200.7' cy='274.2' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='156.7' y='298.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>không lỗi</text>
+<text x='156.7' y='312.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>(lần 1, E5b)</text>
+<path d='M295.0,280.0 V254.9 Q295.0,250.9 299.0,250.9 H361.0 Q365.0,250.9 365.0,254.9 V280.0 Z' fill='#257de0'/>
+<text x='330.0' y='244.9' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>93,0s</text>
+<circle cx='374.0' cy='258.8' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='374.0' cy='249.9' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='374.0' cy='250.9' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='330.0' y='298.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>kill 1 pod</text>
+<text x='330.0' y='312.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>(E5 mặc định)</text>
+<path d='M468.3,280.0 V158.1 Q468.3,154.1 472.3,154.1 H534.3 Q538.3,154.1 538.3,158.1 V280.0 Z' fill='#257de0'/>
+<text x='503.3' y='148.1' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>402s</text>
+<circle cx='547.3' cy='154.1' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='547.3' cy='160.7' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<circle cx='547.3' cy='152.9' r='3' fill='#ffffff' stroke='#666666' stroke-width='1.2'/>
+<text x='503.3' y='298.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>tắt cả node</text>
+<text x='503.3' y='312.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>(E5b, 2/4 executor)</text>
+</svg>

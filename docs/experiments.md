@@ -210,6 +210,40 @@ Thời gian từng stage ở lần chạy thứ 3 (`e4_exec<N>_stages.txt`, các
 - **Công việc nhỏ:** cả truy vấn chỉ tốn khoảng 21 giây CPU. Chi phí cố định mỗi lần chạy (lập kế hoạch, commit Iceberg, khoảng 1 s) chiếm tỷ lệ lớn hơn khi thời gian tổng giảm xuống.
 - **Giới hạn của môi trường:** cụm k3d có 3 node agent, nhưng thực chất là các container trên một máy (WSL2 được 12 vCPU). Kết quả phản ánh chi phí điều phối của Spark và I/O dùng chung, chưa phản ánh mạng giữa nhiều máy thật.
 
+### E4b — Scale-out trên job nặng: bronze của một ngày (đo thêm 09/12/2026)
+
+Truy vấn của E4 chỉ đọc 0,25 GiB và tốn khoảng 21 giây CPU, nên chi phí cố định chiếm phần lớn. E4b đo lại scale-out trên một job nặng về CPU: bước bronze của ngày 2025-03-12.
+- **Dữ liệu:** 24 file `.json.gz`, 2,73 GiB đọc vào, 6.005.191 event.
+- **Các bước:** giải nén, parse phong bì JSON, sắp theo `event_type, created_at`, ghi Iceberg.
+- **Code:** `jobs/experiments/bronze_scale.py`, image `gh-spark:0.8` (bằng 0.7 cộng thêm file này). Biến đổi giống hệt `jobs/bronze/load_day.py` (dùng chung `ENVELOPE`), nhưng ghi vào bảng thử `lake.exp.bronze_scale`, không đụng `lake.bronze.*`.
+- **Cấu hình:** executor 1 core, heap 2 GB như E4. Mỗi cấu hình là một application chạy 3 lần, lần nào cũng đọc lại file từ MinIO.
+
+| Executor | Thời gian, trung vị (min–max) | Speedup | Hiệu suất |
+|---|---|---|---|
+| 1 | 325,92 s (325,34–346,58) | 1,00 | 100 % |
+| 2 | 191,82 s (189,64–203,60) | 1,70 | 85 % |
+| 4 | 105,17 s (104,77–116,79) | 3,10 | 77 % |
+
+Nguồn: `e4b.csv`. Cả 9 lần cho cùng 6.005.191 dòng và checksum `-2249939427905`.
+
+Stage đọc và ghi của lần chạy thứ 3 (`e4b_exec<N>_stages.txt`, `e4b_exec<N>_execs.txt`):
+
+| | 1 executor | 2 executor | 4 executor |
+|---|---|---|---|
+| Thời gian task trung vị / lớn nhất | 13,96 / 18,41 s | 16,22 / 21,65 s | 17,89 / 23,44 s |
+| Tổng thời gian chạy task (cộng mọi executor) | 326,1 s | 380,4 s | 416,5 s |
+| Spill khi sắp xếp | 503,7 MB | 503,7 MB | 503,7 MB |
+
+**So với E4:**
+- **Speedup cao hơn hẳn:** 3,10 so với 2,32. Mỗi task tốn khoảng 14 s CPU, nên chi phí cố định (lập kế hoạch, commit Iceberg) chỉ chiếm phần rất nhỏ.
+- **Không có shuffle:** mỗi file giờ là một task độc lập. Vì vậy thêm executor gần như chỉ còn chia đều 24 task.
+
+**Vì sao vẫn chưa đạt 4:**
+- **Mỗi task chậm đi khi có nhiều executor.** Thời gian task trung vị tăng 28 % (13,96 → 17,89 s). Các executor dùng chung CPU, bộ nhớ và một pod MinIO trên cùng một laptop.
+- **Gzip không chia nhỏ được.** Mỗi file giờ là một task, kích thước file không đều. Với 4 executor, 24 task chạy thành 6 lượt, và lượt cuối phải chờ task chậm nhất (23,4 s).
+
+**Lệnh:** `bash experiments/run_e4b.sh` (khoảng 40 phút, phần lớn là cấu hình 1 executor).
+
 ## E5 — Kill executor khi job đang chạy
 
 **Cách làm (`experiments/run_e5.sh`):**
@@ -258,6 +292,55 @@ python3 experiments/e5_timeline.py /tmp/e5-fault.evlog.json experiments/results/
 ```
 Mỗi lần chạy khoảng 2–5 phút.
 
+### E5b — Cả một node sập khi job đang chạy (đo thêm 09/12/2026)
+
+E5 chỉ xoá một pod executor qua API. Pod bị xoá theo cách này thì Kubernetes còn báo được cho Spark. E5b mô phỏng một máy mất điện: tắt hẳn container của node k3d bằng `docker kill k3d-gh-agent-1`.
+
+**Cách làm (`experiments/run_e5_node.sh`):**
+- **Chọn node:** node bị tắt không có PersistentVolume (MinIO, Postgres).
+- **Dọn node trước khi đo:** script drain node một lần, để CoreDNS và History Server chuyển sang node khác, rồi uncordon.
+- **Giữ driver ở node khác:** driver được ghim vào `k3d-gh-agent-0` bằng `spark.kubernetes.driver.node.selector.kubernetes.io/hostname` (đã kiểm tra thuộc tính này có trong jar Spark 3.5.3). Như vậy trên node bị tắt chỉ có executor.
+- **Mỗi lần đo là một application chạy truy vấn 2 lần:**
+  - Lần 1 chạy bình thường, làm mốc.
+  - Lần 2: 4 s sau `EQ start run=2` thì tắt node.
+  - Application xong thì `docker start` lại node và chờ node `Ready`.
+- **Lặp 3 lần.** Lần nào cũng có 2/4 executor nằm trên node bị tắt.
+
+| Lần | Lần 1 (không lỗi) | Lần 2 (tắt node) | Node `NotReady` sau | Driver gỡ executor sau | Task đọc shuffle báo `FetchFailed` sau | Executor thay thế |
+|---|---|---|---|---|---|---|
+| 1 | 20,74 s | 401,66 s | 40,6 s | 141,3 s | 240,5 s và 381,1 s | không có |
+| 2 | 18,15 s | 380,88 s | 30,9 s | 145,9 s | 240,2 s và 359,6 s | không có |
+| 3 | 18,61 s | 405,48 s | 40,1 s | 144,4 s | 239,8 s và 383,9 s | không có |
+
+Mốc thời gian tính từ lúc tắt node. Nguồn:
+- Thời gian chạy: `e5_node.csv`.
+- Thời điểm node `NotReady`: `e5_node_kills.csv`.
+- Các mốc còn lại: `e5_node_timeline.txt`, sinh bằng `experiments/e5_node_timeline.py` từ event log.
+
+**Kết quả vẫn đúng.** Cả 6 lần chạy cho 30.441 dòng và checksum `-124742530850`, giống E4. Mỗi application tăng đúng 2 snapshot (35 → 37 → 39 → 41, dòng `EQSNAP`), không có commit dở.
+
+**Trung vị khi tắt node là 401,66 s, chậm hơn khoảng 4 lần so với kill một pod (92,95 s).** Event log cho thấy 3 nguyên nhân:
+1. **Driver chỉ biết executor chết nhờ heartbeat.**
+   - Khi pod bị xoá, Kubernetes còn báo cho Spark. Khi cả node chết thì pod vẫn ở trạng thái `Running` trong API server: không còn kubelet nào cập nhật nó.
+   - Driver chỉ gỡ được 2 executor khi heartbeat quá hạn (`spark.network.timeout` = 120 s, cộng chu kỳ kiểm tra), tức sau 141–146 s.
+   - Kubernetes đánh dấu node `NotReady` sau 31–41 s, nhưng việc này không đi tới Spark.
+2. **Task đọc shuffle chờ hết timeout kết nối.** IP của node chết không còn trả lời, nên task đọc block từ đó chờ `spark.shuffle.io.connectionTimeout` (120 s), có lần chờ 2 lượt, rồi mới báo `FetchFailed` (nguyên nhân `ExecutorDeadException`).
+3. **Không có executor thay thế, và một trong 2 executor còn lại bị chiếm.**
+   - Sau khi gỡ executor, cả 3 lần đều không có executor mới đăng ký, khác với E5 (4–17 s).
+   - Nguyên nhân khả dĩ: pod của executor cũ vẫn còn trong API server. Lệnh xoá pod không hoàn tất được khi kubelet của node đã chết, nên Spark vẫn tính các pod đó vào số executor đã có.
+   - Ngoài ra, khi stage 21 lỗi, một task của lần chạy hỏng (attempt 0) vẫn treo trên một executor còn sống, đang đọc block từ node chết (`never_ended_task` trong timeline). Spark không huỷ task này, nên nó giữ luôn core của executor đó.
+   - Kết quả: phần tính lại (stage 20 attempt 1, 15 task) chỉ chạy trên đúng 1 executor, sau khi executor này hết bị chặn ở 360–384 s.
+
+**Bài học:** mất cả node tệ hơn nhiều so với mất một pod, vì Kubernetes không còn báo được gì cho Spark. Chỉ còn heartbeat và timeout mạng, cả hai đều mặc định 120 s. Các cách giảm thời gian hồi phục:
+- **Timeout ngắn hơn:** `spark.network.timeout`, `spark.shuffle.io.connectionTimeout` (đã chứng minh ở `e5_tuned`).
+- **Không để mất file shuffle khi mất executor:** dùng external shuffle service hoặc lưu shuffle ngoài executor, ví dụ shuffle lưu trên object storage.
+- **Gỡ pod sớm hơn:** giảm `tolerationSeconds` của taint `node.kubernetes.io/unreachable` (mặc định 300 s), để Kubernetes xoá pod trên node chết sớm hơn.
+
+**Lệnh:**
+```bash
+bash experiments/run_e5_node.sh        # khoảng 25 phút: 3 lần, mỗi lần ~7 phút + khởi động lại node; ghi cả e5_node_timeline.txt
+```
+
 ## E6 — Phân tích execution plan (shuffle, skew)
 
 **Lệnh:** `bash experiments/run_e6.sh` (khoảng 2,5 phút). 4 executor, dữ liệu tuần.
@@ -305,3 +388,41 @@ Nguồn: `e6.csv`, `e6_<variant>_execs.txt` (lần chạy 3).
 - Một cách sửa khác là tính `d` một lần (cache hoặc bảng tạm) rồi mới lọc. Cách này chưa đo.
 
 Một bài học về plan khác nằm ở E1: lọc cột partition bằng chuỗi thay vì DATE làm mất partition pruning (`e1_nopruning*`).
+
+## Thêm: Trino 1 pod vs 1 coordinator + 2 worker (đo 10/12/2026)
+
+Bình thường Trino chạy 1 pod, coordinator kiêm luôn worker (`infra/trino/values.yaml`). Thí nghiệm này bật cấu hình phân tán: 1 coordinator chỉ lập kế hoạch, cộng 2 worker (`infra/trino/values-workers.yaml`).
+- **Bộ nhớ:** tổng bộ nhớ truy vấn giữ nguyên 8 GB, tức 2 worker × 4 GB, heap mỗi worker 6 GB.
+- **Vị trí worker:** pod anti-affinity đẩy 2 worker sang 2 node khác nhau (`k3d-gh-agent-0` và `k3d-gh-agent-2`, xem `trino_workers_pods.txt`).
+- **Truy vấn:** 4 truy vấn quét toàn bộ `silver.events` (A1, A2, A5, A7), mỗi truy vấn 3 lần, lúc Spark không chạy.
+
+| Truy vấn | 1 pod, trung vị (3 lần) | 1 + 2 worker, trung vị (3 lần) |
+|---|---|---|
+| A1 khối lượng theo loại | 16,6 s | 16,4 s |
+| A2 số contributor khác nhau | 19,9 s | 20,5 s |
+| A5 mức tập trung contributor | 7,3 s | 6,3 s |
+| A7 phân bố theo thời gian | 3,5 s | 3,5 s |
+
+Nguồn: `trino_workers.csv`. Lần 1 của mỗi truy vấn chậm hơn (cache lạnh), nên bảng dùng trung vị.
+
+`EXPLAIN ANALYZE` của A2 (`trino_single_a02.explain.txt`, `trino_workers_a02.explain.txt`):
+
+| | 1 pod | 1 + 2 worker |
+|---|---|---|
+| Task của stage quét `silver.events` | 1 task, 117,7M dòng | 2 task, mỗi task 58,9M dòng (lệch 0,2 %) |
+| CPU của stage quét / stage gom | 1,83 / 1,27 phút | 1,79 / 1,21 phút |
+| Thời gian "Scheduled" của stage quét | 4,31 phút | 8,68 phút |
+| Bộ nhớ đỉnh mỗi task của stage gom | 3,44 GB | 1,73 GB |
+
+**Nhận xét:**
+- **Truy vấn có chạy phân tán thật.** Công việc chia đều cho 2 worker trên 2 node, mỗi worker giữ một nửa trạng thái gom nhóm, nên bộ nhớ đỉnh mỗi node giảm một nửa.
+- **Nhưng không nhanh hơn.** Tổng CPU gần như không đổi (khoảng 3 phút CPU cho A2). Pod Trino đơn không bị giới hạn CPU, nên trung bình đã dùng khoảng 9 core (3 phút CPU trong khoảng 20 s) trên 12 vCPU của WSL. Hai worker chạy trên cùng 12 vCPU đó, không có thêm CPU nào. Thời gian "Scheduled" tăng gấp đôi, nghĩa là các luồng phải chờ CPU nhiều hơn. Ngoài ra dữ liệu còn phải trao đổi qua mạng giữa các pod.
+- **Kết luận:** trên một máy vật lý, thêm worker Trino chỉ giúp chia bộ nhớ, không tăng tốc. Trên cụm nhiều máy thật, mỗi worker mang thêm CPU và RAM của máy đó. Lúc ấy cấu hình 2 worker sẽ vừa nhanh hơn, vừa chạy được truy vấn cần nhiều bộ nhớ hơn một máy.
+- Sau khi đo, Trino được trả về 1 pod (`run_trino_workers.sh restore`).
+
+**Lệnh** (Spark không chạy; khoảng 15 phút):
+```bash
+bash experiments/run_trino_workers.sh single
+bash experiments/run_trino_workers.sh workers
+bash experiments/run_trino_workers.sh restore
+```

@@ -1,0 +1,9 @@
+sparkapplication.sparkoperator.k8s.io/e4b-exec1 created
+STATE=COMPLETED wall_s=1019
+EB start run=1
+EB run=1 day=2025-03-12 seconds=346.58 rows_out=6005191 checksum=-2249939427905
+EB start run=2
+EB run=2 day=2025-03-12 seconds=325.92 rows_out=6005191 checksum=-2249939427905
+EB start run=3
+EB run=3 day=2025-03-12 seconds=325.34 rows_out=6005191 checksum=-2249939427905
+RESULT job=exp.bronze_scale status=ok duration_s=1001.5 rows_in=6005191 rows_out=6005191 1=346.6s 2=325.9s 3=325.3s
