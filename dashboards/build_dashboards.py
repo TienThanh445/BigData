@@ -11,12 +11,15 @@ Run from the repo root while a port-forward is open:
 Password: SUPERSET_ADMIN_PASSWORD from .env (or the environment).
 """
 import http.cookiejar
+import io
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 
 BASE = os.environ.get("SUPERSET_URL", "http://localhost:8088")
 DB_NAME = "Trino lake"
@@ -220,6 +223,22 @@ DASHBOARDS = [
 ]
 
 
+def chart_uuids(api, ids):
+    """Map chart id -> uuid. The chart REST API does not return uuid, the chart export does:
+    one charts/<name>_<id>.yaml per chart, with a top-level `uuid:` line."""
+    q = urllib.parse.quote("!(" + ",".join(map(str, ids)) + ")")
+    out = {}
+    with zipfile.ZipFile(io.BytesIO(api.call("GET", f"/api/v1/chart/export/?q={q}", raw=True))) as z:
+        for name in z.namelist():
+            m = re.search(r"/charts/.*_(\d+)\.yaml$", name)
+            if m:
+                out[int(m.group(1))] = re.search(r"^uuid: (\S+)$", z.read(name).decode(), re.M).group(1)
+    missing = set(ids) - set(out)
+    if missing:
+        sys.exit(f"chart export has no uuid for charts {sorted(missing)}")
+    return out
+
+
 def build_dashboard(api, ds, slug, title, rows):
     for d in api.list("dashboard"):
         if d.get("slug") == slug:
@@ -251,6 +270,13 @@ def build_dashboard(api, ds, slug, title, rows):
                         "parents": ["ROOT_ID", "GRID_ID", row_id],
                         "meta": {"chartId": chart_id, "width": width, "height": height,
                                  "sliceName": name}}
+    # Superset links layout nodes to charts by uuid on export/import. Without it, export treats every
+    # chart as missing from the layout and appends all of them again in an extra row.
+    uuids = chart_uuids(api, [n["meta"]["chartId"] for n in pos.values()
+                              if isinstance(n, dict) and n.get("type") == "CHART"])
+    for node in pos.values():
+        if isinstance(node, dict) and node.get("type") == "CHART":
+            node["meta"]["uuid"] = uuids[node["meta"]["chartId"]]
     api.call("PUT", f"/api/v1/dashboard/{dash_id}", {
         "position_json": json.dumps(pos),
         "json_metadata": json.dumps({"color_scheme": "supersetColors", "refresh_frequency": 0,

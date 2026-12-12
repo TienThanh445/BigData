@@ -95,7 +95,7 @@ Quy ước đo chung: executor 1 core, heap 2 GB + overhead 1 GB; Trino tắt kh
 | Nội dung | Số | Nguồn |
 |---|---|---|
 | Cụm | 4 node (1 server + 3 agent), k3s v1.31.5; WSL 12 CPU / 20 GB | `infra/k3d/cluster.yaml`, `infra/wsl/wslconfig.example` |
-| Dữ liệu tải | 504 file, 50,43 GiB gz, 117.726.695 dòng; 0 file thiếu, 0 gzip hỏng | `docs/data/ingest_2025-03-03_2025-03-23.txt` |
+| Dữ liệu tải | 504 file, 50,42 GiB gz, 117.726.695 dòng; 0 file thiếu, 0 gzip hỏng | `docs/data/ingest_2025-03-03_2025-03-23.txt` |
 | Tốc độ tải | 3,35–6,1 MB/s; 21 ngày mất 2,5–4,5 giờ | `docs/data/download_throughput.txt` |
 | Chạy lại downloader | 504 `skipped` trong 44 s, không ghi đè | `docs/data-quality.md` mục 1 |
 | Backfill 21 ngày | 69 phút: bronze ~34 phút (2.021 s), silver 384 s, typed 1.665 s | `docs/data/backfill_2025-03-03_2025-03-23.log` |

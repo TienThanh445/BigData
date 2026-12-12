@@ -41,6 +41,9 @@ UNION ALL SELECT 'silver.issue_comment_events', count(*), round(sum(file_size_in
 UNION ALL SELECT 'silver.fork_events', count(*), round(sum(file_size_in_bytes) / 1e9, 2) FROM lake.silver."fork_events$files"
 UNION ALL SELECT 'silver.watch_events', count(*), round(sum(file_size_in_bytes) / 1e9, 2) FROM lake.silver."watch_events$files";
 
--- 5) Job durations of the backfill
+-- 5) Job durations of the full 21-day backfill (a single day is ~6M rows, so rows_out > 50M
+--    keeps only the full-range runs; later one-day reruns and experiments do not show up here)
 SELECT job, round(duration_s / 60, 1) AS minutes, rows_in, rows_out, executors, status
-FROM lake.ops.job_runs ORDER BY started_at DESC LIMIT 3;
+FROM lake.ops.job_runs
+WHERE job IN ('bronze.load_day', 'silver.events', 'silver.typed') AND rows_out > 50000000
+ORDER BY started_at DESC;

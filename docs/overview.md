@@ -158,7 +158,7 @@ Stretch goal (không bắt buộc): đã có so sánh `count(DISTINCT)` chính x
 
 ### 5.1. Dữ liệu chỉ 3 tuần, không phải 6–24 tháng
 
-- Dùng **21 ngày 2025-03-03 (thứ Hai) → 2025-03-23 (Chủ nhật)**: 504 file, 50,43 GiB nén, 117.726.695 event. Dung lượng nằm trong khoảng 30–80 GB đề khuyến nghị, chỉ độ dài thời gian là ngắn hơn.
+- Dùng **21 ngày 2025-03-03 (thứ Hai) → 2025-03-23 (Chủ nhật)**: 504 file, 50,42 GiB nén, 117.726.695 event. Dung lượng nằm trong khoảng 30–80 GB đề khuyến nghị, chỉ độ dài thời gian là ngắn hơn.
 - Lý do 1: **từ 07/10/2025 GitHub bỏ bớt dữ liệu** trong Events API: PushEvent mất `commits`, `size`, `distinct_size`; các event issue, PR, comment mất `author_association`. File giờ cũng nhỏ đi còn khoảng 1/3, rồi ít hơn nữa; một giờ tháng 11/2026 chỉ có 4.500 event và không còn PushEvent (`docs/architecture.md` mục 2). Muốn dữ liệu đủ field thì phải lấy trước 10/2025.
 - Lý do 2: 6 tháng dữ liệu đủ field khoảng 500 GB nén, vượt đĩa và RAM của một laptop. Mạng nhà chỉ tải được 3–6 MB/s (`docs/data/download_throughput.txt`), 21 ngày đã mất vài giờ.
 - 3 tuần trọn vẹn (thứ Hai → Chủ nhật) để so sánh được theo thứ trong tuần.
@@ -211,7 +211,7 @@ Stretch goal (không bắt buộc): đã có so sánh `count(DISTINCT)` chính x
 
 | Chỉ số | Giá trị | Nguồn |
 |---|---|---|
-| File raw | 504/504, 50,43 GiB nén, 0 file hỏng | `docs/data/ingest_2025-03-03_2025-03-23.txt` |
+| File raw | 504/504, 50,42 GiB nén, 0 file hỏng | `docs/data/ingest_2025-03-03_2025-03-23.txt` |
 | Bronze | 117.726.695 dòng, 0 dòng vào quarantine | `docs/data/backfill_check_2025-03.txt` |
 | Silver | 117.726.613 dòng (bỏ 82 dòng trùng) | như trên |
 | Loại event lớn nhất | PushEvent 64,79 % | `docs/event-schema.md` mục 2 |

@@ -52,21 +52,20 @@ Các ảnh dưới đây gắn vào mục theo dàn ý này. Dàn ý bám theo t
    ```
 4. Định nghĩa lệnh tắt `trino` cho cửa sổ Ubuntu đang dùng (phải chạy lại mỗi khi mở cửa sổ mới):
    ```bash
-   trino() { kubectl -n serving exec -i deploy/trino-coordinator -- trino --output-format=ALIGNED "$@" 2>/dev/null; }
+   trino() { kubectl -n serving exec -i deploy/trino-coordinator -- trino --output-format=ALIGNED "$@" 2> >(grep -v -e jline -e 'dumb terminal' >&2); }
    ```
    Từ đây `trino < file.sql` chạy file SQL trên Trino trong cụm, `trino --execute "..."` chạy một câu lệnh.
-5. Các giao diện web cần `port-forward`. Mỗi lệnh chạy trong **một cửa sổ Ubuntu riêng** và để nguyên cửa sổ đó:
+5. Các giao diện web cần `port-forward`. Mỗi lệnh chạy trong **một cửa sổ Ubuntu riêng** và để nguyên cửa sổ đó (MinIO không cần: bản `bitnamilegacy/minio:2025.7.23` không có giao diện Console, cổng 9001 không mở; S07 chụp bằng `mc`):
 
    | Giao diện | Lệnh | Mở trên Windows |
    |---|---|---|
-   | MinIO Console | `kubectl -n storage port-forward svc/minio 9001:9001` | `http://localhost:9001` |
    | Spark History Server | `kubectl -n processing port-forward svc/spark-history 18080:18080` | `http://localhost:18080` |
    | Superset | `kubectl -n serving port-forward svc/superset 8088:8088` | `http://localhost:8088` |
 
    Nếu port-forward bị ngắt (Docker Desktop tắt, máy ngủ), chạy lại lệnh.
 6. Ảnh terminal: phóng to cửa sổ cho đủ bảng; nếu bảng dài, chụp phần đầu (có tiêu đề cột) là đủ trừ khi ghi khác.
 
-Thứ tự gợi ý: làm các mục 2–7 (Trino bật; riêng S14 để sau S20), rồi các ảnh có chạy Spark (S20, S47) gom lại một lượt, cuối cùng History Server và biểu đồ (không cần Trino).
+Thứ tự chụp từng bước, có lệnh gõ sẵn cho cả phần chuẩn bị: [`screenshots-lo-trinh.md`](screenshots-lo-trinh.md) (2 buổi, khoảng 3–3,5 giờ).
 
 ---
 
@@ -109,19 +108,23 @@ Thứ tự gợi ý: làm các mục 2–7 (Trino bật; riêng S14 để sau S2
   kubectl -n storage wait --for=condition=complete job/minio-init-buckets --timeout=180s
   kubectl -n storage logs job/minio-init-buckets
   ```
-- **Kết quả đúng:** log có dòng báo versioning của `lake/gharchive-raw` đang bật (Enabled), và danh sách `mc ls lake` có 3 bucket `gharchive-raw/`, `lakehouse/`, `spark-logs/`.
+- **Kết quả đúng:** log có dòng `lake/gharchive-raw versioning is enabled`, và danh sách `mc ls lake` có 3 bucket `gharchive-raw/`, `lakehouse/`, `spark-logs/` với ngày tạo `2026-11-30`. Dòng `Bucket created successfully` vẫn hiện dù bucket đã có (đó là cách `mc mb --ignore-existing` in ra; không tạo lại, không xoá gì).
 - **Điền vào:** 3.2.
 
 ### S06. Raw đủ 504 file
 - **Chạy ở:** Ubuntu.
 - **Lệnh:** `bash scripts/check_ingest.sh 2025-03-03 2025-03-23`
-- **Kết quả đúng:** 21 dòng, mỗi ngày `objects=24` và manifest đều `ok` (riêng 12/03 là `skipped`, vì ngày này đã tải ở lần thử trước). Dòng cuối: `TOTAL objects=504 raw=50.43 GiB lines=117726695`. So với `docs/data/ingest_2025-03-03_2025-03-23.txt`.
+- **Kết quả đúng:** 21 dòng, mỗi ngày `objects=24` và manifest đều `ok` (riêng 12/03 là `skipped`, vì ngày này đã tải ở lần thử trước). Dòng cuối: `TOTAL objects=504 raw=50.42 GiB lines=117726695` (khoảng 50 giây). Tổng chính xác là 54.135.611.503 byte = 50,42 GiB (cộng tay 21 số đã làm tròn theo ngày sẽ ra 50,43, lệch do làm tròn).
 - **Điền vào:** 3.2.
 
-### S07. Cấu trúc thư mục raw trên MinIO Console
-- **Chạy ở:** trình duyệt Windows, cần port-forward MinIO (mục 1.5). Tài khoản: `MINIO_ROOT_USER`, `MINIO_ROOT_PASSWORD` trong file `.env` ở gốc repo (tự mở file để xem, **không chụp** lúc này).
-- **Thao tác:** Object Browser → `gharchive-raw` → `year=2025` → `month=03` → `day=12`.
-- **Kết quả đúng:** 24 file `2025-03-12-0.json.gz` … `2025-03-12-23.json.gz`, mỗi file khoảng 70–150 MB.
+### S07. Cấu trúc thư mục raw trên MinIO
+- **Chạy ở:** Ubuntu. Lệnh `mc` chạy ngay trong pod MinIO (alias `local` có sẵn), không cần mật khẩu hay port-forward.
+- **Lệnh:**
+  ```bash
+  kubectl -n storage exec deploy/minio -- mc tree -d 3 local/gharchive-raw
+  kubectl -n storage exec deploy/minio -- mc ls local/gharchive-raw/year=2025/month=03/day=12/
+  ```
+- **Kết quả đúng:** cây `year=2025` → `month=03` → `day=03` … `day=23`; ngày 12 có 24 file `2025-03-12-0.json.gz` … `2025-03-12-23.json.gz`, mỗi file 84–146 MiB.
 - **Điền vào:** 3.2.
 
 ### S08. Downloader chạy lại không tải trùng
@@ -133,7 +136,7 @@ Thứ tự gợi ý: làm các mục 2–7 (Trino bật; riêng S14 để sau S2
   kubectl -n orchestration wait --for=condition=complete job/download-2025-03 --timeout=600s
   kubectl -n orchestration logs job/download-2025-03 | tail -5
   ```
-- **Kết quả đúng:** các dòng cuối có trạng thái `skipped`; dòng `SUMMARY {'skipped': 504} downloaded=0.00 GiB in …s` (lần trước mất 44 s).
+- **Kết quả đúng:** các dòng cuối có trạng thái `skipped`; dòng `SUMMARY {'skipped': 504} downloaded=0.00 GiB in …s` (khoảng 44–163 s, tuỳ lần).
 - **Điền vào:** 3.2 (tải tự động, idempotent, raw bất biến).
 
 ---
@@ -183,9 +186,9 @@ Thứ tự gợi ý: làm các mục 2–7 (Trino bật; riêng S14 để sau S2
 - **Chạy ở:** Ubuntu, Trino bật.
 - **Lệnh:**
   ```bash
-  trino --execute "SELECT committed_at, snapshot_id, operation, summary['added-records'] AS added, summary['deleted-records'] AS deleted FROM lake.silver.\"events\$snapshots\" ORDER BY committed_at DESC LIMIT 10"
+  trino --execute "SELECT committed_at, snapshot_id, operation, element_at(summary, 'added-records') AS added, element_at(summary, 'deleted-records') AS deleted FROM lake.silver.\"events\$snapshots\" ORDER BY committed_at DESC LIMIT 10"
   ```
-- **Kết quả đúng:** các dòng snapshot với `operation` là `overwrite` (ghi đè partition ngày). Lần chạy lại một ngày đã có dữ liệu có `added` bằng `deleted`, tức thay đúng phần cũ, không sinh trùng. Nên chụp ảnh này **sau S20**: dòng mới nhất là lần chạy lại ngày 2025-03-12, `added` = `deleted` = 6005190.
+- **Kết quả đúng:** các dòng snapshot với `operation` là `overwrite` (ghi đè partition ngày). Lần chạy lại một ngày đã có dữ liệu có `added` bằng `deleted`, tức thay đúng phần cũ, không sinh trùng. Nên chụp ảnh này **sau S20**: dòng mới nhất là lần chạy lại ngày 2025-03-12, `added` = `deleted` = 6005190. Các dòng ngày 2026-12-01 là lần ghi đầu, `deleted` = NULL (partition còn trống). Dùng `element_at` vì snapshot không có khoá `deleted-records` sẽ làm `summary['deleted-records']` báo lỗi.
 - **Điền vào:** 4.4.
 
 ---
@@ -195,11 +198,11 @@ Thứ tự gợi ý: làm các mục 2–7 (Trino bật; riêng S14 để sau S2
 ### S15. Khớp số dòng từ raw đến bảng typed
 - **Chạy ở:** Ubuntu, Trino bật.
 - **Lệnh:** `trino < scripts/check_backfill.sql`
-- **Kết quả đúng:** bảng 21 ngày, `quarantine` toàn 0, cột `typed_check` toàn `OK`; dòng tổng `117726695 | 0 | 117726613`; `out_of_day_events` = 0. Đối chiếu `docs/data/backfill_check_2025-03.txt`. Chụp 2 ảnh nếu không vừa một màn hình.
+- **Kết quả đúng:** bảng 21 ngày, `quarantine` toàn 0, cột `typed_check` toàn `OK`; dòng tổng `117726695 | 0 | 117726613`; `out_of_day_events` = 0; bảng dung lượng có bronze 494 file 36,92 GB; bảng cuối là 3 job backfill đủ 21 ngày: `silver.typed` 27,7 phút, `silver.events` 6,4 phút, `bronze.load_day` 33,7 phút. Đối chiếu `docs/data/backfill_check_2025-03.txt`. Chụp 2 ảnh nếu không vừa một màn hình.
 - **Điền vào:** 5.
 
 ### S16. Các kiểm tra chất lượng dữ liệu
-- **Chạy ở:** Ubuntu, Trino bật. Mất khoảng 6–8 phút.
+- **Chạy ở:** Ubuntu, Trino bật. Mất khoảng 10 phút.
 - **Lệnh:** `trino < scripts/data_quality.sql | tee /tmp/dq.txt`
 - **Kết quả đúng:** giống `docs/data/data_quality_2025-03.txt`:
   - thiếu actor/repo 0, payload rỗng 390.658 (PublicEvent 390.653, IssueCommentEvent 5);
@@ -218,7 +221,7 @@ Thứ tự gợi ý: làm các mục 2–7 (Trino bật; riêng S14 để sau S2
 ### S17. Các job Spark đã chạy trên Kubernetes
 - **Chạy ở:** Ubuntu.
 - **Lệnh:** `kubectl -n processing get sparkapplications`
-- **Kết quả đúng:** danh sách job (bronze-0303-0323, silver-0303-0323, typed-0303-0323, gold-build, e1-formats, e4-exec1, e5-fault, …) với STATUS `COMPLETED`.
+- **Kết quả đúng:** danh sách job (bronze-0303-0323, silver-0303-0323, typed-0303-0323, gold-build, e1-formats, e4-exec1, e5-fault, …) với STATUS `COMPLETED`. Chụp trước S47 và S61, nếu không danh sách có thêm `e5-shot-fault`, `e5-node-shot-r1`.
 - **Điền vào:** 6.1.
 
 ### S18. Thời gian từng job (log vận hành)
@@ -227,7 +230,7 @@ Thứ tự gợi ý: làm các mục 2–7 (Trino bật; riêng S14 để sau S2
   ```bash
   trino --execute "SELECT job, executors, started_at, round(duration_s) AS seconds, rows_in, rows_out, status FROM lake.ops.job_runs WHERE job IN ('bronze.load_day', 'silver.events', 'silver.typed', 'gold.build') ORDER BY started_at"
   ```
-- **Kết quả đúng:** các dòng `status = ok`. Ba dòng của backfill 21 ngày (01/12/2026, 4 executor): `bronze.load_day` khoảng 2.021 s, 117.726.695 → 117.726.695 dòng; `silver.events` khoảng 384 s, ra 117.726.613 dòng; `silver.typed` khoảng 1.665 s, ra 96.174.643 dòng. Các dòng khác là lần chạy thử một ngày 2025-03-12 và gold.
+- **Kết quả đúng:** các dòng `status = ok`. Ba dòng của backfill 21 ngày (01/12/2026, 4 executor): `bronze.load_day` khoảng 2.021 s, 117.726.695 → 117.726.695 dòng; `silver.events` khoảng 384 s, ra 117.726.613 dòng; `silver.typed` khoảng 1.665 s, ra 96.174.643 dòng. Các dòng khác là lần chạy thử một ngày 2025-03-12 và gold. Chụp trước S20 (S20 thêm một dòng `silver.events` mới).
 - **Điền vào:** 6.1.
 
 ### S19. Spark History Server: danh sách ứng dụng
@@ -273,13 +276,13 @@ Mỗi ảnh: chạy ở Ubuntu, Trino bật, lệnh dạng `time trino < jobs/an
 | S22 | `time trino < jobs/analytics/a01_volume_by_type.sql` | Theo tuần; tuần 2025-03-03: ALL 39.099.563 event, 3.956.191 repo hoạt động; PushEvent 64,98 %. Thời gian khoảng 22 s | 6.2 A1 |
 | S23 | `time trino < jobs/analytics/a02_unique_contributors.sql` | Theo ngày: 03-03 có 791.731 actor, 1.989 bot, cột `actors_approx` gần bằng `actors`. Khoảng 25 s | 6.2 A2 |
 | S24 | `time trino < jobs/analytics/a03_pr_outcomes.sql` | 3 tuần; tuần đầu 1.277.650 PR mở, tỷ lệ merge 74,8 % | 6.2 A3 |
-| S25 | `time trino < jobs/analytics/a04_growth_trajectory.sql` | Quỹ đạo sao/fork cộng dồn theo ngày, dòng đầu `browser-use/browser-use` | 6.2 A4 |
-| S26 | `time trino < jobs/analytics/a05_contributor_concentration.sql` | 4 nhóm theo số contributor (20-49 … 500+), Gini trung vị 0,655 → 0,763 | 6.2 A5 |
+| S25 | `time trino < jobs/analytics/a04_growth_trajectory.sql > /tmp/a04.txt`, rồi `tail -1 /tmp/a04.txt`, `head -2 /tmp/a04.txt; grep 2025-03-23 /tmp/a04.txt`, `grep OpenManus /tmp/a04.txt \| head -3` (kết quả 195 dòng, không vừa 1 ảnh) | `(195 rows)`; 10 dòng ngày 23/03 là sao cộng dồn cuối kỳ (OpenManus 36040 … ai-hedge-fund 9256); OpenManus 06/03 có 66 sao, 07/03 có 9986 | 6.2 A4 |
+| S26 | `time trino < jobs/analytics/a05_contributor_concentration.sql` | 4 nhóm theo số contributor (20-49 … 500+), Gini trung vị 0,655 → 0,763. Trung vị dùng `approx_percentile` nên có thể lệch ở chữ số thứ 3 (ví dụ 0,653) | 6.2 A5 |
 | S27 | `time trino < jobs/analytics/a06_issue_pr_relation.sql` | 1.163.267 issue mở, 3.870.888 PR mở, 3,33 PR mỗi issue | 6.2 A6 |
 | S28 | `time trino < jobs/analytics/a07_time_distribution.sql` | Ma trận giờ UTC × thứ; cột `weekend_vs_weekday` nhỏ hơn 1 | 6.2 A7 |
 | S29 | `time trino < jobs/analytics/a08_fast_growing_repos.sql` | Đầu bảng `suitenumerique/docs`, 2025-03-16, z = 541,3 | 6.2 A8 |
 | S30 | `time trino < jobs/analytics/a08b_emerging_repos.sql` | Đầu bảng `microsoft/typescript-go` và `openai/openai-agents-python`, cùng 2025-03-11 | 6.2 A8 |
-| S63 | `time trino < jobs/analytics/a08c_growth_by_signal.sql` rồi `trino < jobs/analytics/a08d_contributor_examples.sql` | A8c (khoảng 18 s): 2 danh sách 15 dòng. `contributors` đứng đầu là `session-foundation/session-desktop` (z = 140,1); `stargazers` đứng đầu là `suitenumerique/docs` (z = 911,3). A8d: `csuet/AdvProg_AY2425` có 69 người mở PR, `Flowseal/zapret-discord-youtube` có 319 người bình luận issue | 6.2 A8 |
+| S63 | `time trino < jobs/analytics/a08c_growth_by_signal.sql` rồi `trino < jobs/analytics/a08d_contributor_examples.sql` | 2 ảnh. A8c (khoảng 18–20 s): 2 danh sách 15 dòng. `contributors` đứng đầu là `session-foundation/session-desktop` (z = 140,1); `stargazers` đứng đầu là `suitenumerique/docs` (z = 911,3). A8d: `csuet/AdvProg_AY2425` có 69 người mở PR, `Flowseal/zapret-discord-youtube` có 319 người bình luận issue | 6.2 A8 |
 | S31 | `time trino < jobs/analytics/a09_community_metric.sql` rồi `trino < jobs/analytics/a09b_community_examples.sql` | IRR72 gộp 0,427 trên 172.333 issue; trung vị 0,45 trên 5.231 repo; 12.499 repo bị loại có IRR72 0,062. A9b có `langgenius/dify` 0,7024 | 6.2 A9 |
 
 ### S32. Bằng chứng các truy vấn quét dữ liệu lớn
@@ -311,7 +314,7 @@ Cần port-forward Superset. Đăng nhập `admin`, mật khẩu là `SUPERSET_A
 ### S35. Thời gian tải biểu đồ
 - **Chạy ở:** Ubuntu, gốc repo, đang giữ port-forward Superset.
 - **Lệnh:** `python3 dashboards/check_dashboards.py`
-- **Kết quả đúng:** 15 dòng biểu đồ, mỗi dòng `seconds` dưới 1; dòng cuối `SQL Lab on silver: rows=15`. Đối chiếu `dashboards/check_dashboards.txt`.
+- **Kết quả đúng:** 15 dòng biểu đồ, mỗi dòng `seconds` dưới 1; dòng cuối `SQL Lab on silver: rows=15`. Đối chiếu `dashboards/check_dashboards.txt`. Chạy 2 lần, chụp lần 2 (lần đầu biểu đồ đầu tiên có thể mất gần 2 s vì cache còn trống).
 - **Điền vào:** 7.
 
 ---
@@ -355,20 +358,17 @@ S41, S42 đọc bảng `lake.exp.e3_*`; chụp trước khi các bảng này b�
 |---|---|---|---|
 | S44 | `column -s, -t < experiments/results/e4.csv` | 9 dòng (1, 2, 4 executor × 3 lần), cùng 30.441 dòng và checksum `-124742530850` | 8.4 |
 | S45 | Mở `experiments/figures/e4_speedup.svg` | Speedup 1,63 (2 executor) và 2,32 (4 executor), dưới đường lý tưởng | 8.4 |
-| S46 | History Server, app `e4-exec1`, `e4-exec2`, `e4-exec4` (App ID trong `spark_app_ids.txt`), tab **Executors** | Driver và đúng 1, 2, 4 executor, mỗi executor 1 core. Có thể chụp thêm tab **Stages** của `e4-exec4`: stage quét có 30 task, các stage sau 4–5 task | 8.4 |
-| S60 | `column -s, -t < experiments/results/e4b.csv`, mở `experiments/figures/e4b_speedup.svg`, và History Server app `e4b-exec4` tab **Stages** | 9 dòng; trung vị 325,92 / 191,82 / 105,17 s; cùng 6.005.191 dòng và checksum `-2249939427905`. Biểu đồ: 1,70 và 3,10. Stage `createOrReplace` có 24 task (một task một file giờ). Không chạy lại `run_e4b.sh` khi chụp (khoảng 40 phút, ghi đè `e4b.csv`) | 8.4 E4b |
+| S46 (3 ảnh: S46_1, S46_2, S46_3) | History Server, app `e4-exec1`, `e4-exec2`, `e4-exec4` (App ID trong `spark_app_ids.txt`), tab **Executors** | Driver và đúng 1, 2, 4 executor, mỗi executor 1 core. Có thể chụp thêm tab **Stages** của `e4-exec4`: stage quét có 30 task, các stage sau 4–5 task | 8.4 |
+| S60 (3 ảnh) | S60_1: History Server app `e4b-exec4` tab **Stages**. S60_2: `column -s, -t < experiments/results/e4b.csv`. S60_3: mở `experiments/figures/e4b_speedup.svg` | S60_1: 3 stage `createOrReplace`, mỗi stage `24/24` task (một task một file giờ). S60_2: 9 dòng; trung vị 325,92 / 191,82 / 105,17 s; cùng 6.005.191 dòng và checksum `-2249939427905`. S60_3: 1,70 và 3,10. Không chạy lại `run_e4b.sh` khi chụp (khoảng 40 phút, ghi đè `e4b.csv`) | 8.4 E4b |
 
 ### 8.5 E5: kill executor
 
-### S47. Kill executor trực tiếp (chạy mới, không ghi đè kết quả cũ)
-- **Chạy ở:** 2 cửa sổ Ubuntu. Mất khoảng 5 phút. Biến `OUT=e5_shot` cho kết quả ra file riêng `experiments/results/e5_shot*`, không đụng tới `e5.csv`.
-- **Lệnh:** cửa sổ 1: `kubectl -n processing get pods -w`. Cửa sổ 2:
-  ```bash
-  kubectl -n serving scale deploy/trino-coordinator --replicas=0
-  OUT=e5_shot bash experiments/run_e5.sh
-  ```
-- **Kết quả đúng:** cửa sổ 2 in `run 1: killed <pod> at …`, `run 1: replacement <pod> running after …s` cho 3 lần chạy; cuối cùng dòng `baseline checksum (E4, 4 executors):` và `fault checksum:`, dưới mỗi dòng là cùng giá trị `-124742530850`. Cửa sổ 1 thấy một pod executor `Terminating` và một pod executor mới `Pending` → `Running`.
-- **Sau đó:** xoá file tạm `rm experiments/results/e5_shot*` (không commit), bật lại Trino.
+### S47. Kill executor trực tiếp (2 ảnh, chạy mới, không ghi đè kết quả cũ)
+- **Chạy ở:** 1 cửa sổ Ubuntu. Mất khoảng 4 phút. Biến `OUT=e5_shot` cho kết quả ra file riêng `experiments/results/e5_shot*`, không đụng tới `e5.csv`.
+- **Lệnh:** `OUT=e5_shot bash experiments/run_e5.sh` (tự tắt Trino). Không chụp lúc đang chạy; chạy xong mới chụp bằng các lệnh xem lại (chi tiết: `docs/screenshots-lo-trinh.md`, bước 5.3).
+- **S47_1:** `column -s, -t` hai file `e5_shot_kills.csv`, `e5_shot.csv`, checksum mốc của E4 và `grep executor_ experiments/results/e5_shot_stages.txt`. Đúng: 3 pod `exec-1/2/3` bị kill, pod thay thế `exec-5/6/7` chạy sau khoảng 4–16 s; 3 dòng `fault` cùng checksum `-124742530850` bằng checksum mốc; Spark ghi `executor_removed` 1, 2, 3 và `executor_added` 5, 6, 7.
+- **S47_2:** `kubectl -n processing get events --field-selector involvedObject.name=e5-shot-fault --sort-by=.lastTimestamp -o custom-columns=TIME:.lastTimestamp,REASON:.reason,MESSAGE:.message` (trong vòng 1 giờ sau khi chạy). Đúng: `exec-5/6/7` `Pending` → `Running` sau mỗi lần kill; cuối cùng chỉ `exec-4/5/6/7` `SparkExecutorCompleted`.
+- **Sau đó:** xoá file tạm `rm experiments/results/e5_shot*` (không commit) và `kubectl -n processing delete sparkapplication e5-shot-fault`, bật lại Trino.
 - **Điền vào:** 8.5.
 
 | # | Lệnh / thao tác | Kết quả đúng | Điền vào |
@@ -381,36 +381,31 @@ S41, S42 đọc bảng `lake.exp.e3_*`; chụp trước khi các bảng này b�
 | S53 | Cùng app, bấm stage 21 (attempt 0), cuộn tới bảng Tasks | Task có lỗi `ExecutorLostFailure` và `FetchFailed … ExecutorDeadException` | 8.5 |
 | S54 | Cùng app, tab **Executors**, bật hiện executor đã chết | Executor 1, 2, 3 `Dead`; 5, 6, 7 `Active` | 8.5 |
 
-### S61. E5b: tắt hẳn một node (chạy mới, không ghi đè kết quả cũ)
-- **Chạy ở:** 2 cửa sổ Ubuntu. Mất khoảng 9 phút. `OUT=e5_node_shot RUNS=1` chỉ chạy 1 lần và ghi ra file riêng `experiments/results/e5_node_shot*`.
-- **Lệnh:** cửa sổ 1: `kubectl get nodes -w`. Cửa sổ 2:
-  ```bash
-  OUT=e5_node_shot RUNS=1 bash experiments/run_e5_node.sh
-  ```
-- **Kết quả đúng:**
-  - Cửa sổ 2 in danh sách 4 executor kèm node; 2 executor nằm trên `k3d-gh-agent-1`.
-  - Tiếp theo là `run 1: killed node k3d-gh-agent-1 …` và `node not Ready after …s` (khoảng 30–40 s). Sau vài phút có `run 1: k3d-gh-agent-1 Ready again`.
-  - Cuối cùng là checksum mốc và checksum khi lỗi, cùng giá trị `-124742530850`. Thời gian lần 2 khoảng 380–410 s.
-  - Cửa sổ 1 thấy `k3d-gh-agent-1` chuyển `NotReady`, rồi `Ready` lại.
+### S61. E5b: tắt hẳn một node (2 ảnh, chạy mới, không ghi đè kết quả cũ)
+- **Chạy ở:** 1 cửa sổ Ubuntu. Mất khoảng 4–9 phút. `OUT=e5_node_shot RUNS=1` chỉ chạy 1 lần và ghi ra file riêng `experiments/results/e5_node_shot*`.
+- **Lệnh:** `OUT=e5_node_shot RUNS=1 bash experiments/run_e5_node.sh`. Chạy xong mới chụp (chi tiết: `docs/screenshots-lo-trinh.md`, bước 5.4).
+- **S61_1:** `column -s, -t` hai file `e5_node_shot_kills.csv`, `e5_node_shot.csv` và checksum mốc của E4. Đúng: `executors_on_node` = 1 hoặc 2 (ngẫu nhiên; ba lần đo chính thức đều là 2), `node_notready_after_s` khoảng 30–40, `replacement_running_after_s` = `none`, `COMPLETED`; 2 dòng `node_fault`, lần 2 lâu hơn hẳn lần 1 (khoảng 380–410 s khi có 2 executor trên node, 136 s ở lần thử có 1 executor), checksum `-124742530850` bằng mốc.
+- **S61_2:** `kubectl get events --field-selector involvedObject.name=k3d-gh-agent-1 --sort-by=.lastTimestamp` và `kubectl get nodes`. Đúng: `NodeNotSchedulable`, `NodeSchedulable`, `NodeNotReady`, rồi các dòng node khởi động lại (`Starting`, `NodeReady`…); cả 4 node `Ready`.
 - **Ảnh thêm:**
-  - `cat experiments/results/e5_node_timeline.txt` (kết quả đo chính thức): `executor_removed … heartbeat timed out` ở khoảng 141–146 s, `FetchFailed … ExecutorDeadException`, `never_ended_task`, `replacement executors registered after the kill: 0`.
-  - Biểu đồ `experiments/figures/e5b_node.svg`.
-- **Sau đó:** xoá file tạm `rm experiments/results/e5_node_shot*` (không commit). Kiểm tra `kubectl get nodes` cả 4 node `Ready`, rồi bật lại Trino.
+  - S61_3: `cat experiments/results/e5_node_timeline.txt` (kết quả đo chính thức): `executor_removed … heartbeat timed out` ở khoảng 141–146 s, `FetchFailed … ExecutorDeadException`, `never_ended_task`, `replacement executors registered after the kill: 0`.
+  - S61_4: biểu đồ `experiments/figures/e5b_node.svg`.
+- **Sau đó:** xoá file tạm `rm experiments/results/e5_node_shot*` (không commit) và `kubectl -n processing delete sparkapplication e5-node-shot-r1`, rồi bật lại Trino.
 - **Điền vào:** 8.5 E5b.
 
 ### 8.6 E6: execution plan
 
 | # | Lệnh / thao tác | Kết quả đúng | Điền vào |
 |---|---|---|---|
-| S55 | History Server, app `e6-base`, tab **SQL / DataFrame**, query ID 12 (lần chạy 3; tên query chỉ là `sql at NativeMethodAccessorImpl.java:0`, nên tìm theo ID) | Sơ đồ DAG có 3 khối Exchange, các khối AQEShuffleRead và khối AppendData (ghi Iceberg) | 8.6 |
+| S55 (2 ảnh) | History Server, app `e6-base`, tab **SQL / DataFrame**, query 12 (lần chạy 3). Query 12 là truy vấn con của query 11 nên không có dòng riêng: ở dòng ID 11, cột **Sub Execution IDs**, bấm số 12 (hoặc mở `…/SQL/execution/?id=12`). Sơ đồ cao khoảng 5.000 px nên chụp 2 ảnh (cách chụp: `docs/screenshots-lo-trinh.md`, chú thích dưới bảng S55–S58) | S55_1: đoạn sơ đồ ở zoom 67%, `HashAggregate` → `Exchange` → `AQEShuffleRead` (chỗ cắt stage). S55_2: bấm **Details** dưới sơ đồ, cây `== Final Plan ==` có 3 `Exchange`, 3 `AQEShuffleRead`, `AppendData` (ghi Iceberg) | 8.6 |
 | S56 | Cùng app, tab **Stages**, bấm stage 34, phần *Summary Metrics* | Duration Median và Max gần bằng nhau (không skew) | 8.6 |
-| S57 | `grep -n -A3 "^([0-9]*) Exchange" experiments/results/e6_base_final_plan.txt` | 3 Exchange (5), (10), (15) với khoá `event_date, repo_id, …` / `event_date, repo_id` / `repo_id` | 8.6 |
-| S58 | History Server, app `e6-prefilter`, tab **SQL / DataFrame**, query ID 12 | DAG có **hai** khối Scan `lake.silver.events` và một BroadcastHashJoin LeftSemi | 8.6 |
+| S57 | `grep -n -A3 "^([0-9]*) Exchange" experiments/results/e6_base_final_plan.txt \| head -14` (file có cả Final Plan và Initial Plan; 14 dòng đầu thuộc Final Plan) | 3 Exchange (5), (10), (15) với khoá `event_date, repo_id, …` / `event_date, repo_id` / `repo_id` | 8.6 |
+| S58 (2 ảnh) | History Server, app `e6-prefilter`, tab **SQL / DataFrame**, query 12 (cách mở và cách chụp như S55) | S58_1: chỗ `BroadcastExchange` và `AQEShuffleRead` cùng đi vào `BroadcastHashJoin`. S58_2: **Details**, cây `== Final Plan ==` có `BroadcastHashJoin LeftSemi BuildRight` và **hai** `BatchScan lake.silver.events` | 8.6 |
 | S59 | Mở `experiments/figures/e6_variants.svg` | base 9,06 s, prefilter 13,58 s | 8.6 |
 
 ### 8.7 Trino 1 pod và 2 worker
 
 ### S62. Trino có 2 worker trên 2 node
+- **Chụp 2 ảnh** (chi tiết: `docs/screenshots-lo-trinh.md`, bước 5.5): S62_1 = `kubectl -n serving get pods -o wide` và `system.runtime.nodes`; S62_2 = `trino_workers.csv` và Fragment 4 của `trino_workers_a02.explain.txt`.
 - **Chạy ở:** Ubuntu, Spark không chạy. Khoảng 5 phút. Chỉ đổi cấu hình rồi trả về; không chạy `run_trino_workers.sh`, vì script này ghi thêm dòng vào `trino_workers.csv`.
 - **Lệnh:**
   ```bash
@@ -425,7 +420,7 @@ S41, S42 đọc bảng `lake.exp.e3_*`; chụp trước khi các bảng này b�
   - `system.runtime.nodes` có 3 dòng, 1 dòng `coordinator = true`, cả 3 `active`.
   - CSV có 24 dòng `ok`; trung vị A2: 19,9 s (single) và 20,5 s (workers).
   - Lệnh cuối trả Trino về 1 pod.
-- **Ảnh thêm:** `grep -E "Fragment 4|Tasks count" experiments/results/trino_workers_a02.explain.txt | head -4`: `Tasks count: 2`, mỗi task khoảng 58,9M dòng.
+- **Ảnh thêm:** `grep -A2 "Fragment 4" experiments/results/trino_workers_a02.explain.txt | cut -c1-150`: `Input: 117726613 rows`, `per task: avg.: 58863306.50`, `Tasks count: 2`.
 - **Điền vào:** 8.7.
 
 ---
@@ -433,6 +428,6 @@ S41, S42 đọc bảng `lake.exp.e3_*`; chụp trước khi các bảng này b�
 ## 9. Sau khi chụp
 
 - Kiểm tra đủ S01–S63 trong `docs/screenshots/` (S04, phần thêm của S10 và ảnh `check_day` của S20 là tuỳ chọn).
-- Xoá file tạm: `rm -f experiments/results/e5_shot* experiments/results/e5_node_shot*`.
+- Xoá file tạm: `rm -f experiments/results/e5_shot* experiments/results/e5_node_shot*` và `kubectl -n processing delete sparkapplication e5-shot-fault e5-node-shot-r1 --ignore-not-found`.
 - Bật lại Trino nếu đã tắt: `kubectl -n serving scale deploy/trino-coordinator --replicas=1`.
 - Ghi lại những ảnh có kết quả khác với cột "Kết quả đúng" để kiểm tra và sửa báo cáo nếu cần.

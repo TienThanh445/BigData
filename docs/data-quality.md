@@ -12,7 +12,7 @@ Mỗi mục dưới đây ghi rõ lệnh và file kết quả để chạy lại
 |---|---|---|
 | Raw và manifest theo ngày | `bash scripts/check_ingest.sh 2025-03-03 2025-03-23` | `docs/data/ingest_2025-03-03_2025-03-23.txt` |
 | Bronze = manifest, quarantine, bronze vs silver, bảng typed | `kubectl -n serving exec -i deploy/trino-coordinator -- trino --output-format=ALIGNED < scripts/check_backfill.sql` | `docs/data/backfill_check_2025-03.txt` |
-| Null, trùng, thời gian, bot, đổi tên, field bị bỏ | `kubectl -n serving exec -i deploy/trino-coordinator -- trino --output-format=ALIGNED < scripts/data_quality.sql 2>/dev/null` (khoảng 6–8 phút) | `docs/data/data_quality_2025-03.txt` |
+| Null, trùng, thời gian, bot, đổi tên, field bị bỏ | `kubectl -n serving exec -i deploy/trino-coordinator -- trino --output-format=ALIGNED < scripts/data_quality.sql 2>/dev/null` (khoảng khoảng 10 phút) | `docs/data/data_quality_2025-03.txt` |
 | Tỷ lệ null từng cột, field có điều kiện | `... < scripts/schema_profile.sql` (khoảng 2–3 phút) | `docs/data/schema_profile_2025-03.txt` |
 
 ## 1. Đầy đủ của dữ liệu raw
@@ -21,7 +21,7 @@ Mỗi mục dưới đây ghi rõ lệnh và file kết quả để chạy lại
 |---|---|
 | File giờ cần có | 21 ngày × 24 = 504 |
 | File có trong `gharchive-raw` | **504**, không giờ nào `missing`, `error` hay `conflict` |
-| Dung lượng | 50,43 GiB gz |
+| Dung lượng | 50,42 GiB gz |
 | Số dòng (event) theo manifest | 117.726.695 |
 | File gzip hỏng | 0: downloader giải nén toàn bộ từng file để đếm dòng trước khi tải lên |
 | Tải thiếu | 0: kích thước từng file khớp với HTTP HEAD của nguồn |

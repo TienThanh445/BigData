@@ -3,7 +3,7 @@
 Mining the global open-source ecosystem from raw GH Archive files:
 Ingestion → MinIO (raw, immutable) → Iceberg (bronze/silver/gold) → Spark on Kubernetes → Trino → Superset.
 
-Dữ liệu: 21 ngày GH Archive 2025-03-03 → 2025-03-23, 504 file giờ, 50,43 GiB gz, 117.726.695 event. **Người mới đọc `docs/overview.md` trước**: đề yêu cầu gì, đã làm gì, chỗ nào khác với đề và vì sao. Phân công công việc của nhóm và tài liệu riêng cho từng thành viên: `docs/team/`. Tài liệu chính: `docs/architecture.md` (kiến trúc, quy mô dữ liệu), `docs/event-schema.md`, `docs/transformation-spec.md`, `docs/data-quality.md`, `docs/analytics.md` (A1–A9), `docs/experiments.md` (E1–E6).
+Dữ liệu: 21 ngày GH Archive 2025-03-03 → 2025-03-23, 504 file giờ, 50,42 GiB gz, 117.726.695 event. **Người mới đọc `docs/overview.md` trước**: đề yêu cầu gì, đã làm gì, chỗ nào khác với đề và vì sao. Phân công công việc của nhóm và tài liệu riêng cho từng thành viên: `docs/team/`. Tài liệu chính: `docs/architecture.md` (kiến trúc, quy mô dữ liệu), `docs/event-schema.md`, `docs/transformation-spec.md`, `docs/data-quality.md`, `docs/analytics.md` (A1–A9), `docs/experiments.md` (E1–E6).
 
 ## Cấu trúc repo
 
@@ -90,7 +90,7 @@ kubectl -n serving exec -it deploy/trino-coordinator -- trino --execute "SELECT 
 ```bash
 kubectl apply -f ingestion/k8s/download-2025-03.yaml
 kubectl -n orchestration logs -f job/download-2025-03
-bash scripts/check_ingest.sh 2025-03-03 2025-03-23       # đúng: TOTAL objects=504 raw=50.43 GiB lines=117726695
+bash scripts/check_ingest.sh 2025-03-03 2025-03-23       # đúng: TOTAL objects=504 raw=50.42 GiB lines=117726695
 ```
 
 Muốn thử nhanh với 1 ngày: `ingestion/k8s/download-test-2025-03-12.yaml` (khoảng 10 phút).

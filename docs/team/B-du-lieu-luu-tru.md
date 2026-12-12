@@ -81,7 +81,7 @@ lake.silver.{push, pull_request, issues, issue_comment, fork, watch}_events
 
 | Nội dung | Số | Nguồn |
 |---|---|---|
-| Dữ liệu | 21 ngày, 117.726.695 event, 50,43 GiB gz; 15 loại event, PushEvent 64,79 % | `docs/data/ingest_…txt`, `schema_profile_2025-03.txt` |
+| Dữ liệu | 21 ngày, 117.726.695 event, 50,42 GiB gz; 15 loại event, PushEvent 64,79 % | `docs/data/ingest_…txt`, `schema_profile_2025-03.txt` |
 | Ngày mẫu 12/03 | 2,73 GiB gz, 20,3 GiB giải nén (nén 7,4×), 6.005.191 event | `docs/data/sample_2025-03-12.txt` |
 | Bronze → silver | 117.726.695 → 117.726.613 (82 dòng trùng, 78 id; mọi bản trùng giống hệt nhau trong cùng file giờ) | `backfill_check_2025-03.txt`, `data-quality.md` mục 3 |
 | Dung lượng | bronze 36,92 GB; silver.events 2,23 GB (~6 % bronze); push_events 5,84 GB | `transformation-spec.md` mục 6 |
@@ -108,7 +108,7 @@ Ubuntu, gốc repo, Trino bật, đã định nghĩa hàm `trino` theo `docs/scr
    trino --execute "SELECT * FROM lake.silver.pull_request_events WHERE event_id = <event_id vừa thấy>"
    ```
 4. Khớp số dòng các tầng: `trino < scripts/check_day.sql` (1 ngày) và S15 `trino < scripts/check_backfill.sql` (21 ngày).
-5. Chất lượng dữ liệu: S10 (`schema_profile.sql`, 2–3 phút), S16 (`data_quality.sql`, 6–8 phút).
+5. Chất lượng dữ liệu: S10 (`schema_profile.sql`, 2–3 phút), S16 (`data_quality.sql`, khoảng 10 phút).
 6. E1, E3: đọc `experiments/results/e1.csv`, `e1_sizes.csv`, `e1_read.csv`, `e3_files.txt`, `e3_scan.csv` bằng `column -s, -t < …`; chạy lại một `EXPLAIN ANALYZE` của E3 (lệnh S42) và chỉ ra dòng `Input: … rows` và số split.
 
 Không chạy lại `run_e1.sh` (27 phút) hay `run_e3.sh`: các script này ghi đè kết quả đang dùng trong báo cáo.

@@ -19,4 +19,4 @@
 2025-03-21 objects=24 raw=2.56 GiB lines=5671306 manifest: 24 "status": "ok" 
 2025-03-22 objects=24 raw=1.63 GiB lines=4806313 manifest: 24 "status": "ok" 
 2025-03-23 objects=24 raw=1.63 GiB lines=4820949 manifest: 24 "status": "ok" 
-TOTAL objects=504 raw=50.43 GiB lines=117726695
+TOTAL objects=504 raw=50.42 GiB lines=117726695
