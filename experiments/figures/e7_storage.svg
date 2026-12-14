@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns='http://www.w3.org/2000/svg' width='620' height='340' viewBox='0 0 620 340'>
+<rect width='620' height='340' fill='#ffffff'/>
+<text x='20.0' y='28.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='16' fill='#191919' text-anchor='start' font-weight='600'>E7 — Dung lượng bảng thực chiếm trong MinIO sau từng bước</text>
+<text x='20.0' y='48.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='12' fill='#666666' text-anchor='start' font-weight='normal'>MB, gồm file dữ liệu và metadata của mọi snapshot còn giữ; nguồn: e7_storage.csv</text>
+<line x1='70' x2='590' y1='280.0' y2='280.0' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='284.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>0,00</text>
+<line x1='70' x2='590' y1='217.3' y2='217.3' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='221.3' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>1000</text>
+<line x1='70' x2='590' y1='154.7' y2='154.7' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='158.7' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>2000</text>
+<line x1='70' x2='590' y1='92.0' y2='92.0' stroke='#e5e5e5' stroke-width='1'/>
+<text x='64.0' y='96.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#666666' text-anchor='end' font-weight='normal'>3000</text>
+<path d='M102.5,280.0 V225.7 Q102.5,221.7 106.5,221.7 H163.5 Q167.5,221.7 167.5,225.7 V280.0 Z' fill='#257de0'/>
+<text x='135.0' y='215.7' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>930</text>
+<text x='135.0' y='298.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>168 lần ghi</text>
+<text x='135.0' y='312.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>theo giờ</text>
+<path d='M232.5,280.0 V173.2 Q232.5,169.2 236.5,169.2 H293.5 Q297.5,169.2 297.5,173.2 V280.0 Z' fill='#257de0'/>
+<text x='265.0' y='163.2' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>1769</text>
+<text x='265.0' y='298.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>sau</text>
+<text x='265.0' y='312.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>binpack</text>
+<path d='M362.5,280.0 V130.1 Q362.5,126.1 366.5,126.1 H423.5 Q427.5,126.1 427.5,130.1 V280.0 Z' fill='#257de0'/>
+<text x='395.0' y='120.1' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>2456</text>
+<text x='395.0' y='298.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>sau sort</text>
+<text x='395.0' y='312.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>repo_id</text>
+<path d='M492.5,280.0 V239.8 Q492.5,235.8 496.5,235.8 H553.5 Q557.5,235.8 557.5,239.8 V280.0 Z' fill='#257de0'/>
+<text x='525.0' y='229.8' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>705</text>
+<text x='525.0' y='298.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>sau</text>
+<text x='525.0' y='312.0' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='11' fill='#191919' text-anchor='middle' font-weight='normal'>expire</text>
+</svg>

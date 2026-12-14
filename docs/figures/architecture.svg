@@ -14,7 +14,7 @@
 
   <!-- cluster -->
   <rect x="170" y="20" width="920" height="560" rx="12" fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="7 5"/>
-  <text x="186" y="572" font-size="13" fill="#333333">Cụm Kubernetes k3d: 1 server + 3 agent (k3s v1.31.5), chạy trong WSL2 (12 CPU, 20 GB RAM) trên laptop máy A</text>
+  <text x="186" y="572" font-size="13" fill="#333333">Cụm Kubernetes k3d: 1 server + 3 agent (k3s v1.31.5), chạy trong WSL2 (12 CPU, 20 GB RAM) trên một laptop</text>
 
   <!-- namespace lanes -->
   <rect x="185" y="55" width="160" height="495" rx="8" fill="#f7f7f7" stroke="#e0e0e0"/>

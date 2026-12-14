@@ -34,9 +34,9 @@
 | Dashboard | Superset 4.1.2 | 2 trang trên bảng gold | 768 Mi / 2 Gi | `infra/superset/` |
 
 Vì sao chọn như vậy:
-- **Kubernetes trên một máy (k3d nhiều node)**: 3 máy của nhóm không chung mạng LAN và nhóm không có cloud hay máy lab. k3d vẫn cho cụm Kubernetes thật (4 node, Spark Operator, Service, PVC), nhưng các node dùng chung CPU, RAM và đĩa của một máy. Hạn chế này ảnh hưởng tới E4 (scale-out) và được phân tích trong `docs/experiments.md`.
+- **Kubernetes trên một máy (k3d nhiều node)**: k3d chạy Kubernetes thật (4 node, Spark Operator, Service, PVC); pod executor được xếp lên các node khác nhau và có thể tắt hẳn một node để thử chịu lỗi. Cả cụm dựng lại bằng một file cấu hình, chuyển sang cụm nhiều máy hay cloud không cần sửa manifest hay code. Giới hạn: các node dùng chung CPU, RAM và đĩa của một máy. Hạn chế này ảnh hưởng tới E4 (scale-out) và được phân tích trong `docs/experiments.md`.
 - **Iceberg JDBC catalog trên Postgres** thay cho Hive Metastore: bớt một dịch vụ, Spark và Trino đều đọc cùng catalog `lake`.
-- **Trino 1 pod** và **Spark không chạy cùng lúc với Trino**: RAM của WSL (20 GB) không đủ cho cả hai. Các script backfill và thí nghiệm tự scale Trino về 0. Cấu hình 1 coordinator + 2 worker (`infra/trino/values-workers.yaml`) đã được đo thử: truy vấn chạy phân tán trên 2 node nhưng không nhanh hơn, vì mọi node dùng chung CPU của một máy (`docs/experiments.md`, mục Trino). Vì vậy giữ 1 pod.
+- **Trino 1 pod** và **Spark không chạy cùng lúc với Trino**: hai bên không cần chạy song song, nên một pod coordinator kiêm worker đủ cho truy vấn và dashboard, cấu hình đơn giản. Các script backfill và thí nghiệm tự scale Trino về 0. Cấu hình 1 coordinator + 2 worker (`infra/trino/values-workers.yaml`) đã được đo thử: truy vấn chạy phân tán trên 2 node nhưng không nhanh hơn, vì mọi node dùng chung CPU của một máy (`docs/experiments.md`, mục Trino). Vì vậy giữ 1 pod.
 - **Kubernetes Job + script backfill** thay cho Airflow: luồng chỉ có 4 bước tuần tự theo ngày, mỗi bước idempotent, nên một script là đủ; bớt được một dịch vụ nặng.
 - Image chính thức của MinIO và Bitnami không còn trên Docker Hub (kiểm tra 30/11/2026), nên dùng `bitnamilegacy/minio` và `postgres:16.4` với manifest tự viết.
 

@@ -1,7 +1,7 @@
 # Báo cáo chất lượng dữ liệu (2025-03-03 → 2025-03-23)
 
 Tóm tắt: dữ liệu tải về đủ và nguyên vẹn (504/504 file giờ, không dòng JSON hỏng). Vấn đề thật sự gặp phải:
-- 82 dòng trùng `event_id`, đã khử ở silver;
+- 82 dòng trùng `event_id`, đã bỏ ở silver;
 - khoảng một phần tư số event do bot sinh ra, và có những tài khoản tự động không mang hậu tố `[bot]`;
 - 1,4 % repo đổi tên trong kỳ;
 - vài nghìn event PR có trạng thái lệch với hành động.

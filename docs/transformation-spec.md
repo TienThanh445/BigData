@@ -12,7 +12,7 @@ MinIO gharchive-raw/year=Y/month=MM/day=DD/Y-MM-DD-H.json.gz      (raw, bất bi
 MinIO lakehouse/ops/ingest_manifest/date=D/hour=H.json            (manifest từng file)
    │  jobs/bronze/load_day.py
    ▼
-lake.bronze.gh_events  (+ lake.bronze.quarantine)                  phong bì tách cột, payload giữ nguyên chuỗi
+lake.bronze.gh_events  (+ lake.bronze.quarantine)                  trường chung tách cột, payload giữ nguyên chuỗi
    │  jobs/silver/events.py              │  jobs/silver/typed.py
    ▼                                     ▼
 lake.silver.events                     lake.silver.{push,pull_request,issues,issue_comment,fork,watch}_events
@@ -45,7 +45,7 @@ Manifest được giữ dạng file JSON, không nạp thành bảng Iceberg `op
 File: `jobs/bronze/load_day.py`. Đơn vị xử lý: 1 ngày raw D (24 file).
 
 1. Đọc 24 file của ngày D dạng text, mỗi dòng là một event.
-2. Parse **chỉ phong bì** bằng `from_json` với schema tường minh. `payload` khai báo là `StringType`, nên JSON con được giữ nguyên văn và không có bước suy luận schema nào.
+2. Parse **chỉ các trường chung** bằng `from_json` với schema tường minh. `payload` khai báo là `StringType`, nên JSON con được giữ nguyên văn và không có bước suy luận schema nào.
 3. Dòng hợp lệ (có đủ `id`, `type`, `created_at`) ghi vào bronze. Dòng không hợp lệ ghi vào `lake.bronze.quarantine` với lý do.
 4. Ghi đè partition `source_date = D` (`overwritePartitions()`), nên chạy lại một ngày không sinh trùng.
 5. Đối chiếu: số dòng bronze + quarantine phải bằng tổng `lines` trong manifest của ngày D. Job in `check=OK` hoặc `MISMATCH`.
@@ -76,7 +76,7 @@ Bố cục vật lý:
 File: `jobs/silver/events.py`. Đơn vị xử lý: ngày D theo `created_at` (UTC).
 
 1. Lấy các dòng bronze có `created_at` thuộc [D, D+1). Vì vậy phải chạy sau khi bronze đã có cả ngày D và D+1.
-2. Khử trùng theo `event_id` (`dropDuplicates`). Các bản trùng giống hệt nhau, nên giữ bản nào cũng như nhau (xem `docs/data-quality.md`).
+2. Bỏ dòng trùng theo `event_id` (`dropDuplicates`). Các bản trùng giống hệt nhau, nên giữ bản nào cũng như nhau (xem `docs/data-quality.md`).
 3. Bỏ `payload` và các cột truy vết, thêm cột dẫn xuất.
 4. Ghi đè partition ngày D.
 
@@ -92,7 +92,7 @@ Bố cục: partition `days(created_at)`, `WRITE ORDERED BY repo_id` (phân ph�
 
 ## 5. Silver theo loại event (6 bảng)
 
-File: `jobs/silver/typed.py`, schema payload: `jobs/silver/schemas.py`. Mỗi ngày D, mỗi loại: lọc bronze theo `event_type` → khử trùng `event_id` → `from_json(payload, schema)` → chọn cột → ghi đè partition D.
+File: `jobs/silver/typed.py`, schema payload: `jobs/silver/schemas.py`. Mỗi ngày D, mỗi loại: lọc bronze theo `event_type` → bỏ dòng trùng `event_id` → `from_json(payload, schema)` → chọn cột → ghi đè partition D.
 
 Schema payload viết tay, chỉ khai báo các field mà phân tích dùng. Danh sách field được chọn từ schema suy luận trên **mẫu 1 giờ** (`scripts/print_payload_schemas.py` → `docs/data/payload_schemas_2025-03-12-15.txt`), không bao giờ suy luận trên toàn bộ dữ liệu. `from_json` bỏ qua field không khai báo, nên GitHub thêm field không làm hỏng job, còn field bị bỏ thì chỉ thành null.
 
@@ -138,7 +138,7 @@ Bỏ payload, `silver.events` chỉ còn khoảng 6 % dung lượng của bronze
 
 File: `jobs/gold/build.py`. Mỗi lần chạy dựng lại toàn bộ bằng `CREATE OR REPLACE TABLE`, nên chạy lại cho cùng kết quả. Thứ tự dựng có ý nghĩa: `repo_growth_daily` đọc `repo_daily_activity`, `community_metric` đọc `issue_response`. Số dòng lấy từ `docs/data/gold_build.txt`.
 
-| Bảng | Hạt (1 dòng =) | Nguồn | Quy tắc chính | Số dòng |
+| Bảng | Mỗi dòng là | Nguồn | Quy tắc chính | Số dòng |
 |---|---|---|---|---|
 | `daily_summary` | ngày | `silver.events` | `events`, `bot_events`, `active_repos` (repo khác nhau), `actors`, `human_actors` (actor có `is_bot = false`), `bot_actors` | 21 |
 | `event_type_hourly` | giờ UTC × loại event | `silver.events` | `hour_ts = date_trunc('HOUR', created_at)`, `dow_sun1` (1 = Chủ nhật), `events`, `bot_events` | 7.560 |

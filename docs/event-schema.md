@@ -1,6 +1,6 @@
 # Schema sự kiện GH Archive (dữ liệu 2025-03-03 → 2025-03-23)
 
-Mỗi file GH Archive là một giờ UTC, nén gzip, mỗi dòng là một JSON event của GitHub Events API. Tài liệu này mô tả cấu trúc của JSON đó: phần phong bì chung, payload của từng loại event, field nào nhóm giữ lại, tỷ lệ null đo trên toàn bộ 117,7 triệu event, và thay đổi schema theo thời gian. Cách các field được biến đổi qua từng tầng: `docs/transformation-spec.md`.
+Mỗi file GH Archive là một giờ UTC, nén gzip, mỗi dòng là một JSON event của GitHub Events API. Tài liệu này mô tả cấu trúc của JSON đó: phần trường chung, payload của từng loại event, field nào nhóm giữ lại, tỷ lệ null đo trên toàn bộ 117,7 triệu event, và thay đổi schema theo thời gian. Cách các field được biến đổi qua từng tầng: `docs/transformation-spec.md`.
 
 Nguồn số liệu và lệnh chạy lại:
 
@@ -11,9 +11,9 @@ Nguồn số liệu và lệnh chạy lại:
 | Field cấp 1 của payload 9 loại event không có bảng riêng (ngày 2025-03-12) | `scripts/schema_profile.sql` truy vấn 6 | `docs/data/schema_profile_2025-03.txt` |
 | Field bị GitHub bỏ từ 10/2025 | `scripts/data_quality.sql` truy vấn 9; `docs/architecture.md` mục 2 | `docs/data/data_quality_2025-03.txt` |
 
-## 1. Phong bì chung
+## 1. Các trường chung
 
-Mọi event có cùng phong bì (theo `printSchema` trên mẫu; tỷ lệ null đo trên bronze, 117.726.695 dòng):
+Mọi event có cùng các trường chung (theo `printSchema` trên mẫu; tỷ lệ null đo trên bronze, 117.726.695 dòng):
 
 | Field JSON | Kiểu JSON | Ý nghĩa | Giữ ở bronze thành | Null / thiếu |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ Mọi event có cùng phong bì (theo `printSchema` trên mẫu; tỷ lệ null 
 
 ## 2. Các loại event và nơi lưu
 
-15 loại event trong 21 ngày (sau khử trùng, `silver.events`):
+15 loại event trong 21 ngày (sau khi bỏ dòng trùng, `silver.events`):
 
 | Loại | Event | % | % do bot | Payload được tách vào |
 |---|---|---|---|---|

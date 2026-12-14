@@ -1,6 +1,6 @@
 # Kết quả phân tích A1–A9
 
-Dữ liệu: `lake.silver.*` và `lake.gold.*`, gồm 21 ngày từ 2025-03-03 đến 2025-03-23. Tổng cộng 117.726.613 event sau khi khử trùng.
+Dữ liệu: `lake.silver.*` và `lake.gold.*`, gồm 21 ngày từ 2025-03-03 đến 2025-03-23. Tổng cộng 117.726.613 event sau khi bỏ dòng trùng.
 Chạy lần cuối ngày 02/12/2026 trên Trino 476 (1 pod, mỗi truy vấn tối đa 8 GB).
 
 Cách chạy lại:
@@ -131,8 +131,9 @@ Cách tính:
 
 Kết quả chính:
 - Hầu hết đỉnh z là **đợt tăng sao trong 1 ngày**. Ví dụ: suitenumerique/docs ngày 16/03 có 2.195 actor so với baseline 6,1, trong đó 2.176 là sao (z = 541). kern/filepizza và ocrmypdf/OCRmyPDF cũng vậy. Kiểu đợt tăng này khớp với việc repo lên trang tin hoặc mạng xã hội.
-- session-foundation/session-desktop ngày 20/03 có 983 issue mở trong 1 ngày. Đây là đợt tràn issue, không phải tăng sao; A9 cũng bắt gặp repo này.
-- A8b (repo mới nổi): microsoft/typescript-go và openai/openai-agents-python cùng nổi ngày 11/03. Đúng hôm đó hai dự án được công bố, nên đây là một cách kiểm chứng bên ngoài.
+- session-foundation/session-desktop ngày 20/03 có 983 event "mở issue" trong 1 ngày. Kiểm chứng (`docs/data/analytics-check.md`) cho thấy đây **không phải đợt mở issue hàng loạt** mà là đợt chuyển issue khi Session dời repo từ `oxen-io` sang `session-foundation`: issue tạo từ 12/2018 đến 11/03/2025, GH Archive ghi lại thành `opened`. Đỉnh z này là nhiễu của dữ liệu.
+- A8b (repo mới nổi): microsoft/typescript-go và openai/openai-agents-python cùng nổi ngày 11/03. Đúng hôm đó hai dự án được công bố, nên đây là một cách kiểm chứng bên ngoài. ai-dynamo/dynamo nổi ngày 18/03, đúng ngày NVIDIA công bố Dynamo.
+- Đỉnh sao của suitenumerique/docs, kern/filepizza, ZachGoldberg/Startup-CTO-Handbook, Devolutions/IronRDP khớp với bài lên Hacker News đúng ngày. Hai repo "bot giao dịch" nhận sao từ hàng trăm tài khoản trong khi chỉ một người push (vj013il/abyss-trader-pro, othmerinqw/Solana_Trading_Mev-Bot) nay đã bị xoá: dấu hiệu sao ảo.
 - Hạn chế: 7 ngày đầu (03–09/03) chỉ dùng làm baseline. Vì vậy OpenManus, với đỉnh 07/03, không xuất hiện trong A8.
 
 ### A8c. Tách theo loại hoạt động: người đóng góp và người gắn sao (thêm 10/12/2026)
@@ -145,7 +146,7 @@ Baseline vẫn là 7 ngày trước, chỉ xét ngày có giá trị ≥ 10, và
 
 Kết quả chính:
 - **Theo người gắn sao:** 14/15 repo đã có trong top 25 của A8 (suitenumerique/docs z = 911, kern/filepizza, Devolutions/IronRDP, ocrmypdf/OCRmyPDF…). A8 thực chất đang xếp hạng các đợt tăng sao.
-- **Theo người đóng góp:** chỉ 1/15 repo có trong top 25 của A8 (session-foundation/session-desktop, z = 140 với 354 người, gần như toàn là mở issue). Danh sách này gồm 2 nhóm:
+- **Theo người đóng góp:** chỉ 1/15 repo có trong top 25 của A8 (session-foundation/session-desktop, z = 140 với 354 người, gần như toàn là mở issue; thực chất là issue chuyển repo, xem A8). Danh sách này gồm 2 nhóm:
   - **Repo môn học, bài tập lớp:** csuet/AdvProg_AY2425, woowacourse/java-janggi, nowshadcv/OOP-LAB-2024-2026-Batch, CCTC-CCS-PROG-I-2024-2025/BSIT-I-A… Nhiều sinh viên cùng nộp bài bằng PR trong một ngày, ví dụ csuet/AdvProg_AY2425 ngày 12/03 có 69 người mở PR, woowacourse/java-janggi ngày 20/03 có 71 người.
   - **Đợt người dùng vào bình luận issue:** Flowseal/zapret-discord-youtube ngày 20/03 có 319 người bình luận issue (930 bình luận), ValveSoftware/csgo-osx-linux và home-assistant/operating-system cũng vậy. Thường là khi một bản cập nhật gây lỗi cho nhiều người dùng.
 - **Hai tín hiệu gần như tách biệt.** Repo tăng sao mạnh hầu như không có thêm người đóng góp trong cùng ngày (cột `other_value` chỉ 0–11). Repo tăng người đóng góp phần lớn có 0–6 người gắn sao; ngoại lệ là Flowseal (77) và home-assistant/operating-system (19).
@@ -187,14 +188,16 @@ Kết quả chính:
 | home-assistant/core | 0,60 | 2,55 | |
 | microsoft/vscode | 0,52 | 4,8 | |
 | stackblitz/bolt.new | 0,10 (759 issue) | | Cộng đồng lớn nhưng phần lớn issue không được trả lời |
-| Kas-tle/java2bedrock.sh, session-desktop | 0 | | Nhiều người mở nhưng không ai trả lời. Có thể issue được dùng như "form gửi yêu cầu", hoặc là đợt spam (khớp A8). Cần B kiểm chứng trên GitHub |
+| Kas-tle/java2bedrock.sh | 0 | | Đã kiểm chứng: issue là form yêu cầu chuyển đổi resource pack (tiêu đề kiểu "[Pack]: Titan"), chỉ `github-actions[bot]` trả lời. IRR72 = 0 đúng theo định nghĩa |
+| session-foundation/session-desktop | 0 | | Đã kiểm chứng: issue chuyển từ repo cũ, không phải issue mới, nên IRR72 = 0 là sai (xem hạn chế) |
 
 **Hạn chế:**
 - Chỉ thấy repo public.
 - Comment qua email hoặc phản hồi bằng label không được tính.
 - Bot không có `[bot]` trong login vẫn bị tính là người.
-- Issue mở ngày 21–23/03 bị bỏ để tránh kiểm duyệt dữ liệu thiếu (censoring).
+- Issue mở ngày 21–23/03 bị bỏ vì chưa đủ 72 giờ quan sát trước khi dữ liệu kết thúc (nếu giữ, các issue này dễ bị tính nhầm là không được phản hồi).
+- Issue chuyển từ repo khác bị tính là issue mới chưa được phản hồi: 4.031 trên 172.333 issue của repo eligible (2,3 %), ở 253 repo; 29 repo có từ một nửa số issue trở lên là loại này (`scripts/check_transferred_issues.sql` → `docs/data/transferred_issues.txt`). Cách sửa: chỉ tính issue có `issue_created_at` gần thời điểm event. Chưa sửa để giữ nguyên số liệu đã đưa vào báo cáo và dashboard.
 
-## Việc cho B: kiểm chứng trên GitHub
+## Kiểm chứng với nguồn ngoài (đã làm 13/12/2026)
 
-Lấy repo từ A4, A8, A8b và A9b. Mở trang GitHub để đối chiếu: repo có thật, số sao tăng hợp lý trong tháng 3/2025, có thông báo ra mắt, các issue spam. Ghi kết quả vào `docs/data/analytics-check.md`.
+18 repo từ A4, A8, A8b, A8c, A9b được đối chiếu với GitHub API, trang GitHub và Hacker News. Kết quả và lệnh chạy lại: `docs/data/analytics-check.md`.

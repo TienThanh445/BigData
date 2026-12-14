@@ -1,0 +1,50 @@
+# Cross-check of A4/A8/A8b/A9b, run 2026-12-13 16:55 UTC
+# GitHub numbers are as of the run date (see docstring of scripts/github_check.py).
+
+## 1. GitHub repo metadata
+repo                                 from     status created      stars  forks  GH Archive (peak day)
+microsoft/typescript-go              A8b      ok     2024-09-19   26027   1130  2025-03-11 first big day; 4569 actors
+openai/openai-agents-python          A8b      ok     2025-03-11   31199   5230  2025-03-11 first big day; 748 actors
+ai-dynamo/dynamo                     A8b      ok     2025-03-03    8687   1998  2025-03-18 first big day; 304 actors
+langmanus/langmanus                  A8b      404    -                -      -  2025-03-18 first big day; 712 actors
+othmerinqw/Solana_Trading_Mev-Bot    A8b      404    -                -      -  2025-03-18 first big day; 231 actors, 1697 events
+camel-ai/owl                         A4       ok     2025-03-03   20202   2283  2025-03-07 2434 stars that day
+browser-use/browser-use              A4       ok     2024-10-31  123369  13824  2025-03-11 1737 stars that day
+suitenumerique/docs                  A8       ok     2024-01-09   17030    719  2025-03-16 2176 stars that day (z = 541)
+kern/filepizza                       A8       ok     2015-02-25   10314    626  2025-03-12 558 stars that day (z = 299)
+ZachGoldberg/Startup-CTO-Handbook    A8       ok     2023-10-13   14249    805  2025-03-12 1197 stars that day (z = 117)
+ocrmypdf/OCRmyPDF                    A8       ok     2013-12-20   35562   2499  2025-03-21 1059 stars that day (z = 148)
+Devolutions/IronRDP                  A8       ok     2019-07-10    3393    390  2025-03-21 326 stars that day (z = 145)
+vj013il/abyss-trader-pro             A8       404    -                -      -  2025-03-20 200 stars, 0 forks, 0 pushes that day
+session-foundation/session-desktop   A8/A9b   ok     2024-10-24     623    122  2025-03-20 983 issues opened that day; IRR72 = 0
+oxen-io/session-desktop-temp         A8b/A9b  404    -                -      -  2025-03-20 1010 issues 03-03..20; IRR72 = 0
+Kas-tle/java2bedrock.sh              A9b      ok     2022-05-07     365    196             1302 issues 03-03..20, 389 openers; IRR72 = 0
+stackblitz/bolt.new                  A9b      ok     2024-09-24   16632  14854             759 issues 03-03..20; IRR72 = 0.096
+
+## 2. Hacker News stories linking to the repo (peak day -2d .. +1d, UTC)
+microsoft/typescript-go              peak 2025-03-11: 2 stories; top 2025-03-11T17:21Z, 130 points: Why Go?
+openai/openai-agents-python          peak 2025-03-11: 1 story; top 2025-03-11T17:19Z, 6 points: OpenAI Agents SDK
+ai-dynamo/dynamo                     peak 2025-03-18: 1 story; top 2025-03-18T20:44Z, 150 points: Nvidia Dynamo: A Datacenter Scale Distributed Inference Serving Framew
+langmanus/langmanus                  peak 2025-03-18: no story
+othmerinqw/Solana_Trading_Mev-Bot    peak 2025-03-18: no story
+camel-ai/owl                         peak 2025-03-07: no story
+browser-use/browser-use              peak 2025-03-11: no story
+suitenumerique/docs                  peak 2025-03-16: 1 story; top 2025-03-16T11:38Z, 1952 points: Docs – Open source alternative to Notion or Outline
+kern/filepizza                       peak 2025-03-12: 1 story; top 2025-03-12T12:08Z, 606 points: Peer-to-peer file transfers in the browser
+ZachGoldberg/Startup-CTO-Handbook    peak 2025-03-12: 1 story; top 2025-03-11T22:18Z, 649 points: The Startup CTO's Handbook
+ocrmypdf/OCRmyPDF                    peak 2025-03-21: no story
+Devolutions/IronRDP                  peak 2025-03-21: 1 story; top 2025-03-21T15:35Z, 545 points: IronRDP: a Rust implementation of Microsoft's RDP protocol
+vj013il/abyss-trader-pro             peak 2025-03-20: no story
+session-foundation/session-desktop   peak 2025-03-20: no story
+oxen-io/session-desktop-temp         peak 2025-03-20: no story
+
+## 3. Issue-flood repos: issues still on GitHub (search API)
+session-foundation/session-desktop  created 2025-03-20..2025-03-20: GH Archive 983 opened; on GitHub now 0, with >=1 comment 0
+Kas-tle/java2bedrock.sh  created 2025-03-03..2025-03-20: GH Archive 1302 opened; on GitHub now 1413, with >=1 comment 1410
+    #49310 '[Pack]: Titan' by FleaCraft, 1 comment(s)
+    #49309 '[Pack]: Titan' by FleaCraft, 1 comment(s)
+    #49308 '[Pack]: Titan' by FleaCraft, 1 comment(s)
+    commenters on #49310: github-actions[bot] (Bot)
+stackblitz/bolt.new  created 2025-03-03..2025-03-20: GH Archive 759 opened; on GitHub now 0, with >=1 comment 0
+
+# requests: GitHub core 18, GitHub search 6, Hacker News 15

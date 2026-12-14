@@ -1,0 +1,5 @@
+sparkapplication.sparkoperator.k8s.io/e7-expire created
+STATE=COMPLETED wall_s=45
+E7CALL mode=expire seconds=23.0 deleted_data_files_count=175 deleted_position_delete_files_count=0 deleted_equality_delete_files_count=0 deleted_manifest_files_count=238 deleted_manifest_lists_count=170 deleted_statistics_files_count=0
+E7STATE mode=expire files=7 partitions=7 bytes=686566845 rows=39099563 avg_file_mb=98.08 min_file_kb=82194.7 max_file_mb=105.6 snapshots=1 manifests=2
+RESULT job=e7.expire status=ok duration_s=24.0 rows_in=0 rows_out=39099563 seconds=23.0 mode=expire files=7 partitions=7 bytes=686566845 rows=39099563 avg_file_mb=98.08 min_file_kb=82194.7 max_file_mb=105.6 snapshots=1 manifests=2

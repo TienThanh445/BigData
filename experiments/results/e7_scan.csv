@@ -1,0 +1,17 @@
+query,step,input_rows,input_size,filtered,physical_input,splits
+one_day,appended,5874714,50.42MB,,13.53MB,24
+one_repo,appended,39099563,347.36MB,99.99%,117.89MB,168
+one_type,appended,39099563,1.16GB,99.00%,88.83MB,168
+full_agg,appended,39099563,852.65MB,,16.19MB,168
+one_day,binpack,5874714,50.42MB,,10.13MB,1
+one_repo,binpack,39099563,365.05MB,99.99%,49.60MB,7
+one_type,binpack,39099563,1.16GB,99.00%,49.61MB,7
+full_agg,binpack,39099563,852.65MB,,8.62MB,7
+one_day,sorted,5874714,50.42MB,,7.40MB,1
+one_repo,sorted,39099563,336.84MB,99.99%,29.48MB,7
+one_type,sorted,39099563,1.14GB,99.00%,29.48MB,7
+full_agg,sorted,39099563,852.65MB,,7.97MB,7
+one_day,expired,5874714,50.42MB,,7.40MB,1
+one_repo,expired,39099563,336.84MB,99.99%,29.48MB,7
+one_type,expired,39099563,1.14GB,99.00%,29.48MB,7
+full_agg,expired,39099563,852.65MB,,7.97MB,7

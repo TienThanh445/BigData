@@ -5,7 +5,7 @@
 Every chart shows the median of the 3 runs (bar or line) and each run as a small dot, so the spread
 (and the slow first run) stays visible. SVG inserts directly into Word (Insert > Pictures) and stays sharp.
 Charts: e1_sizes, e1_query_times, e3_bytes_read, e2_data_scale, e4_speedup, e4b_speedup, e5_recovery, e5b_node,
-e6_variants.
+e6_variants, e7_latency, e7_storage.
 """
 import csv
 import math
@@ -248,6 +248,20 @@ def main():
                 "giây, trung vị 3 lần (cột) và từng lần (chấm); cùng kết quả, cùng checksum; nguồn: e6.csv",
                 ["base", "prefilter"], [statistics.median(g6[(v,)]) for v in vs], [g6[(v,)] for v in vs], "s",
                 width=560)
+
+    # E7 compaction: Trino latency per maintenance step, and bytes the table occupies in MinIO
+    g7 = by(rows("e7.csv"), "query", "step")
+    steps = ["appended", "binpack", "sorted", "expired"]
+    snames = ["168 lần ghi theo giờ", "sau binpack", "sau sort repo_id", "sau expire"]
+    grouped_panels("e7_latency", "E7 — Latency Trino trước và sau compaction (tuần 03-03→09, 39,1M event)",
+                   "giây, trung vị 3 lần (cột) và từng lần (chấm); mỗi ô có thang riêng; nguồn: e7.csv",
+                   q3, snames, "s", lambda q, n: statistics.median(g7[(q, steps[snames.index(n)])]),
+                   lambda q, n: g7[(q, steps[snames.index(n)])])
+    st = {r["step"]: int(r["bytes"]) / 1e6 for r in rows("e7_storage.csv")}
+    single_bars("e7_storage", "E7 — Dung lượng bảng thực chiếm trong MinIO sau từng bước",
+                "MB, gồm file dữ liệu và metadata của mọi snapshot còn giữ; nguồn: e7_storage.csv",
+                ["168 lần ghi|theo giờ", "sau|binpack", "sau sort|repo_id", "sau|expire"],
+                [st[s] for s in steps], [[] for _ in steps], "", width=620)
 
 
 if __name__ == "__main__":

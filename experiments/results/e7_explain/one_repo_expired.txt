@@ -1,0 +1,46 @@
+                                                                                          Query Plan                                                                                           
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 476                                                                                                                                                                            
+ Queued: 433.53us, Analysis: 17.92ms, Planning: 39.66ms, Execution: 276.62ms                                                                                                                   
+ Fragment 1 [HASH]                                                                                                                                                                             
+     CPU: 6.72ms, Scheduled: 7.32ms, Blocked 1.76s (Input: 871.45ms, Output: 0.00ns), Input: 72 rows (1.96kB); per task: avg.: 72.00 std.dev.: 0.00, Output: 13 rows (368B)                    
+     Peak Memory: 1.75kB, Tasks count: 1; per task: max: 1.75kB                                                                                                                                
+     Output layout: [event_type, count]                                                                                                                                                        
+     Output partitioning: SINGLE []                                                                                                                                                            
+     Aggregate[type = FINAL, keys = [event_type]]                                                                                                                                              
+     │   Layout: [event_type:varchar, count:bigint]                                                                                                                                            
+     │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}                                                                                                                              
+     │   CPU: 3.00ms (0.80%), Scheduled: 3.00ms (0.55%), Blocked: 0.00ns (0.00%), Output: 13 rows (368B)                                                                                       
+     │   Input avg.: 9.00 rows, Input std.dev.: 36.85%                                                                                                                                         
+     │   count := count(count_0)                                                                                                                                                               
+     └─ LocalExchange[partitioning = HASH, arguments = [event_type::varchar]]                                                                                                                  
+        │   Layout: [event_type:varchar, count_0:bigint]                                                                                                                                       
+        │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                                          
+        │   CPU: 1.00ms (0.27%), Scheduled: 3.00ms (0.55%), Blocked: 889.00ms (50.51%), Output: 72 rows (1.96kB)                                                                               
+        │   Input avg.: 9.00 rows, Input std.dev.: 70.27%                                                                                                                                      
+        └─ RemoteSource[sourceFragmentIds = [2]]                                                                                                                                               
+               Layout: [event_type:varchar, count_0:bigint]                                                                                                                                    
+               CPU: 1.00ms (0.27%), Scheduled: 1.00ms (0.18%), Blocked: 871.00ms (49.49%), Output: 72 rows (1.96kB)                                                                            
+               Input avg.: 9.00 rows, Input std.dev.: 70.27%                                                                                                                                   
+                                                                                                                                                                                               
+ Fragment 2 [SOURCE]                                                                                                                                                                           
+     CPU: 366.63ms, Scheduled: 541.61ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 39099563 rows (336.84MB); per task: avg.: 39099563.00 std.dev.: 0.00, Output: 72 rows (1.96kB) 
+     Peak Memory: 3.14kB, Tasks count: 1; per task: max: 3.14kB                                                                                                                                
+     Output layout: [event_type, count_0]                                                                                                                                                      
+     Output partitioning: HASH [event_type]                                                                                                                                                    
+     Aggregate[type = PARTIAL, keys = [event_type]]                                                                                                                                            
+     │   Layout: [event_type:varchar, count_0:bigint]                                                                                                                                          
+     │   CPU: 6.00ms (1.61%), Scheduled: 5.00ms (0.91%), Blocked: 0.00ns (0.00%), Output: 72 rows (1.96kB)                                                                                     
+     │   Input avg.: 525.43 rows, Input std.dev.: 36.55%                                                                                                                                       
+     │   count_0 := count(*)                                                                                                                                                                   
+     └─ ScanFilterProject[table = lake:exp.e7_events$data@809512768060270930, filterPredicate = (repo_id = bigint '41881900')]                                                                 
+            Layout: [event_type:varchar]                                                                                                                                                       
+            Estimates: {rows: 39099563 (207.09MB), cpu: 542.68M, memory: 0B, network: 0B}/{rows: ? (?), cpu: 542.68M, memory: 0B, network: 0B}/{rows: ? (?), cpu: ?, memory: 0B, network: 0B}  
+            CPU: 362.00ms (97.05%), Scheduled: 537.00ms (97.81%), Blocked: 0.00ns (0.00%), Output: 3678 rows (72.34kB)                                                                         
+            Input avg.: 5585651.86 rows, Input std.dev.: 7.09%                                                                                                                                 
+            event_type := 2:event_type:varchar                                                                                                                                                 
+            repo_id := 9:repo_id:bigint                                                                                                                                                        
+            Input: 39099563 rows (336.84MB), Filtered: 99.99%, Physical input: 29.48MB, Physical input time: 213.14ms, Splits: 7, Splits generation wait time: 14.80ms                         
+                                                                                                                                                                                               
+                                                                                                                                                                                               
+(1 row)

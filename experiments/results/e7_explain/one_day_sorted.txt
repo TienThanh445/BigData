@@ -1,0 +1,103 @@
+                                                                                           Query Plan                                                                                            
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Trino version: 476                                                                                                                                                                              
+ Queued: 345.12us, Analysis: 18.85ms, Planning: 60.21ms, Execution: 707.00ms                                                                                                                     
+ Fragment 1 [SINGLE]                                                                                                                                                                             
+     CPU: 2.62ms, Scheduled: 2.60ms, Blocked 8.79s (Input: 4.13s, Output: 0.00ns), Input: 8 rows (144B); per task: avg.: 8.00 std.dev.: 0.00, Output: 1 row (18B)                                
+     Peak Memory: 1.06kB, Tasks count: 1; per task: max: 1.06kB                                                                                                                                  
+     Output layout: [count_0, count]                                                                                                                                                             
+     Output partitioning: SINGLE []                                                                                                                                                              
+     Project[]                                                                                                                                                                                   
+     │   Layout: [count_0:bigint, count:bigint]                                                                                                                                                  
+     │   Estimates: {rows: 1 (18B), cpu: 18, memory: 0B, network: 0B}                                                                                                                            
+     │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 1 row (18B)                                                                                            
+     │   Input avg.: 0.13 rows, Input std.dev.: 264.58%                                                                                                                                          
+     │   count := COALESCE(coalesce_expr, bigint '0')                                                                                                                                            
+     └─ LocalExchange[partitioning = ROUND_ROBIN]                                                                                                                                                
+        │   Layout: [count_0:bigint, coalesce_expr:bigint]                                                                                                                                       
+        │   Estimates: {rows: 1 (18B), cpu: 18, memory: 0B, network: 0B}                                                                                                                         
+        │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 4.14s (24.83%), Output: 1 row (18B)                                                                                         
+        │   Input avg.: 1.00 rows, Input std.dev.: 0.00%                                                                                                                                         
+        └─ Aggregate[type = FINAL]                                                                                                                                                               
+           │   Layout: [count_0:bigint, coalesce_expr:bigint]                                                                                                                                    
+           │   Estimates: {rows: 1 (18B), cpu: ?, memory: 18B, network: 0B}                                                                                                                      
+           │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 0.00ns (0.00%), Output: 1 row (18B)                                                                                      
+           │   Input avg.: 8.00 rows, Input std.dev.: 0.00%                                                                                                                                      
+           │   count_0 := count(count_1)                                                                                                                                                         
+           │   coalesce_expr := any_value(any_value)                                                                                                                                             
+           └─ LocalExchange[partitioning = SINGLE]                                                                                                                                               
+              │   Layout: [count_1:bigint, any_value:bigint]                                                                                                                                     
+              │   Estimates: {rows: ? (?), cpu: 0, memory: 0B, network: 0B}                                                                                                                      
+              │   CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 516.00ms (3.09%), Output: 8 rows (144B)                                                                               
+              │   Input avg.: 1.00 rows, Input std.dev.: 86.60%                                                                                                                                  
+              └─ RemoteSource[sourceFragmentIds = [2]]                                                                                                                                           
+                     Layout: [count_1:bigint, any_value:bigint]                                                                                                                                  
+                     CPU: 0.00ns (0.00%), Scheduled: 0.00ns (0.00%), Blocked: 4.13s (24.77%), Output: 8 rows (144B)                                                                              
+                     Input avg.: 1.00 rows, Input std.dev.: 86.60%                                                                                                                               
+                                                                                                                                                                                                 
+ Fragment 2 [HASH]                                                                                                                                                                               
+     CPU: 174.83ms, Scheduled: 182.44ms, Blocked 7.90s (Input: 3.96s, Output: 0.00ns), Input: 871653 rows (22.44MB); per task: avg.: 871653.00 std.dev.: 0.00, Output: 8 rows (144B)             
+     Peak Memory: 1.06kB, Tasks count: 1; per task: max: 4.34MB                                                                                                                                  
+     Output layout: [count_1, any_value]                                                                                                                                                         
+     Output partitioning: SINGLE []                                                                                                                                                              
+     Aggregate[type = PARTIAL]                                                                                                                                                                   
+     │   Layout: [count_1:bigint, any_value:bigint]                                                                                                                                              
+     │   CPU: 6.00ms (0.95%), Scheduled: 6.00ms (0.92%), Blocked: 0.00ns (0.00%), Output: 8 rows (144B)                                                                                          
+     │   Input avg.: 102813.50 rows, Input std.dev.: 0.18%                                                                                                                                       
+     │   count_1 := count(actor_id) (mask = gid_filter)                                                                                                                                          
+     │   any_value := any_value(inner) (mask = non_distinct_gid_filter)                                                                                                                          
+     └─ Project[]                                                                                                                                                                                
+        │   Layout: [non_distinct_gid_filter:boolean, gid_filter:boolean, actor_id:bigint, inner:bigint]                                                                                         
+        │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                                            
+        │   CPU: 9.00ms (1.43%), Scheduled: 12.00ms (1.84%), Blocked: 0.00ns (0.00%), Output: 822508 rows (17.26MB)                                                                              
+        │   Input avg.: 102813.50 rows, Input std.dev.: 0.18%                                                                                                                                    
+        │   non_distinct_gid_filter := (group = bigint '0')                                                                                                                                      
+        │   gid_filter := (group = bigint '1')                                                                                                                                                   
+        └─ Aggregate[type = FINAL, keys = [actor_id, group]]                                                                                                                                     
+           │   Layout: [actor_id:bigint, group:bigint, inner:bigint]                                                                                                                             
+           │   Estimates: {rows: ? (?), cpu: ?, memory: ?, network: 0B}                                                                                                                          
+           │   CPU: 116.00ms (18.44%), Scheduled: 119.00ms (18.28%), Blocked: 0.00ns (0.00%), Output: 822508 rows (21.18MB)                                                                      
+           │   Input avg.: 108956.63 rows, Input std.dev.: 0.19%                                                                                                                                 
+           │   inner := count(count_2)                                                                                                                                                           
+           └─ LocalExchange[partitioning = HASH, arguments = [actor_id::bigint, group::bigint]]                                                                                                  
+              │   Layout: [actor_id:bigint, group:bigint, count_2:bigint]                                                                                                                        
+              │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                                      
+              │   CPU: 34.00ms (5.41%), Scheduled: 35.00ms (5.38%), Blocked: 3.93s (23.57%), Output: 871653 rows (22.44MB)                                                                       
+              │   Input avg.: 108956.63 rows, Input std.dev.: 18.51%                                                                                                                             
+              └─ RemoteSource[sourceFragmentIds = [3]]                                                                                                                                           
+                     Layout: [actor_id:bigint, group:bigint, count_2:bigint]                                                                                                                     
+                     CPU: 7.00ms (1.11%), Scheduled: 7.00ms (1.08%), Blocked: 3.96s (23.75%), Output: 871653 rows (22.44MB)                                                                      
+                     Input avg.: 108956.63 rows, Input std.dev.: 18.51%                                                                                                                          
+                                                                                                                                                                                                 
+ Fragment 3 [SOURCE]                                                                                                                                                                             
+     CPU: 457.94ms, Scheduled: 472.93ms, Blocked 0.00ns (Input: 0.00ns, Output: 0.00ns), Input: 5874714 rows (50.42MB); per task: avg.: 5874714.00 std.dev.: 0.00, Output: 871653 rows (22.44MB) 
+     Peak Memory: 8.16MB, Tasks count: 1; per task: max: 32.79MB                                                                                                                                 
+     Output layout: [actor_id, group, count_2]                                                                                                                                                   
+     Output partitioning: HASH [actor_id, group]                                                                                                                                                 
+     Aggregate[type = PARTIAL, keys = [actor_id, group]]                                                                                                                                         
+     │   Layout: [actor_id:bigint, group:bigint, count_2:bigint]                                                                                                                                 
+     │   CPU: 377.00ms (59.94%), Scheduled: 361.00ms (55.45%), Blocked: 0.00ns (0.00%), Output: 871653 rows (22.44MB)                                                                            
+     │   Input avg.: 11749428.00 rows, Input std.dev.: 0.00%                                                                                                                                     
+     │   count_2 := count(*)                                                                                                                                                                     
+     └─ Filter[filterPredicate = (group BETWEEN bigint '0' AND bigint '1')]                                                                                                                      
+        │   Layout: [actor_id:bigint, group:bigint]                                                                                                                                              
+        │   Estimates: {rows: ? (?), cpu: ?, memory: 0B, network: 0B}                                                                                                                            
+        │   CPU: 12.00ms (1.91%), Scheduled: 12.00ms (1.84%), Blocked: 0.00ns (0.00%), Output: 11749428 rows (201.69MB)                                                                          
+        │   Input avg.: 11749428.00 rows, Input std.dev.: 0.00%                                                                                                                                  
+        └─ GroupId[symbols = [[], [actor_id]]]                                                                                                                                                   
+           │   Layout: [actor_id:bigint, group:bigint]                                                                                                                                           
+           │   CPU: 4.00ms (0.64%), Scheduled: 4.00ms (0.61%), Blocked: 0.00ns (0.00%), Output: 11749428 rows (201.69MB)                                                                         
+           │   Input avg.: 5874714.00 rows, Input std.dev.: 0.00%                                                                                                                                
+           │   actor_id := actor_id                                                                                                                                                              
+           └─ TableScan[table = lake:exp.e7_events$data@809512768060270930 constraint on [created_at]]                                                                                           
+                  Layout: [actor_id:bigint]                                                                                                                                                      
+                  Estimates: {rows: 5874714 (50.42MB), cpu: 50.42M, memory: 0B, network: 0B}                                                                                                     
+                  CPU: 64.00ms (10.17%), Scheduled: 95.00ms (14.59%), Blocked: 0.00ns (0.00%), Output: 5874714 rows (50.42MB)                                                                    
+                  Input avg.: 5874714.00 rows, Input std.dev.: 0.00%                                                                                                                             
+                  actor_id := 6:actor_id:bigint                                                                                                                                                  
+                  3:created_at:timestamp(6) with time zone                                                                                                                                       
+                      :: [[2025-03-05 00:00:00.000000 UTC, 2025-03-06 00:00:00.000000 UTC)]                                                                                                      
+                  Input: 5874714 rows (50.42MB), Physical input: 7.40MB, Physical input time: 24.12ms, Splits: 1, Splits generation wait time: 12.44ms                                           
+                                                                                                                                                                                                 
+                                                                                                                                                                                                 
+(1 row)

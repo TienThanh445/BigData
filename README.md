@@ -3,7 +3,7 @@
 Mining the global open-source ecosystem from raw GH Archive files:
 Ingestion → MinIO (raw, immutable) → Iceberg (bronze/silver/gold) → Spark on Kubernetes → Trino → Superset.
 
-Dữ liệu: 21 ngày GH Archive 2025-03-03 → 2025-03-23, 504 file giờ, 50,42 GiB gz, 117.726.695 event. **Người mới đọc `docs/overview.md` trước**: đề yêu cầu gì, đã làm gì, chỗ nào khác với đề và vì sao. Phân công công việc của nhóm và tài liệu riêng cho từng thành viên: `docs/team/`. Tài liệu chính: `docs/architecture.md` (kiến trúc, quy mô dữ liệu), `docs/event-schema.md`, `docs/transformation-spec.md`, `docs/data-quality.md`, `docs/analytics.md` (A1–A9), `docs/experiments.md` (E1–E6).
+Dữ liệu: 21 ngày GH Archive 2025-03-03 → 2025-03-23, 504 file giờ, 50,42 GiB gz, 117.726.695 event. Báo cáo nộp riêng; link repo này nằm trong báo cáo. Tài liệu trong repo: `docs/architecture.md` (kiến trúc, quy mô dữ liệu), `docs/event-schema.md`, `docs/transformation-spec.md`, `docs/data-quality.md`, `docs/analytics.md` (A1–A9), `docs/data/analytics-check.md` (kiểm chứng kết quả với GitHub và Hacker News), `docs/experiments.md` (E1–E7).
 
 ## Cấu trúc repo
 
@@ -11,23 +11,27 @@ Dữ liệu: 21 ngày GH Archive 2025-03-03 → 2025-03-23, 504 file giờ, 50,4
 |---|---|
 | `infra/` | Helm values, manifests, `spark.Dockerfile`, `jobs/*.yaml` (SparkApplication) |
 | `ingestion/` | `downloader.py`, Dockerfile, Kubernetes Job tải GH Archive |
-| `jobs/bronze`, `jobs/silver`, `jobs/gold`, `jobs/analytics` | Spark jobs và SQL phân tích |
-| `dashboards/` | Export Superset |
-| `experiments/` | `run_eN.sh`, `results/eN.csv`, ảnh bằng chứng |
-| `scripts/` | Script tiện ích (backfill, đo dữ liệu mẫu) |
-| `docs/` | Tổng quan cho người mới, kiến trúc, event schema, transformation spec, data quality, kết quả phân tích và thí nghiệm; `docs/data/` chứa các file kết quả đo |
+| `jobs/bronze`, `jobs/silver`, `jobs/gold` | Spark jobs của từng tầng |
+| `jobs/analytics/` | SQL phân tích A1–A9 chạy trên Trino; kết quả và `EXPLAIN ANALYZE` trong `results/` |
+| `jobs/experiments/` | Spark jobs của thí nghiệm |
+| `dashboards/` | Export Superset, script dựng lại và kiểm tra dashboard |
+| `experiments/` | `run_eN.sh`, kết quả và log trong `results/`, biểu đồ trong `figures/` |
+| `scripts/` | Backfill, submit job, SQL kiểm tra dữ liệu, đo dữ liệu mẫu, kiểm chứng với nguồn ngoài |
+| `docs/` | Kiến trúc (`figures/architecture.svg`), event schema, transformation spec, data quality, kết quả phân tích và thí nghiệm; `docs/data/` chứa các file kết quả đo |
 
 ## Cài đặt từ đầu
 
 Đã chạy trên 1 máy Windows 11 Home (8 nhân/16 luồng, 28 GB RAM): cụm k3d 1 server + 3 agent trong WSL2, Docker Desktop làm runtime. Mọi lệnh `bash` chạy trong Ubuntu (WSL), ở gốc repo. Mỗi bước có một lệnh kiểm tra; chỉ sang bước sau khi kiểm tra đạt.
 
-| Thành phần | Phiên bản (ghim trong repo) |
+**Tài nguyên cần có:** WSL nhận 12 CPU và 20 GB RAM (`infra/wsl/wslconfig.example`); khoảng 150 GB đĩa trống cho dữ liệu đủ 21 ngày (raw 50 GiB, cộng bảng Iceberg và log; PVC MinIO khai báo 150 Gi); nếu chỉ dựng với 1 ngày (mục "Tái dựng nhanh với 1 ngày dữ liệu") thì dữ liệu chỉ khoảng 5 GB (raw 2,7 GiB, bronze 2 GB), cộng vài GB image Docker. Thời gian: tải raw 2,5–4,5 giờ tuỳ mạng, pipeline khoảng 70 phút, gold 4 phút.
+
+| Thành phần | Phiên bản (cố định trong repo) |
 |---|---|
 | k3d / k3s | v5.8.3 / v1.31.5-k3s1 |
 | helm, kubectl | v3.18.4, v1.31.5 |
 | MinIO | `bitnamilegacy/minio:2025.7.23-debian-12-r5` (image `minio/minio` không còn trên Docker Hub) |
 | Postgres (Iceberg JDBC catalog) | `postgres:16.4` |
-| Spark + Iceberg | Spark 3.5.3, Iceberg 1.6.1, hadoop-aws 3.3.4, image tự build `gh-spark:0.7` |
+| Spark + Iceberg | Spark 3.5.3, Iceberg 1.6.1, hadoop-aws 3.3.4, image tự build `gh-spark:0.7` (E7 dùng tag `0.9`, cùng Dockerfile) |
 | Spark Operator | kubeflow chart 2.1.1 |
 | Trino | chart 1.40.0 (Trino 476), 1 pod |
 | Superset | 4.1.2, image tự build `gh-superset:4.1.2-1` |
@@ -123,9 +127,27 @@ kubectl -n serving exec -i deploy/trino-coordinator -- trino --output-format=ALI
 
 **10. Dashboard**: mục Dashboard (Superset) bên dưới.
 
-**11. Thí nghiệm E1–E6**: `experiments/README.md` (điều kiện chuẩn, lệnh, thời gian chạy). Trước khi đo phải tắt Trino và Superset.
+**11. Thí nghiệm E1–E7**: `experiments/README.md` (điều kiện chuẩn, lệnh, thời gian chạy; E7 compaction là mục tiêu mở rộng, cần image `gh-spark:0.9`). Trước khi đo phải tắt Trino và Superset.
 
 Spark và Trino không chạy cùng lúc: `scripts/backfill.sh` và các script thí nghiệm tự scale Trino về 0; chạy phân tích thì scale lên lại 1.
+
+## Tái dựng nhanh với 1 ngày dữ liệu
+
+Để kiểm tra hệ thống dựng lại được mà không phải tải 21 ngày. Làm bước 1–6 như trên, rồi:
+
+```bash
+kubectl apply -f ingestion/k8s/download-test-2025-03-12.yaml       # tải 24 file của ngày 12/03, khoảng 10 phút
+bash scripts/check_ingest.sh 2025-03-12 2025-03-12                  # đúng: objects=24, lines=6005191
+kubectl -n serving scale deploy/trino-coordinator --replicas=0      # Spark và Trino không chạy cùng lúc
+bash scripts/submit.sh bronze-0312 4 jobs/bronze/load_day.py --start 2025-03-12
+bash scripts/submit.sh silver-0312 4 jobs/silver/events.py --start 2025-03-12
+bash scripts/submit.sh typed-0312 4 jobs/silver/typed.py --start 2025-03-12
+bash scripts/submit.sh gold-build 4 jobs/gold/build.py
+kubectl -n serving scale deploy/trino-coordinator --replicas=1
+kubectl -n serving exec -i deploy/trino-coordinator -- trino --output-format=ALIGNED < scripts/check_day.sql
+```
+
+Đúng: bronze 6.005.191 dòng, silver 6.005.190, các bảng theo loại `OK` (so với `docs/data/day_run_2025-03-12.txt`). Sau đó chạy dashboard (bước 10) và các truy vấn trong `jobs/analytics/`; số liệu chỉ của 1 ngày nên khác báo cáo.
 
 ## Sau khi khởi động lại máy
 

@@ -4,11 +4,11 @@
 
 ## E1 — JSON thô vs Parquet vs Iceberg
 
-**Dữ liệu:** 2 ngày 2025-03-03 → 04, 11.683.140 event (48 file raw). Cùng 11 cột (phong bì event + `payload` dạng chuỗi) được đọc từ 4 nguồn:
+**Dữ liệu:** 2 ngày 2025-03-03 → 04, 11.683.140 event (48 file raw). Cùng 11 cột (các trường chung của event + `payload` dạng chuỗi) được đọc từ 4 nguồn:
 
 | Định dạng | Nguồn |
 |---|---|
-| `json_gz` | File GH Archive gốc trong `gharchive-raw`, đọc bằng schema phong bì tường minh (không suy schema) |
+| `json_gz` | File GH Archive gốc trong `gharchive-raw`, đọc bằng schema tường minh cho các trường chung (không suy schema) |
 | `parquet_snappy` | Parquet thường, ghi từ bronze, codec snappy (mặc định của Spark) |
 | `parquet_zstd` | Như trên, codec zstd: tách ảnh hưởng của codec khỏi ảnh hưởng của table format |
 | `iceberg_zstd` | Chính bảng `lake.bronze.gh_events` (zstd, sắp xếp theo `event_type, created_at`), lọc partition `source_date` |
@@ -163,7 +163,7 @@ L3 không nên dùng: nó tạo vấn đề file nhỏ và lệch kích thước
 2. Với mỗi repo: trung bình và độ lệch chuẩn số actor của 7 ngày trước (window theo `repo_id`).
 3. Giữ các (ngày, repo) có từ 10 actor trở lên, tính z.
 
-Mỗi lần chạy ghi kết quả bằng `CREATE OR REPLACE TABLE lake.exp.scale_out`, tức một commit Iceberg trọn vẹn. Sau đó job in số dòng và checksum `sum(hash(...))` của bảng kết quả. Mỗi cấu hình là một Spark application chạy truy vấn 3 lần. Lần 1 luôn chậm hơn rõ (JVM và cache metadata còn lạnh), nên bảng dùng trung vị. Event log được tóm tắt bằng `experiments/eventlog_summary.py`: `*_execs.txt` cho từng truy vấn SQL, `*_stages.txt` cho từng stage. Application ID của từng lần chạy (để mở trên History Server): `spark_app_ids.txt`.
+Mỗi lần chạy ghi kết quả bằng `CREATE OR REPLACE TABLE lake.exp.scale_out`, tức một commit Iceberg trọn vẹn. Sau đó job in số dòng và checksum `sum(hash(...))` của bảng kết quả. Mỗi cấu hình là một Spark application chạy truy vấn 3 lần. Lần 1 luôn chậm hơn rõ (JVM vừa khởi động và cache metadata còn trống), nên bảng dùng trung vị. Event log được tóm tắt bằng `experiments/eventlog_summary.py`: `*_execs.txt` cho từng truy vấn SQL, `*_stages.txt` cho từng stage. Application ID của từng lần chạy (để mở trên History Server): `spark_app_ids.txt`.
 
 ## E2 — Quy mô dữ liệu 10M → 50M → 100M+
 
@@ -214,7 +214,7 @@ Thời gian từng stage ở lần chạy thứ 3 (`e4_exec<N>_stages.txt`, các
 
 Truy vấn của E4 chỉ đọc 0,25 GiB và tốn khoảng 21 giây CPU, nên chi phí cố định chiếm phần lớn. E4b đo lại scale-out trên một job nặng về CPU: bước bronze của ngày 2025-03-12.
 - **Dữ liệu:** 24 file `.json.gz`, 2,73 GiB đọc vào, 6.005.191 event.
-- **Các bước:** giải nén, parse phong bì JSON, sắp theo `event_type, created_at`, ghi Iceberg.
+- **Các bước:** giải nén, parse các trường chung của JSON, sắp theo `event_type, created_at`, ghi Iceberg.
 - **Code:** `jobs/experiments/bronze_scale.py`, image `gh-spark:0.8` (bằng 0.7 cộng thêm file này). Biến đổi giống hệt `jobs/bronze/load_day.py` (dùng chung `ENVELOPE`), nhưng ghi vào bảng thử `lake.exp.bronze_scale`, không đụng `lake.bronze.*`.
 - **Cấu hình:** executor 1 core, heap 2 GB như E4. Mỗi cấu hình là một application chạy 3 lần, lần nào cũng đọc lại file từ MinIO.
 
@@ -279,7 +279,7 @@ Nguồn số liệu:
 **Phần lớn thời gian mất ở hai khoảng chờ, không phải ở việc tính lại:**
 - **Driver phát hiện executor chết chậm.** Pod bị xoá ngay, nhưng driver chỉ gỡ executor khi thấy pod "not found in the cluster at the polling" (lý do ghi trong event log). Với chu kỳ mặc định 30 s + 30 s, lần 1 phải chờ 45,7 s, và task trên executor chết treo 45,3 s. Poll 5 s rút còn 2–7 s, nên lần 1 giảm từ 67,7 s xuống 26,6 s.
 - **Task đọc shuffle chờ hết timeout kết nối.** Task đang đọc block từ executor chết sẽ cố kết nối tới IP không còn tồn tại, cho đến khi hết timeout mới báo `FetchFailed`: 73–124 s với mặc định 120 s. Poll nhanh không giúp được khoảng chờ này (lần 2 và 3 của `e5_fastdetect` vẫn 93–140 s). Hạ timeout xuống 10 s thì task chỉ chờ 10,2 s, và cả 3 lần chạy còn 13–31 s.
-- **Chênh lệch giữa các lần trong cùng cấu hình** đến từ thời điểm kill. Lần 1 chậm hơn vì JVM còn lạnh, nên mốc 4 s rơi vào stage quét: chỉ có task bị chạy lại. Ở lần 2 và 3, mốc 4 s rơi vào stage đọc shuffle, nên có thêm `FetchFailed` và stage cha phải chạy lại.
+- **Chênh lệch giữa các lần trong cùng cấu hình** đến từ thời điểm kill. Lần 1 chậm hơn vì JVM vừa khởi động, nên mốc 4 s rơi vào stage quét: chỉ có task bị chạy lại. Ở lần 2 và 3, mốc 4 s rơi vào stage đọc shuffle, nên có thêm `FetchFailed` và stage cha phải chạy lại.
 
 **Đánh đổi:** timeout ngắn giúp hồi phục nhanh, nhưng trên mạng chậm hoặc cụm quá tải có thể báo nhầm executor chết và gây `FetchFailed` giả. Poll API server mỗi 5 s cũng làm tăng tải cho control plane. Giá trị mặc định của Spark là lựa chọn an toàn cho cụm lớn. Project không đổi template job; cấu hình `e5_tuned` chỉ dùng để chứng minh nguyên nhân.
 
@@ -299,7 +299,7 @@ E5 chỉ xoá một pod executor qua API. Pod bị xoá theo cách này thì Kub
 **Cách làm (`experiments/run_e5_node.sh`):**
 - **Chọn node:** node bị tắt không có PersistentVolume (MinIO, Postgres).
 - **Dọn node trước khi đo:** script drain node một lần, để CoreDNS và History Server chuyển sang node khác, rồi uncordon.
-- **Giữ driver ở node khác:** driver được ghim vào `k3d-gh-agent-0` bằng `spark.kubernetes.driver.node.selector.kubernetes.io/hostname` (đã kiểm tra thuộc tính này có trong jar Spark 3.5.3). Như vậy trên node bị tắt chỉ có executor.
+- **Giữ driver ở node khác:** driver được cố định chạy trên `k3d-gh-agent-0` bằng `spark.kubernetes.driver.node.selector.kubernetes.io/hostname` (đã kiểm tra thuộc tính này có trong jar Spark 3.5.3). Như vậy trên node bị tắt chỉ có executor.
 - **Mỗi lần đo là một application chạy truy vấn 2 lần:**
   - Lần 1 chạy bình thường, làm mốc.
   - Lần 2: 4 s sau `EQ start run=2` thì tắt node.
@@ -403,7 +403,7 @@ Bình thường Trino chạy 1 pod, coordinator kiêm luôn worker (`infra/trino
 | A5 mức tập trung contributor | 7,3 s | 6,3 s |
 | A7 phân bố theo thời gian | 3,5 s | 3,5 s |
 
-Nguồn: `trino_workers.csv`. Lần 1 của mỗi truy vấn chậm hơn (cache lạnh), nên bảng dùng trung vị.
+Nguồn: `trino_workers.csv`. Lần 1 của mỗi truy vấn chậm hơn (cache còn trống), nên bảng dùng trung vị.
 
 `EXPLAIN ANALYZE` của A2 (`trino_single_a02.explain.txt`, `trino_workers_a02.explain.txt`):
 
@@ -426,3 +426,66 @@ bash experiments/run_trino_workers.sh single
 bash experiments/run_trino_workers.sh workers
 bash experiments/run_trino_workers.sh restore
 ```
+
+## E7 — Compaction: file nhỏ từ các lần ghi theo giờ (stretch goal, đo 13/12/2026)
+
+**Câu hỏi:** ghi dữ liệu theo từng lô nhỏ (kiểu nạp tăng dần mỗi giờ) sinh ra bao nhiêu file nhỏ, ảnh hưởng truy vấn thế nào, và các thủ tục bảo trì của Iceberg (`rewrite_data_files`, `expire_snapshots`) lấy lại được bao nhiêu.
+
+**Dữ liệu và bảng:** cùng tuần với E3 (`silver.events` 2025-03-03 → 09, 39.099.563 event), bảng `lake.exp.e7_events` có cùng partition spec và thuộc tính với L1 của E3 (`days(created_at)`, zstd, file mục tiêu 256 MB). Chỉ khác cách ghi: tạo bảng rỗng rồi **append 168 lần, mỗi giờ một lần, mỗi lần một file** (`jobs/experiments/e7_compaction.py --mode build`). Sau đó chạy lần lượt 3 bước bảo trì, mỗi bước là một Spark application riêng (4 executor, image `gh-spark:0.9`):
+
+| Bước | Thủ tục | Spark |
+|---|---|---|
+| binpack | `CALL lake.system.rewrite_data_files(table => 'exp.e7_events', options => map('target-file-size-bytes','268435456'))` | 38,0 s |
+| sort | như trên, thêm `strategy => 'sort', sort_order => 'repo_id'`, `rewrite-all` | 48,5 s |
+| expire | `CALL lake.system.expire_snapshots(table => 'exp.e7_events', older_than => <bây giờ>, retain_last => 1)` | 23,0 s |
+
+Bước build (168 commit) mất 471,2 s. Sau mỗi bước, Trino đo đúng 4 truy vấn của E3, mỗi truy vấn 3 lần (Trino khởi động lại trước mỗi bước vì Spark và Trino không chạy cùng lúc, nên lần 1 luôn chạy khi cache còn trống; bảng dùng trung vị), cộng `EXPLAIN ANALYZE` một lần.
+
+**Lệnh chạy lại** (khoảng 20 phút; tắt Superset trước khi đo):
+```bash
+docker build -f infra/spark.Dockerfile -t localhost:5000/gh-spark:0.9 . && docker push localhost:5000/gh-spark:0.9
+kubectl -n serving scale deploy/superset --replicas=0
+bash experiments/run_e7.sh   # e7.csv, e7_state.txt, e7_storage.csv, e7_scan.csv, e7_explain/, e7_<mode>_driver.txt
+kubectl -n serving scale deploy/superset --replicas=1
+python experiments/plot_results.py   # e7_latency.svg, e7_storage.svg
+```
+
+### Trạng thái bảng sau từng bước (`e7_state.txt`, `e7_storage.csv`)
+
+| Bước | File dữ liệu | Trung bình / file | Dung lượng dữ liệu hiện tại | Snapshot | Manifest | Bảng thực chiếm trong MinIO (object) |
+|---|---|---|---|---|---|---|
+| 168 lần ghi theo giờ | **168** | 5,41 MB | 909,1 MB | 169 | 69 | 929,9 MB (674) |
+| sau binpack | **7** | 119,72 MB | 838,0 MB | 170 | 70 | **1.768,7 MB** (753) |
+| sau sort `repo_id` | 7 | 98,08 MB | **686,6 MB** | 171 | 2 | **2.455,5 MB** (764) |
+| sau expire | 7 | 98,08 MB | 686,6 MB | **1** | 2 | **705,4 MB** (182) |
+
+Số dòng ở mọi bước đều là 39.099.563, bằng E3. "Dung lượng dữ liệu hiện tại" là tổng các file mà snapshot hiện tại tham chiếu; cột MinIO là toàn bộ thư mục bảng (`mc du`), gồm cả file của các snapshot cũ và metadata.
+
+### Trino thực đọc bao nhiêu (`e7_scan.csv`, từ EXPLAIN ANALYZE)
+
+| Truy vấn | Bước | Split | Physical input |
+|---|---|---|---|
+| `one_day` | 168 file / binpack / sort | **24** / 1 / 1 | 13,53 / 10,13 / 7,40 MB |
+| `one_repo` | 168 file / binpack / sort | **168** / 7 / 7 | 117,89 / 49,60 / 29,48 MB |
+| `one_type` | 168 file / binpack / sort | 168 / 7 / 7 | 88,83 / 49,61 / 29,48 MB |
+| `full_agg` | 168 file / binpack / sort | 168 / 7 / 7 | 16,19 / 8,62 / 7,97 MB |
+
+Sau expire, số liệu đọc giống hệt sau sort (expire không đổi snapshot hiện tại).
+
+### Latency (`e7.csv`, trung vị 3 lần, giây)
+
+| Truy vấn | 168 file | binpack | sort | expire |
+|---|---|---|---|---|
+| one_day | 0,993 | 0,919 | 0,720 | 0,746 |
+| one_repo | 0,942 | **0,276** | 0,228 | 0,233 |
+| one_type | 0,747 | **0,297** | 0,256 | 0,267 |
+| full_agg | 0,542 | **0,175** | 0,195 | 0,199 |
+
+Latency ở đây không so trực tiếp với E3 được: ở E3 Trino đã chạy sẵn, ở E7 Trino vừa khởi động lại trước mỗi bước.
+
+**Nhận xét:**
+- **Ghi theo lô nhỏ sinh file nhỏ.** 168 lần ghi theo giờ cho 168 file trung bình 5,4 MB, thay vì 7 file khoảng 100 MB như khi ghi cả tuần một lần (L1 của E3). File nhỏ nén kém hơn: 909 MB so với 698 MB của L1 (+30 %).
+- **Truy vấn trả giá theo số file, không theo số dòng.** Cùng 39,1M dòng, nhưng truy vấn không lọc theo ngày phải mở 168 split thay vì 7, và đọc nhiều byte hơn (`one_repo` 117,9 MB so với 49,6 MB: file nhỏ nén kém hơn, và mỗi file có footer, dictionary, thống kê riêng). Sau binpack, ba truy vấn đó nhanh hơn 2,5–3,4 lần (0,94 → 0,28 s; 0,75 → 0,30 s; 0,54 → 0,18 s). `one_day` vốn chỉ mở 24 file của một ngày nên lợi ít (0,99 → 0,92 s).
+- **Sort theo `repo_id` giảm dung lượng thêm 18 %** (838 → 687 MB, ngang L1) vì giá trị giống nhau nằm cạnh nhau nén tốt hơn, và byte đọc giảm thêm (49,6 → 29,5 MB). Nhưng **không cắt thêm dòng** cho `one_repo` (vẫn đọc 39,1M dòng): mỗi ngày chỉ còn 1 file, mỗi file chỉ 1 row group (kiểm tra bằng `split_offsets` của bảng `$files`), nên min/max của row group phủ gần như mọi `repo_id`. Ngược lại, `silver.events` có nhiều file mỗi ngày (ngày 05/03 có 5 file) nên sắp theo `repo_id` cắt được dòng (E3: đọc 9,45M dòng). Muốn sort giúp pruning thì cần nhiều row group hoặc nhiều file hơn mỗi partition.
+- **Compaction không giải phóng dung lượng; expire mới giải phóng.** Iceberg không xoá file cũ khi rewrite, vì các snapshot cũ vẫn trỏ tới chúng (time travel). Sau binpack và sort, bảng chiếm 1,77 GB rồi 2,46 GB trong MinIO, gấp 3,6 lần phần dữ liệu mà snapshot hiện tại dùng (687 MB). `expire_snapshots` xoá 175 file dữ liệu, 238 manifest và 170 manifest list, đưa bảng về 705 MB và 182 object (từ 764). Đánh đổi: sau expire không còn time travel về các snapshot cũ.
+- **Áp dụng cho project:** pipeline chính ghi đè theo ngày nên mỗi ngày chỉ vài file và không cần compaction thường xuyên. Nếu chuyển sang nạp tăng dần theo giờ thì nên chạy `rewrite_data_files` cho các ngày đã đủ dữ liệu (ví dụ mỗi đêm cho ngày hôm qua), rồi `expire_snapshots` theo thời hạn giữ lịch sử (ví dụ 7 ngày).

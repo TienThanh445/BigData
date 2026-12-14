@@ -1,0 +1,11 @@
+sparkapplication.sparkoperator.k8s.io/e7-build created
+STATE=COMPLETED wall_s=496
+E7BUILD day=2025-03-03 rows_so_far=5869208
+E7BUILD day=2025-03-04 rows_so_far=11683133
+E7BUILD day=2025-03-05 rows_so_far=17557847
+E7BUILD day=2025-03-06 rows_so_far=23397481
+E7BUILD day=2025-03-07 rows_so_far=29175254
+E7BUILD day=2025-03-08 rows_so_far=34108981
+E7BUILD day=2025-03-09 rows_so_far=39099563
+E7STATE mode=build files=168 partitions=7 bytes=909060216 rows=39099563 avg_file_mb=5.41 min_file_kb=3561.9 max_file_mb=7.4 snapshots=169 manifests=69
+RESULT job=e7.build status=ok duration_s=472.7 rows_in=39099563 rows_out=39099563 seconds=471.2 mode=build files=168 partitions=7 bytes=909060216 rows=39099563 avg_file_mb=5.41 min_file_kb=3561.9 max_file_mb=7.4 snapshots=169 manifests=69

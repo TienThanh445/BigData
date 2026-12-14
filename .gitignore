@@ -30,3 +30,15 @@ docs/01-huong-dan-tong-quan.md
 docs/02-tung-buoc-thuc-hien.md
 docs/03-ke-hoach-thuc-hien.md
 docs/progress.md
+
+# Team-only material (kept locally; screenshots and report are submitted separately)
+docs/report/
+docs/screenshots/
+docs/screenshots.md
+docs/screenshots-lo-trinh.md
+docs/team/
+docs/overview.md
+docs/huong-dan-demo.md
+docs/huong-dan-nam-project.*
+docs/nhap-mon-big-data.*
+*.pptx
