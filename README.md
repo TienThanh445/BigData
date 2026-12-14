@@ -127,7 +127,7 @@ kubectl -n serving exec -i deploy/trino-coordinator -- trino --output-format=ALI
 
 **10. Dashboard**: mục Dashboard (Superset) bên dưới.
 
-**11. Thí nghiệm E1–E7**: `experiments/README.md` (điều kiện chuẩn, lệnh, thời gian chạy; E7 compaction là mục tiêu mở rộng, cần image `gh-spark:0.9`). Trước khi đo phải tắt Trino và Superset.
+**11. Thí nghiệm E1–E8**: `experiments/README.md` (điều kiện chuẩn, lệnh, thời gian chạy; E7 compaction và E8 schema evolution là mục tiêu mở rộng, E7 cần image `gh-spark:0.9`, E8 chỉ cần Trino). Trước khi đo phải tắt Trino và Superset.
 
 Spark và Trino không chạy cùng lúc: `scripts/backfill.sh` và các script thí nghiệm tự scale Trino về 0; chạy phân tích thì scale lên lại 1.
 
