@@ -489,3 +489,56 @@ Latency ở đây không so trực tiếp với E3 được: ở E3 Trino đã c
 - **Sort theo `repo_id` giảm dung lượng thêm 18 %** (838 → 687 MB, ngang L1) vì giá trị giống nhau nằm cạnh nhau nén tốt hơn, và byte đọc giảm thêm (49,6 → 29,5 MB). Nhưng **không cắt thêm dòng** cho `one_repo` (vẫn đọc 39,1M dòng): mỗi ngày chỉ còn 1 file, mỗi file chỉ 1 row group (kiểm tra bằng `split_offsets` của bảng `$files`), nên min/max của row group phủ gần như mọi `repo_id`. Ngược lại, `silver.events` có nhiều file mỗi ngày (ngày 05/03 có 5 file) nên sắp theo `repo_id` cắt được dòng (E3: đọc 9,45M dòng). Muốn sort giúp pruning thì cần nhiều row group hoặc nhiều file hơn mỗi partition.
 - **Compaction không giải phóng dung lượng; expire mới giải phóng.** Iceberg không xoá file cũ khi rewrite, vì các snapshot cũ vẫn trỏ tới chúng (time travel). Sau binpack và sort, bảng chiếm 1,77 GB rồi 2,46 GB trong MinIO, gấp 3,6 lần phần dữ liệu mà snapshot hiện tại dùng (687 MB). `expire_snapshots` xoá 175 file dữ liệu, 238 manifest và 170 manifest list, đưa bảng về 705 MB và 182 object (từ 764). Đánh đổi: sau expire không còn time travel về các snapshot cũ.
 - **Áp dụng cho project:** pipeline chính ghi đè theo ngày nên mỗi ngày chỉ vài file và không cần compaction thường xuyên. Nếu chuyển sang nạp tăng dần theo giờ thì nên chạy `rewrite_data_files` cho các ngày đã đủ dữ liệu (ví dụ mỗi đêm cho ngày hôm qua), rồi `expire_snapshots` theo thời hạn giữ lịch sử (ví dụ 7 ngày).
+
+## E8 — Iceberg schema evolution (stretch goal, đo 14/12/2026)
+
+**Câu hỏi:** schema của GitHub Events thay đổi theo thời gian (ví dụ từ 07/10/2025 PushEvent bỏ `size`, `distinct_size`, `commits`). Khi bảng phải đổi schema theo, Iceberg có phải ghi lại dữ liệu cũ không, và dữ liệu cũ còn đọc đúng không?
+
+**Bảng và dữ liệu:** `lake.exp.e8_push_events`, partition `day(created_at)`. Dữ liệu là PushEvent của 4 ngày 2025-03-03 → 06 lấy từ `bronze.gh_events`, payload tách bằng `json_extract_scalar` như silver. Mỗi ngày nạp ở một thời điểm khác nhau, xen giữa các lần đổi schema. Mọi lệnh chạy bằng Trino 476 (cùng JDBC catalog `lake` với Spark). Số dòng ngày 03-03 là 3.549.413, nhiều hơn `silver.push_events` 2 dòng vì bronze chưa dedup.
+
+**Lệnh chạy lại** (khoảng 4 phút, Trino 1 pod đang chạy):
+```bash
+bash experiments/run_e8.sh   # e8_steps.csv, e8_checks.txt, e8_time_travel.txt, e8_schemas.txt, e8_log.txt
+```
+
+### Các bước và trạng thái bảng (`e8_steps.csv`)
+
+| Bước | Lệnh | Thời gian lệnh | Snapshot | File metadata | File dữ liệu | Dữ liệu (MB) | File ngày 03-03 giữ nguyên |
+|---|---|---|---|---|---|---|---|
+| v1_create | CTAS ngày 03-03, schema v1 | 8.344 ms | 1 | 2 | 3 | 121,3 | có |
+| add_column | `ADD COLUMN repository_id bigint` | **38 ms** | 1 | 3 | 3 | 121,3 | có |
+| insert_day2 | nạp 03-04, có `repository_id` | 9.510 ms | 2 | 5 | 6 | 259,8 | có |
+| widen_type | `ALTER COLUMN size SET DATA TYPE bigint` | **33 ms** | 2 | 6 | 6 | 259,8 | có |
+| rename_column | `RENAME COLUMN head TO head_sha` | **33 ms** | 2 | 7 | 6 | 259,8 | có |
+| insert_day3 | nạp 03-05 từ payload đã bỏ `size`, `distinct_size` | 19.029 ms | 3 | 9 | 8 | 399,1 | có |
+| drop_readd | `DROP COLUMN distinct_size` rồi `ADD COLUMN distinct_size integer` | **34 ms** | 3 | 11 | 8 | 399,1 | có |
+| insert_day4 | nạp 03-06 đủ mọi field | 9.386 ms | 4 | 13 | 11 | 540,1 | có |
+
+"Thời gian lệnh" là thời gian Trino ghi nhận (`system.runtime.queries`); với `drop_readd` là của lệnh `ADD COLUMN` sau. "File ngày 03-03 giữ nguyên": danh sách đường dẫn và kích thước file của partition ngày 03-03 trong `$files` so với ngay sau v1_create.
+
+### Dữ liệu từng ngày dưới schema hiện tại (`e8_checks.txt`, sau bước cuối)
+
+| Ngày | Dòng | `head_sha` có giá trị | `size` có giá trị | Tổng `size` | `distinct_size` có giá trị | `repository_id` có giá trị |
+|---|---|---|---|---|---|---|
+| 03-03 (schema v1) | 3.549.413 | 3.549.413 | 3.549.413 | 12.794.108 | 0 | 0 |
+| 03-04 | 3.648.598 | 3.648.598 | 3.648.598 | 14.428.152 | 0 | 3.648.598 |
+| 03-05 (payload kiểu sau 10/2025) | 3.748.421 | 3.748.421 | **0** | NULL | 0 | 3.748.421 |
+| 03-06 | 3.742.098 | 3.742.098 | 3.742.098 | 17.841.835 | 3.742.098 | 3.742.098 |
+
+`e8_checks.txt` có bảng này sau từng bước. Trước `drop_readd`, cột `distinct_size` của 03-03 và 03-04 vẫn đủ 3.549.413 và 3.648.598 giá trị.
+
+### Schema Iceberg lưu (`e8_schemas.txt`, đọc từ metadata.json hiện tại)
+
+Iceberg giữ cả 6 phiên bản schema (id 0 → 5). Mỗi cột có một field id cố định: `head` và `head_sha` cùng id 7, `size` id 8 đổi kiểu `int` → `long`, `repository_id` id 10, `distinct_size` cũ id 9, `distinct_size` thêm lại id **11**.
+
+### Time travel (`e8_time_travel.txt`)
+
+`SELECT * FROM lake.exp.e8_push_events FOR VERSION AS OF <snapshot đầu>` trả về đúng schema v1 (cột `head`, `size`, `distinct_size`, không có `repository_id`) và chỉ ngày 03-03 (3.549.413 dòng). Cùng dòng đó đọc ở snapshot hiện tại có `head_sha`, `repository_id` = NULL, `distinct_size` = NULL.
+
+**Nhận xét:**
+- **Đổi schema chỉ là thao tác metadata.** Mỗi lệnh `ADD`/`RENAME`/`ALTER TYPE`/`DROP` mất 33–38 ms, chỉ ghi thêm một file metadata.json, không tạo snapshot, không ghi lại file dữ liệu nào: 3 file của ngày 03-03 giữ nguyên đường dẫn và kích thước qua mọi bước. Tạo hay nạp một ngày (khoảng 3,6M dòng, 120–140 MB) mất 8–19 s. Với bảng 117,7M dòng của project, nếu đổi schema bằng cách ghi lại dữ liệu thì phải chạy lại pipeline (backfill 21 ngày bronze → silver → typed mất 69 phút, `docs/data/backfill_2025-03-03_2025-03-23.log`).
+- **Dữ liệu cũ đọc đúng dưới schema mới.** Cột thêm mới trả NULL cho file cũ. Cột nới kiểu `int` → `bigint` đọc được cả file cũ, tổng `size` không đổi. Cột đổi tên vẫn đọc đủ giá trị ở file cũ, vì Iceberg tìm cột trong file Parquet theo field id chứ không theo tên.
+- **Mô phỏng thay đổi tháng 10/2025:** ngày 03-05 nạp từ payload đã bị bỏ `size`, `distinct_size`. Job không lỗi, hai cột đó NULL 100 % cho đúng ngày đó, các ngày khác không bị ảnh hưởng. Đây là lý do `docs/event-schema.md` mục 5 yêu cầu đo tỷ lệ null theo tháng: lỗi kiểu này không làm job dừng.
+- **Xoá rồi thêm lại cùng tên không lấy lại dữ liệu cũ.** `distinct_size` thêm lại nhận field id mới (11), nên các file cũ (vẫn chứa cột id 9) bị đọc là NULL. Muốn có lại thì phải nạp lại dữ liệu. Vì vậy khi nguồn tạm thời bỏ một field, nên giữ cột (để NULL) thay vì xoá.
+- **Time travel dùng schema của snapshot đó**, không phải schema hiện tại, nên truy vấn cũ viết theo tên cột cũ vẫn chạy được trên snapshot cũ.
+- **Partition evolution đã thử nhưng bỏ khỏi E8.** Lệnh `SET PROPERTIES partitioning = ARRAY['day(created_at)', 'bucket(repo_id, 8)']` trên bảng này, ở cả 2 lần chạy, tạo partition spec mới chỉ còn `bucket(repo_id, 8)` (mất trường theo ngày), trong khi cùng chuỗi lệnh trên bảng 10 dòng giữ đủ 2 trường. Chưa tìm ra nguyên nhân, nên E8 chỉ giữ phần schema. Bằng chứng: `e8_partition_attempt.txt`.

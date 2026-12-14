@@ -1,4 +1,4 @@
-# Thí nghiệm E1–E7
+# Thí nghiệm E1–E8
 
 Điều kiện chuẩn: giữ cố định cho mọi lần đo, chỉ đổi biến của thí nghiệm đang xét.
 
@@ -26,6 +26,7 @@ Trong lúc đo, máy để rảnh: không chạy job khác, không mở Superset
 | Trino 1 pod vs 1 coordinator + 2 worker | `bash experiments/run_trino_workers.sh single`, rồi `... workers`, cuối cùng `... restore` (khoảng 15 phút) | `results/trino_workers.csv`, `trino_<config>_pods.txt`, `trino_<config>_a02.explain.txt` |
 | E6 Execution plan | `bash experiments/run_e6.sh` (khoảng 2,5 phút) | `results/e6.csv`, `e6_<variant>_plan.txt`, `e6_<variant>_final_plan.txt`, `e6_<variant>_stages.txt` |
 | E7 Compaction (stretch goal) | `bash experiments/run_e7.sh` (khoảng 20 phút; cần image `gh-spark:0.9`; tắt Superset trước). Bảng `lake.exp.e7_events` được ghi 168 lần theo giờ, rồi `rewrite_data_files` (binpack, sort `repo_id`) và `expire_snapshots`; sau mỗi bước Trino đo 4 truy vấn của E3 | `results/e7.csv`, `e7_state.txt`, `e7_storage.csv`, `e7_scan.csv`, `e7_explain/`, `e7_<mode>_driver.txt` |
+| E8 Iceberg schema evolution (stretch goal) | `bash experiments/run_e8.sh` (khoảng 4 phút, chỉ cần Trino). Bảng `lake.exp.e8_push_events` (PushEvent 4 ngày 03-03→06, đọc từ `bronze.gh_events`) lần lượt: thêm cột, nới kiểu int→bigint, đổi tên cột, nạp một ngày có payload đã bỏ `size`/`distinct_size` (định dạng sau 07/10/2025), xoá rồi thêm lại cột; sau mỗi bước kiểm tra file cũ không bị ghi lại và dữ liệu cũ đọc đúng | `results/e8_steps.csv`, `e8_checks.txt`, `e8_time_travel.txt`, `e8_schemas.txt`, `e8_log.txt`; bước partition evolution đã thử rồi bỏ: `e8_partition_attempt.txt` |
 
 E2, E4, E5 và E6 cùng dùng một truy vấn: z-score tăng trưởng repo (`jobs/experiments/scale_query.py`), có 2 lần shuffle (gom theo ngày + repo, rồi window theo repo). Mỗi cấu hình là một Spark application chạy truy vấn 3 lần. Mỗi lần ghi kết quả bằng `CREATE OR REPLACE TABLE lake.exp.scale_out` và in checksum của kết quả, nhờ đó so được kết quả giữa các cấu hình. Các file `*_stages.txt` sinh bằng `python3 experiments/eventlog_summary.py <event-log> --stages`, mỗi dòng là một stage: số task, thời gian task trung vị và lớn nhất (để thấy skew), lượng shuffle, spill, task lỗi; cuối file có các lần executor được thêm hoặc bị gỡ.
 

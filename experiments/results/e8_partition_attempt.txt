@@ -1,0 +1,28 @@
+# E8 extra step that was tried and then removed from run_e8.sh (14/12/2026): partition evolution.
+# After drop_readd, run_e8.sh ran
+#   ALTER TABLE lake.exp.e8_push_events SET PROPERTIES partitioning = ARRAY['day(created_at)', 'bucket(repo_id, 8)']
+# then inserted day 2025-03-06. Expected new spec: day(created_at) + bucket(repo_id, 8).
+# Got, in 2 of 2 runs on this table: a new spec with only bucket(repo_id, 8) (the day field was lost),
+# SHOW CREATE TABLE printed partitioning = ARRAY['bucket(repo_id, 8)'].
+# The same DDL sequence on 10-row copies kept both fields, so the cause was not found; the step was
+# removed so that E8 only reports what behaved as documented.
+# Below: schemas/specs of run 1, read from the last metadata.json (same script as e8_schemas.txt).
+current-schema-id: 5  default-spec-id: 1
+schema 0: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head(id=7,string), size(id=8,int), distinct_size(id=9,int)
+schema 1: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head(id=7,string), size(id=8,int), distinct_size(id=9,int), repository_id(id=10,long)
+schema 2: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head(id=7,string), size(id=8,long), distinct_size(id=9,int), repository_id(id=10,long)
+schema 3: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head_sha(id=7,string), size(id=8,long), distinct_size(id=9,int), repository_id(id=10,long)
+schema 4: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head_sha(id=7,string), size(id=8,long), repository_id(id=10,long)
+schema 5: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head_sha(id=7,string), size(id=8,long), repository_id(id=10,long), distinct_size(id=11,int)
+partition-spec 0: created_at_day(day of field 2)
+partition-spec 1: repo_id_bucket(bucket[8] of field 4)
+
+# files per spec (run 1, e8_time_travel.txt)
+== data files per partition spec
+ spec_id |    day     | files |  rows   |  mb   
+---------+------------+-------+---------+-------
+       0 | 2025-03-03 |     3 | 3549413 | 121.3 
+       0 | 2025-03-04 |     3 | 3648598 | 138.5 
+       0 | 2025-03-05 |     3 | 3748421 | 139.5 
+       1 | NULL       |     8 | 3742098 | 136.3 
+(4 rows)

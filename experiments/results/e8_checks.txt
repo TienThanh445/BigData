@@ -1,0 +1,50 @@
+== after v1_create   columns: event_id created_at actor_id repo_id push_id ref head size distinct_size
+    day     |  rows   | head_not_null | size_not_null | size_sum | distinct_size_not_null | repository_id_not_null | size_type 
+------------+---------+---------------+---------------+----------+------------------------+------------------------+-----------
+ 2025-03-03 | 3549413 |       3549413 |       3549413 | 12794108 |                3549413 | NULL                   | integer   
+(1 row)
+== after add_column   columns: event_id created_at actor_id repo_id push_id ref head size distinct_size repository_id
+    day     |  rows   | head_not_null | size_not_null | size_sum | distinct_size_not_null | repository_id_not_null | size_type 
+------------+---------+---------------+---------------+----------+------------------------+------------------------+-----------
+ 2025-03-03 | 3549413 |       3549413 |       3549413 | 12794108 |                3549413 |                      0 | integer   
+(1 row)
+== after insert_day2   columns: event_id created_at actor_id repo_id push_id ref head size distinct_size repository_id
+    day     |  rows   | head_not_null | size_not_null | size_sum | distinct_size_not_null | repository_id_not_null | size_type 
+------------+---------+---------------+---------------+----------+------------------------+------------------------+-----------
+ 2025-03-03 | 3549413 |       3549413 |       3549413 | 12794108 |                3549413 |                      0 | integer   
+ 2025-03-04 | 3648598 |       3648598 |       3648598 | 14428152 |                3648598 |                3648598 | integer   
+(2 rows)
+== after widen_type   columns: event_id created_at actor_id repo_id push_id ref head size distinct_size repository_id
+    day     |  rows   | head_not_null | size_not_null | size_sum | distinct_size_not_null | repository_id_not_null | size_type 
+------------+---------+---------------+---------------+----------+------------------------+------------------------+-----------
+ 2025-03-03 | 3549413 |       3549413 |       3549413 | 12794108 |                3549413 |                      0 | bigint    
+ 2025-03-04 | 3648598 |       3648598 |       3648598 | 14428152 |                3648598 |                3648598 | bigint    
+(2 rows)
+== after rename_column   columns: event_id created_at actor_id repo_id push_id ref head_sha size distinct_size repository_id
+    day     |  rows   | head_not_null | size_not_null | size_sum | distinct_size_not_null | repository_id_not_null | size_type 
+------------+---------+---------------+---------------+----------+------------------------+------------------------+-----------
+ 2025-03-03 | 3549413 |       3549413 |       3549413 | 12794108 |                3549413 |                      0 | bigint    
+ 2025-03-04 | 3648598 |       3648598 |       3648598 | 14428152 |                3648598 |                3648598 | bigint    
+(2 rows)
+== after insert_day3   columns: event_id created_at actor_id repo_id push_id ref head_sha size distinct_size repository_id
+    day     |  rows   | head_not_null | size_not_null | size_sum | distinct_size_not_null | repository_id_not_null | size_type 
+------------+---------+---------------+---------------+----------+------------------------+------------------------+-----------
+ 2025-03-03 | 3549413 |       3549413 |       3549413 | 12794108 |                3549413 |                      0 | bigint    
+ 2025-03-04 | 3648598 |       3648598 |       3648598 | 14428152 |                3648598 |                3648598 | bigint    
+ 2025-03-05 | 3748421 |       3748421 |             0 |     NULL |                      0 |                3748421 | bigint    
+(3 rows)
+== after drop_readd   columns: event_id created_at actor_id repo_id push_id ref head_sha size repository_id distinct_size
+    day     |  rows   | head_not_null | size_not_null | size_sum | distinct_size_not_null | repository_id_not_null | size_type 
+------------+---------+---------------+---------------+----------+------------------------+------------------------+-----------
+ 2025-03-03 | 3549413 |       3549413 |       3549413 | 12794108 |                      0 |                      0 | bigint    
+ 2025-03-04 | 3648598 |       3648598 |       3648598 | 14428152 |                      0 |                3648598 | bigint    
+ 2025-03-05 | 3748421 |       3748421 |             0 |     NULL |                      0 |                3748421 | bigint    
+(3 rows)
+== after insert_day4   columns: event_id created_at actor_id repo_id push_id ref head_sha size repository_id distinct_size
+    day     |  rows   | head_not_null | size_not_null | size_sum | distinct_size_not_null | repository_id_not_null | size_type 
+------------+---------+---------------+---------------+----------+------------------------+------------------------+-----------
+ 2025-03-03 | 3549413 |       3549413 |       3549413 | 12794108 |                      0 |                      0 | bigint    
+ 2025-03-04 | 3648598 |       3648598 |       3648598 | 14428152 |                      0 |                3648598 | bigint    
+ 2025-03-05 | 3748421 |       3748421 |             0 |     NULL |                      0 |                3748421 | bigint    
+ 2025-03-06 | 3742098 |       3742098 |       3742098 | 17841835 |                3742098 |                3742098 | bigint    
+(4 rows)

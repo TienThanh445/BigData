@@ -142,3 +142,5 @@ Khoảng dữ liệu của nhóm (03/2025) nằm hẳn trước mốc này, nên
 | PullRequestEvent, IssuesEvent, IssueCommentEvent | `author_association` | 100 |
 
 Nếu sau này nạp thêm dữ liệu sau 10/2025, các cột `size`, `distinct_size` sẽ thành null mà job không lỗi (vì `from_json` không bắt buộc field). Khi đó phải đo tỷ lệ null theo tháng bằng truy vấn kiểu truy vấn 3 của `scripts/schema_profile.sql`, gom theo `date_trunc('month', created_at)`.
+
+Thí nghiệm E8 (`docs/experiments.md`, `bash experiments/run_e8.sh`) thử đúng tình huống này trên bảng `lake.exp.e8_push_events`. Nạp một ngày từ payload đã bỏ `size`, `distinct_size` thì job không lỗi, hai cột đó NULL cho riêng ngày đó. Các thay đổi schema mà Iceberg hỗ trợ (thêm cột, nới kiểu `int` → `bigint`, đổi tên cột) chỉ ghi metadata (khoảng 35 ms) và không ghi lại file dữ liệu cũ. Không nên xoá cột khi nguồn tạm bỏ field: thêm lại cùng tên sẽ nhận field id mới, nên dữ liệu cũ đọc ra NULL.

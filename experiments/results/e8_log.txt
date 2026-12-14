@@ -1,0 +1,62 @@
+-- DROP TABLE IF EXISTS lake.exp.e8_probe
+DROP TABLE
+
+-- DROP TABLE IF EXISTS lake.exp.e8_push_events
+DROP TABLE
+
+-- CREATE TABLE lake.exp.e8_push_events WITH (partitioning = ARRAY['day(created_at)']) AS SELECT event_id, created_at, actor_id, repo_id,
+          CAST(json_extract_scalar(payload, '$.push_id') AS bigint) AS push_id,
+          json_extract_scalar(payload, '$.ref') AS ref,
+          json_extract_scalar(payload, '$.head') AS head,
+          CAST(json_extract_scalar(payload, '$.size') AS integer) AS size,
+          CAST(json_extract_scalar(payload, '$.distinct_size') AS integer) AS distinct_size
+        FROM lake.bronze.gh_events WHERE source_date = DATE '2025-03-03' AND event_type = 'PushEvent'
+CREATE TABLE: 3549413 rows
+
+-- ALTER TABLE lake.exp.e8_push_events ADD COLUMN repository_id bigint
+ADD COLUMN
+
+-- INSERT INTO lake.exp.e8_push_events SELECT event_id, created_at, actor_id, repo_id,
+          CAST(json_extract_scalar(payload, '$.push_id') AS bigint) AS push_id,
+          json_extract_scalar(payload, '$.ref') AS ref,
+          json_extract_scalar(payload, '$.head') AS head,
+          CAST(json_extract_scalar(payload, '$.size') AS integer) AS size,
+          CAST(json_extract_scalar(payload, '$.distinct_size') AS integer) AS distinct_size,
+          CAST(json_extract_scalar(payload, '$.repository_id') AS bigint) AS repository_id
+        FROM lake.bronze.gh_events WHERE source_date = DATE '2025-03-04' AND event_type = 'PushEvent'
+INSERT: 3648598 rows
+
+-- ALTER TABLE lake.exp.e8_push_events ALTER COLUMN size SET DATA TYPE bigint
+SET COLUMN TYPE
+
+-- ALTER TABLE lake.exp.e8_push_events RENAME COLUMN head TO head_sha
+RENAME COLUMN
+
+-- INSERT INTO lake.exp.e8_push_events SELECT event_id, created_at, actor_id, repo_id,
+          CAST(json_extract_scalar(regexp_replace(payload, '"(size|distinct_size)":[0-9]+,', ''), '$.push_id') AS bigint) AS push_id,
+          json_extract_scalar(regexp_replace(payload, '"(size|distinct_size)":[0-9]+,', ''), '$.ref') AS ref,
+          json_extract_scalar(regexp_replace(payload, '"(size|distinct_size)":[0-9]+,', ''), '$.head') AS head,
+          CAST(json_extract_scalar(regexp_replace(payload, '"(size|distinct_size)":[0-9]+,', ''), '$.size') AS integer) AS size,
+          CAST(json_extract_scalar(regexp_replace(payload, '"(size|distinct_size)":[0-9]+,', ''), '$.distinct_size') AS integer) AS distinct_size,
+          CAST(json_extract_scalar(regexp_replace(payload, '"(size|distinct_size)":[0-9]+,', ''), '$.repository_id') AS bigint) AS repository_id
+        FROM lake.bronze.gh_events WHERE source_date = DATE '2025-03-05' AND event_type = 'PushEvent'
+INSERT: 3748421 rows
+
+-- ALTER TABLE lake.exp.e8_push_events DROP COLUMN distinct_size
+DROP COLUMN
+
+-- ALTER TABLE lake.exp.e8_push_events ADD COLUMN distinct_size integer
+ADD COLUMN
+
+-- INSERT INTO lake.exp.e8_push_events (event_id, created_at, actor_id, repo_id, push_id, ref, head_sha, size, repository_id, distinct_size)
+     SELECT event_id, created_at, actor_id, repo_id, push_id, ref, head, size, repository_id, distinct_size
+     FROM (SELECT event_id, created_at, actor_id, repo_id,
+          CAST(json_extract_scalar(payload, '$.push_id') AS bigint) AS push_id,
+          json_extract_scalar(payload, '$.ref') AS ref,
+          json_extract_scalar(payload, '$.head') AS head,
+          CAST(json_extract_scalar(payload, '$.size') AS integer) AS size,
+          CAST(json_extract_scalar(payload, '$.distinct_size') AS integer) AS distinct_size,
+          CAST(json_extract_scalar(payload, '$.repository_id') AS bigint) AS repository_id
+        FROM lake.bronze.gh_events WHERE source_date = DATE '2025-03-06' AND event_type = 'PushEvent')
+INSERT: 3742098 rows
+

@@ -1,0 +1,8 @@
+current-schema-id: 5  default-spec-id: 0
+schema 0: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head(id=7,string), size(id=8,int), distinct_size(id=9,int)
+schema 1: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head(id=7,string), size(id=8,int), distinct_size(id=9,int), repository_id(id=10,long)
+schema 2: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head(id=7,string), size(id=8,long), distinct_size(id=9,int), repository_id(id=10,long)
+schema 3: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head_sha(id=7,string), size(id=8,long), distinct_size(id=9,int), repository_id(id=10,long)
+schema 4: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head_sha(id=7,string), size(id=8,long), repository_id(id=10,long)
+schema 5: event_id(id=1,long), created_at(id=2,timestamptz), actor_id(id=3,long), repo_id(id=4,long), push_id(id=5,long), ref(id=6,string), head_sha(id=7,string), size(id=8,long), repository_id(id=10,long), distinct_size(id=11,int)
+partition-spec 0: created_at_day(day of field 2)
